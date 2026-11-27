@@ -101,7 +101,7 @@ func TestPlayOffline(t *testing.T) {
 	res, err = c.Play(context.Background(), id, RunOptions{}, &recordUI{})
 	require.NoError(t, err)
 	require.Equal(t, syncer.ActionPush, res.PreAction, "saves played offline not uploaded before the next session")
-	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "launched.txt"))
+	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "launched.txt")+".zst")
 	require.NoFileExists(t, c.sessionMarkerPath(id), "marker left after an online session")
 }
 
@@ -146,7 +146,7 @@ func TestPlayOfflineAfterPlaying(t *testing.T) {
 	require.NoError(t, err)
 	require.NoFileExists(t, lockFile, "cloud lock left behind once online")
 	require.NoFileExists(t, c.sessionMarkerPath(id))
-	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "launched.txt"))
+	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "launched.txt")+".zst")
 }
 
 // Offline before playing, back online after: the saves are uploaded and no
@@ -164,7 +164,7 @@ func TestPlayOnlineAfterPlayingOffline(t *testing.T) {
 	require.True(t, res.PreOffline)
 	require.NoError(t, res.PostError)
 	require.Equal(t, syncer.ActionPush, res.PostAction)
-	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "launched.txt"))
+	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "launched.txt")+".zst")
 	require.NoFileExists(t, filepath.Join(cloudDir, "games", id, "lock.json"))
 	require.NoFileExists(t, c.sessionMarkerPath(id))
 }
@@ -250,9 +250,9 @@ func TestPlayOfflineThenConflict(t *testing.T) {
 	local, _ := os.ReadFile(filepath.Join(saves, "a.sav"))
 	require.Equal(t, "save", string(local), "local saves overwritten")
 	require.FileExists(t, filepath.Join(saves, "launched.txt"))
-	cloud, _ := os.ReadFile(filepath.Join(cloudDir, "games", id, "current", "saves", "a.sav"))
+	cloud, _ := readCloud(filepath.Join(cloudDir, "games", id, "current", "saves", "a.sav"))
 	require.Equal(t, "deck", string(cloud), "cloud saves overwritten")
-	require.NoFileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "launched.txt"))
+	require.NoFileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "launched.txt")+".zst")
 	st, err := c.States.Load(id)
 	require.NoError(t, err)
 	require.True(t, st.Conflict, "conflict not flagged")

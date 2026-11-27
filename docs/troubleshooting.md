@@ -75,6 +75,17 @@ Its saves changed since the last sync, usually because the game was started outs
 That's fine: the game starts without syncing and the saves upload on the next sync once you're online. See
 [How it works → Without internet](how-it-works.md#without-internet).
 
+## Opening a save straight from the cloud folder
+
+Saves are stored compressed, one `.zst` file per save file. To get a file back by hand, download it and decompress it
+with [zstd](https://github.com/facebook/zstd) (`zstd -d save.sav.zst`). Restoring a backup from the
+game's page is easier: backups hold the files uncompressed.
+
+## An older version says a save file isn't found in the cloud
+
+Versions before compressed saves can't read them, and stop before they change anything on the device. Update
+Carryover on that device.
+
 ## A conflict was skipped
 
 When both sides changed, `carryover run --headless` leaves both untouched and flags the game in the launcher, and

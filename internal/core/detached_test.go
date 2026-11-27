@@ -60,7 +60,7 @@ func TestStartAndEndSession(t *testing.T) {
 	require.True(t, finished)
 	require.NotNil(t, notice)
 	require.Equal(t, NoticeUploaded, notice.Kind)
-	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "b.sav"), "save not uploaded")
+	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "b.sav")+".zst", "save not uploaded")
 	require.NoFileExists(t, lockFile, "cloud lock not released")
 	require.NoFileExists(t, c.sessionMarkerPath(id), "marker left behind")
 	require.False(t, c.SessionOpen(id))
@@ -150,7 +150,7 @@ func TestEndSessionFailureEndsSession(t *testing.T) {
 	require.NoError(t, err)
 	require.True(t, finished)
 	require.NotNil(t, notice)
-	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "b.sav"))
+	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "b.sav")+".zst")
 	require.NoFileExists(t, c.sessionMarkerPath(id))
 	require.Empty(t, c.PendingSessions())
 }
@@ -217,6 +217,6 @@ func TestEndPending(t *testing.T) {
 	require.NoError(t, err)
 	require.True(t, finished)
 	require.NotNil(t, notice)
-	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "c.sav"))
+	require.FileExists(t, filepath.Join(cloudDir, "games", id, "current", "saves", "c.sav")+".zst")
 	require.Empty(t, c.PendingSessions())
 }

@@ -50,7 +50,7 @@ func addEmulator(t *testing.T, c *Core, gameID, name, saveDir string) string {
 
 func readTrim(t *testing.T, path string) string {
 	t.Helper()
-	b, err := os.ReadFile(path)
+	b, err := readCloud(path)
 	require.NoError(t, err)
 	return strings.TrimSpace(string(b))
 }

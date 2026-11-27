@@ -340,7 +340,7 @@ func TestFlow(t *testing.T) {
 	assert.Equal(t, ":saf:auth/tree%3Ax/saves", g.Emulators[0].ResolvedPaths["srm"])
 	out = decode[SyncOutcome](t)(Sync(key, ""))
 	assert.Equal(t, "push", out.Action)
-	assert.FileExists(t, filepath.Join(root, "cloud", "games", key, "current", "srm", "s.sav"))
+	assert.FileExists(t, filepath.Join(root, "cloud", "games", key, "current", "srm", "s.sav.zst"))
 	require.NoError(t, os.Remove(safFile))
 	out = decode[SyncOutcome](t)(Sync(key, "cloud"))
 	assert.Equal(t, "pull", out.Action)
