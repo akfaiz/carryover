@@ -149,9 +149,9 @@ func (c *Core) Engine() (*syncer.Engine, error) {
 		Device:    syncer.Device{ID: s.DeviceID, Name: s.DeviceName},
 		Retention: s.BackupRetention,
 		SafetyDir: c.Dirs.SafetyDir(),
-		// Compressed cloud saves are read but not written yet, so that devices
-		// update to a version that reads them before any are written.
-		WriteFormat: syncer.FormatRaw,
+		// Every release since the one that started reading them reads
+		// compressed cloud saves; a game's folder is converted on its next push.
+		WriteFormat: syncer.FormatZstd,
 		OnEvent:     c.emit,
 	}, nil
 }

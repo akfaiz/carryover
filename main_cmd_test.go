@@ -144,7 +144,7 @@ func TestCmdSyncPushesThenDryRunsClean(t *testing.T) {
 	out, code = capture(t, func() int { return cmdSync([]string{e.id, "--push"}) })
 	require.Zero(t, code, "sync")
 	require.Contains(t, out, "push")
-	require.FileExists(t, filepath.Join(e.cloud, "games", e.id, "current", "saves", "a.sav"), "save not uploaded")
+	require.FileExists(t, filepath.Join(e.cloud, "games", e.id, "current", "saves", "a.sav")+".zst", "save not uploaded")
 
 	out, code = capture(t, func() int { return cmdSync([]string{"--all", "--dry-run"}) })
 	require.Zero(t, code, "--all --dry-run after a sync")
@@ -207,7 +207,7 @@ func TestCmdRunHeadless(t *testing.T) {
 		return cmdRun([]string{"--headless", e.id, "--", "sh", "-c", "exit 0"})
 	})
 	require.Zero(t, code, "synced headless run")
-	require.FileExists(t, filepath.Join(e.cloud, "games", e.id, "current", "saves", "a.sav"), "saves not uploaded by the run")
+	require.FileExists(t, filepath.Join(e.cloud, "games", e.id, "current", "saves", "a.sav")+".zst", "saves not uploaded by the run")
 	require.Eventually(t, func() bool { return len(watchers()) == 1 }, 5*time.Second, 10*time.Millisecond, "session watcher not started")
 	home := os.Getenv(appdir.EnvHome)
 	require.Equal(t, []string{finishSessionCmd, "--home", home, e.id}, watchers()[0])
@@ -263,13 +263,13 @@ func TestCmdSyncEmulatorProfiles(t *testing.T) {
 
 	out, code := capture(t, func() int { return cmdSync([]string{"Game A", "--emulator", "eden", "--push"}) })
 	require.Zero(t, code, out)
-	require.FileExists(t, filepath.Join(e.cloud, "games", e.id+"."+eden.ID, "current", "saves", "e.sav"))
+	require.FileExists(t, filepath.Join(e.cloud, "games", e.id+"."+eden.ID, "current", "saves", "e.sav")+".zst")
 	require.NoDirExists(t, filepath.Join(e.cloud, "games", e.id), "native profile synced although --emulator picked Eden")
 
 	// Without the flag every profile is synced.
 	out, code = capture(t, func() int { return cmdSync([]string{"Game A", "--push"}) })
 	require.Zero(t, code, out)
-	require.FileExists(t, filepath.Join(e.cloud, "games", e.id, "current", "saves", "a.sav"))
+	require.FileExists(t, filepath.Join(e.cloud, "games", e.id, "current", "saves", "a.sav")+".zst")
 
 	_, code = capture(t, func() int { return cmdSync([]string{"Game A", "--emulator=nope"}) })
 	require.Equal(t, 1, code, "unknown emulator")
@@ -341,7 +341,7 @@ func TestCmdFinishSessionKilled(t *testing.T) {
 
 	_, code = capture(t, func() int { return cmdFinishSession([]string{"--home", home, e.id}) })
 	require.Zero(t, code)
-	got, err := os.ReadFile(filepath.Join(e.cloud, "games", e.id, "current", "saves", "a.sav"))
+	got, err := readCloud(filepath.Join(e.cloud, "games", e.id, "current", "saves", "a.sav"))
 	require.NoError(t, err)
 	require.Equal(t, "played", string(got), "saves not uploaded")
 	require.NoFileExists(t, marker, "session not finished")

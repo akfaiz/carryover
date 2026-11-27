@@ -75,7 +75,7 @@ func TestGamePageSyncAndBackup(t *testing.T) {
 
 	h.Click("Sync now")
 	h.Settle()
-	assert.FileExists(t, filepath.Join(cloudDir, "games", g.ID, "current", "saves", "a.sav"), "the saves were uploaded")
+	assert.FileExists(t, filepath.Join(cloudDir, "games", g.ID, "current", "saves", "a.sav.zst"), "the saves were uploaded")
 
 	// Back up now stores a pinned backup.
 	h.Open("/game/" + g.ID)

@@ -90,7 +90,7 @@ func TestPlayCancelUpload(t *testing.T) {
 	st, _ := c.States.Load(id)
 	require.Empty(t, st.LastError, "cancel recorded as a sync error")
 	current := filepath.Join(cloudDir, "games", id, "current", "saves", "launched.txt")
-	require.NoFileExists(t, current, "saves were uploaded although the upload was cancelled")
+	require.NoFileExists(t, current+".zst", "saves were uploaded although the upload was cancelled")
 
 	eng, err := c.Engine()
 	require.NoError(t, err)
@@ -99,7 +99,7 @@ func TestPlayCancelUpload(t *testing.T) {
 	_, a, err := eng.Sync(context.Background(), job, syncer.ResolveAuto)
 	require.NoError(t, err)
 	require.Equal(t, syncer.ActionPush, a, "next sync")
-	require.FileExists(t, current, "next sync didn't upload")
+	require.FileExists(t, current+".zst", "next sync didn't upload")
 }
 
 func mustFind(t *testing.T, c *Core, id string) library.Game {
@@ -239,7 +239,7 @@ func TestFinishSessionUploads(t *testing.T) {
 	require.Equal(t, NoticeUploaded, notice.Kind)
 	require.Equal(t, "Game A", notice.Title)
 	require.Equal(t, id, notice.Key)
-	got, err := os.ReadFile(filepath.Join(cloudDir, "games", id, "current", "saves", "a.sav"))
+	got, err := readCloud(filepath.Join(cloudDir, "games", id, "current", "saves", "a.sav"))
 	require.NoError(t, err)
 	require.Equal(t, "played", string(got), "saves not uploaded")
 	require.NoFileExists(t, filepath.Join(cloudDir, "games", id, "lock.json"), "cloud lock left behind")
@@ -272,7 +272,7 @@ func TestFinishSessionAfterNormalEnd(t *testing.T) {
 	require.NoError(t, err)
 	require.False(t, finished)
 	require.Nil(t, notice)
-	got, _ := os.ReadFile(filepath.Join(cloudDir, "games", id, "current", "saves", "a.sav"))
+	got, _ := readCloud(filepath.Join(cloudDir, "games", id, "current", "saves", "a.sav"))
 	require.Equal(t, "save", string(got), "uploaded without a killed session")
 }
 
@@ -300,7 +300,7 @@ func TestFinishSessionConflict(t *testing.T) {
 	require.Equal(t, NoticeConflict, notice.Kind)
 	local, _ := os.ReadFile(filepath.Join(saves, "a.sav"))
 	require.Equal(t, "played", string(local), "local saves overwritten")
-	cloud, _ := os.ReadFile(filepath.Join(cloudDir, "games", id, "current", "saves", "a.sav"))
+	cloud, _ := readCloud(filepath.Join(cloudDir, "games", id, "current", "saves", "a.sav"))
 	require.Equal(t, "deck", string(cloud), "cloud saves overwritten")
 	st, err := c.States.Load(id)
 	require.NoError(t, err)
@@ -332,7 +332,7 @@ func TestFinishSessionNeverDownloads(t *testing.T) {
 	require.Nil(t, notice, "nothing uploaded, nothing to tell")
 	local, _ := os.ReadFile(filepath.Join(saves, "a.sav"))
 	require.Equal(t, "save", string(local), "watcher downloaded into the game folder")
-	cloud, _ := os.ReadFile(cur)
+	cloud, _ := readCloud(cur)
 	require.Equal(t, "deck", string(cloud))
 }
 
@@ -393,7 +393,7 @@ func TestFinishSessionOldMarker(t *testing.T) {
 	require.True(t, finished)
 	require.Nil(t, notice)
 	require.NoFileExists(t, filepath.Join(cloudDir, "games", id, "lock.json"), "cloud lock left behind")
-	got, _ := os.ReadFile(filepath.Join(cloudDir, "games", id, "current", "saves", "a.sav"))
+	got, _ := readCloud(filepath.Join(cloudDir, "games", id, "current", "saves", "a.sav"))
 	require.Equal(t, "save", string(got), "uploaded without knowing the profile")
 }
 
@@ -460,7 +460,7 @@ func TestFinishSessionEmulator(t *testing.T) {
 	require.Equal(t, NoticeUploaded, notice.Kind)
 	require.Equal(t, "Game A (Eden)", notice.Title)
 	require.Equal(t, SyncKey(id, eden.ID), notice.Key)
-	got, err := os.ReadFile(filepath.Join(cloudDir, "games", key, "current", "saves", "e.sav"))
+	got, err := readCloud(filepath.Join(cloudDir, "games", key, "current", "saves", "e.sav"))
 	require.NoError(t, err)
 	require.Equal(t, "played", string(got))
 }
