@@ -405,7 +405,8 @@ func (e *Engine) push(ctx context.Context, p *Plan) (*Manifest, msg.Message, err
 		changes = changes || !d.empty()
 	}
 	// Back up the cloud side only when something there will change.
-	if changes && len(listed) > 0 && e.Retention > 0 {
+	backUp := changes && len(listed) > 0 && e.Retention > 0
+	if backUp {
 		remote := p.Remote
 		if remote == nil {
 			remote = &Manifest{}
@@ -413,7 +414,6 @@ func (e *Engine) push(ctx context.Context, p *Plan) (*Manifest, msg.Message, err
 		if err := e.backupCloud(ctx, id, remote, listed); err != nil {
 			return nil, msg.Message{}, msg.BackupCloudFailed.Wrap(err)
 		}
-		defer e.pruneInBackground(ctx, id)()
 	}
 	var tmp string
 	if changes && format == FormatZstd {
@@ -472,6 +472,11 @@ func (e *Engine) push(ctx context.Context, p *Plan) (*Manifest, msg.Message, err
 		if err := e.Client.DeleteFiles(ctx, currentDir(id)+"/"+s.Key, late[i]); err != nil {
 			log.Printf("sync %s: delete files of the previous format: %v", p.Job.StateID(), err)
 		}
+	}
+	// Only now: a push that keeps failing must not use up the older backups.
+	// Errors are ignored, they are pruned again after the next backup.
+	if backUp {
+		_ = e.prune(ctx, id)
 	}
 	return m, transferSummary(msg.SyncDoneUploaded, msg.SyncDeletedCloud, msg.SyncAndDeletedCloud, copied, deleted), nil
 }
@@ -565,7 +570,6 @@ func (e *Engine) checkCloudUnchanged(ctx context.Context, p *Plan) error {
 }
 
 func (e *Engine) pull(ctx context.Context, p *Plan) (msg.Message, error) {
-	id := p.Job.GameID
 	deltas := make([]delta, len(p.Job.Slots))
 	changes := false
 	for i, s := range p.Job.Slots {
@@ -577,45 +581,50 @@ func (e *Engine) pull(ctx context.Context, p *Plan) (msg.Message, error) {
 		deltas[i] = diff(slotFiles(p.Remote, s.Key, flt), slotFiles(p.Local, s.Key, nil))
 		changes = changes || !deltas[i].empty()
 	}
-	// Back up local saves only when something here will change: in the
-	// cloud when backups are on, otherwise as a safety copy on this device.
+	// Back up local saves only when something here will change.
+	done := func(error) {}
 	if changes && len(p.Local.Files) > 0 {
-		if e.Retention > 0 {
-			if _, err := e.backupLocal(ctx, p.Job, p.Local, "local"); err != nil {
-				return msg.Message{}, msg.BackupLocalFailed.Wrap(err)
-			}
-			defer e.pruneInBackground(ctx, id)()
-		} else if err := e.safetyCopy(p.Job, p.Local); err != nil {
-			return msg.Message{}, msg.BackupCopyFailed.Wrap(err)
+		var err error
+		if done, err = e.keepLocalCopy(ctx, p.Job, p.Local); err != nil {
+			return msg.Message{}, err
 		}
 	}
-	var copied, deleted int
+	copied, deleted, err := e.pullSlots(ctx, p, deltas)
+	done(err)
+	if err != nil {
+		return msg.Message{}, err
+	}
+	return transferSummary(msg.SyncDoneDownloaded, msg.SyncDeletedDevice, msg.SyncAndDeletedDevice, copied, deleted), nil
+}
+
+// pullSlots makes each slot's folder match the cloud, applying its delta, and
+// returns how many files it downloaded and deleted.
+func (e *Engine) pullSlots(ctx context.Context, p *Plan, deltas []delta) (copied, deleted int, err error) {
 	for i, s := range p.Job.Slots {
 		d := deltas[i]
 		if d.empty() {
 			continue
 		}
 		if err := localfs.MkdirAll(s.LocalPath); err != nil {
-			return msg.Message{}, err
+			return 0, 0, err
 		}
-		var err error
 		if p.Remote.Format == FormatZstd {
 			err = e.downloadCompressed(ctx, p, s, d)
 		} else {
 			err = e.downloadRaw(ctx, p, s, d)
 		}
 		if err != nil {
-			return msg.Message{}, err
+			return 0, 0, err
 		}
 		for _, rel := range d.del {
 			if err := localfs.Remove(localfs.Join(s.LocalPath, rel)); err != nil && !errors.Is(err, os.ErrNotExist) {
-				return msg.Message{}, msg.SyncDeleteFailed.Wrap(err, "File", rel)
+				return 0, 0, msg.SyncDeleteFailed.Wrap(err, "File", rel)
 			}
 		}
 		copied += len(d.copy)
 		deleted += len(d.del)
 	}
-	return transferSummary(msg.SyncDoneDownloaded, msg.SyncDeletedDevice, msg.SyncAndDeletedDevice, copied, deleted), nil
+	return copied, deleted, nil
 }
 
 // errNotAsManifest is the error for a downloaded file that isn't the one the

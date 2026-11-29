@@ -42,6 +42,8 @@ flowchart TD
      because the upload slows syncs), it is zipped into the game's cloud backups. The last N are kept.
    - With it off, a download that would replace this device's saves first zips them on the device
      (the last 5 per game). Nothing is uploaded.
+   - Old backups and copies are removed only after the sync works, so one that keeps failing doesn't push them
+     out. A download that fails without changing your saves doesn't keep the new copy it made either.
    - "Back up now" on the game page makes a manual backup. Manual backups are pinned, and pinned backups are never
      deleted automatically. You can pin any backup, and restore any of them from the game page.
 5. **After you quit the game**, the new local saves are pushed and the lock is released.

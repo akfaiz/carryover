@@ -102,18 +102,20 @@ func TestPullKeepsSafetyCopy(t *testing.T) {
 	require.Empty(t, names, "safety copies after delete")
 }
 
+// Downloads that work keep only the newest safety copies.
 func TestSafetyCopiesArePruned(t *testing.T) {
 	cloudDir := setupCloud(t)
-	e, job := newDevice(t, cloudDir, "pc")
-	e.SafetyDir = filepath.Join(t.TempDir(), "safety")
-	write(t, job.Slots[0].LocalPath, "a.sav", "a")
-	local, err := ScanLocal(context.Background(), job.Slots, nil)
-	require.NoError(t, err)
-	for range SafetyKeep + 2 {
-		require.NoError(t, e.safetyCopy(job, local))
+	pc, pcJob := newDevice(t, cloudDir, "pc")
+	deck, deckJob := newDevice(t, cloudDir, "deck")
+	deck.Retention = 0
+	deck.SafetyDir = filepath.Join(t.TempDir(), "safety")
+	for i := range SafetyKeep + 3 { // the first download has nothing to keep
+		write(t, pcJob.Slots[0].LocalPath, "a.sav", "a-"+string(rune('a'+i)))
+		mustSync(t, pc, pcJob, ResolveAuto, ActionPush)
+		mustSync(t, deck, deckJob, ResolveAuto, ActionPull)
 		time.Sleep(2 * time.Millisecond) // names have ms precision
 	}
-	names, err := e.safetyNames(job.GameID)
+	names, err := deck.safetyNames(deckJob.GameID)
 	require.NoError(t, err)
 	require.Len(t, names, SafetyKeep)
 }

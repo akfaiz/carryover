@@ -39,6 +39,11 @@ All notable changes to Carryover are listed here. The format follows
   longer says that choice will start by itself.
 - The window that opens when you start a game from Steam hides the game's name and sync steps while a question is
   on screen, instead of showing them half covered by it.
+- A sync that kept failing could delete your older backups, or the copies of your saves kept on this device: each
+  try made a new one and removed the oldest. Old ones are now removed only after a sync or restore works, and a
+  failed download that didn't change your saves no longer leaves a new copy behind.
+- Restoring the oldest cloud backup could fail with "object not found" once you had as many backups as are kept:
+  it was deleted before it could be read.
 
 ## [0.7.0] - 2026-11-28
 
