@@ -22,9 +22,12 @@ All notable changes to Carryover are listed here. The format follows
 
 - Cloud saves are stored compressed, each save file on its own, so they take less space and upload faster: on real
   saves from 6% (already compressed by the game) to over 99%. A sync still uploads only the files that changed.
-  Each game's cloud folder is uploaded once in full the next time its saves change. Versions older than the one that
-  started reading compressed saves show an error for those games until they are updated; their saves on that device
-  are not touched.
+  Each game's cloud folder is uploaded once in full the next time its saves change.
+  **Update all your devices to 0.7.0 or later.** Version 0.6.0 and older can't download compressed saves and show a
+  sync error; the save files on that device are not changed. Don't keep retrying there: each try, including starting
+  the game, makes another backup and deletes the oldest ones (cloud backups if they are on, otherwise the copies
+  kept on that device). Pin the cloud backups you want to keep before you update any device to this version. On an
+  outdated device, don't choose to keep its saves in a conflict unless you want them to replace the cloud's.
 - While a notification is showing, Carryover no longer redraws the whole window every frame to count it down.
 - On Android, going back to a page now finds it as you left it: the library keeps its place, your search and your
   filter.
