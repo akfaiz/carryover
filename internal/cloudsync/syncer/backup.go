@@ -189,9 +189,10 @@ func addZipFile(zw *zip.Writer, en zipEntry) error {
 	return err
 }
 
-// discardBackup deletes a backup that couldn't be completed (e.g. the sync
-// was cancelled), so a partial one is never offered for restore. It uses its
-// own context because the sync's context may be the one that was cancelled.
+// discardBackup deletes a backup that isn't wanted: one that couldn't be
+// completed (e.g. the sync was cancelled), so a partial one is never offered
+// for restore, or one of saves a failed download never touched. It uses its own
+// context because the sync's context may be the one that was cancelled.
 func (e *Engine) discardBackup(gameID, name string) {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
@@ -222,16 +223,51 @@ func (e *Engine) backupEntries(ctx context.Context, gameID string) ([]string, ma
 	return names, isZip, nil
 }
 
-// pruneInBackground deletes backups beyond the retention while the caller
-// carries on (it never touches current saves); the returned func waits for it.
-// Errors are ignored: old backups are pruned again after the next backup.
-func (e *Engine) pruneInBackground(ctx context.Context, id string) (wait func()) {
-	done := make(chan struct{})
-	go func() {
-		defer close(done)
-		_ = e.prune(ctx, id)
-	}()
-	return func() { <-done }
+// keepLocalCopy saves this device's saves (m: the local scan) before a
+// download replaces them: as a cloud backup when backups are on, otherwise as a
+// safety copy on this device. The caller passes the download's error to done.
+// Older copies are pruned only after a success, so a download that keeps
+// failing can't push them out. After a failure the new copy is dropped if the
+// saves are still exactly as it holds them, so retries don't pile up copies of
+// the same saves. Errors from pruning are ignored: it runs again next time.
+func (e *Engine) keepLocalCopy(ctx context.Context, job Job, m *Manifest) (done func(failed error), err error) {
+	if e.Retention <= 0 {
+		name, err := e.safetyCopy(job, m)
+		if err != nil {
+			return nil, msg.BackupCopyFailed.Wrap(err)
+		}
+		return func(failed error) {
+			switch {
+			case failed == nil:
+				e.pruneSafety(job.GameID)
+			case name != "" && localUnchanged(ctx, job.Slots, m):
+				_ = os.Remove(e.safetyPath(job.GameID, name))
+			}
+		}, nil
+	}
+	name, err := e.backupLocal(ctx, job, m, "local")
+	if err != nil {
+		return nil, msg.BackupLocalFailed.Wrap(err)
+	}
+	return func(failed error) {
+		switch {
+		case failed == nil:
+			_ = e.prune(ctx, job.GameID)
+		// Offline, trying to delete it would only hold up the sync's error.
+		case !cloud.IsOffline(failed) && localUnchanged(ctx, job.Slots, m):
+			e.discardBackup(job.GameID, name)
+		}
+	}, nil
+}
+
+// localUnchanged reports whether the saves are still exactly as in m. Every
+// file is hashed again: a download can leave one with the same size and
+// modification time but other content. It runs after a failed or cancelled
+// sync, so it ignores ctx being cancelled; saves it can't read count as
+// changed.
+func localUnchanged(ctx context.Context, slots []Slot, m *Manifest) bool {
+	now, err := ScanLocal(context.WithoutCancel(ctx), slots, nil)
+	return err == nil && SameFiles(now, m)
 }
 
 // prune deletes the oldest backups beyond the retention. Pinned backups are
@@ -454,16 +490,10 @@ func (e *Engine) RestoreBackup(ctx context.Context, job Job, name string) error 
 		return err
 	}
 	// A restore overwrites local saves, so it always backs them up first, even
-	// when backups are off (Retention 0). Pruning is skipped then: it would
-	// delete this very backup.
+	// when backups are off (Retention 0).
 	if len(local.Files) > 0 {
 		if _, err := e.backupLocal(ctx, job, local, "local"); err != nil {
 			return msg.BackupLocalFailed.Wrap(err)
-		}
-		if e.Retention > 0 {
-			if err := e.prune(ctx, job.GameID); err != nil {
-				return err
-			}
 		}
 	}
 	switch {
@@ -477,8 +507,14 @@ func (e *Engine) RestoreBackup(ctx context.Context, job Job, name string) error 
 	if err != nil {
 		return err
 	}
-	_, _, err = e.Sync(ctx, job, ResolveLocal)
-	return err
+	if _, _, err := e.Sync(ctx, job, ResolveLocal); err != nil {
+		return err
+	}
+	// Only now: pruning earlier could delete the backup being restored, and a
+	// restore that keeps failing must not use up the older ones. With backups
+	// off this does nothing, so the backup made above stays.
+	_ = e.prune(ctx, job.GameID)
+	return nil
 }
 
 // restoreZip makes each slot's local folder match the archive: its files are

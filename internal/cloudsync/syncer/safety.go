@@ -42,29 +42,30 @@ func HasSafetyCopies(root, gameID string) bool {
 }
 
 // safetyCopy zips this device's saves (m: the local scan) into the game's
-// safety folder and prunes the oldest copies. It does nothing without a
-// SafetyDir.
-func (e *Engine) safetyCopy(job Job, m *Manifest) error {
+// safety folder and returns the copy's name. It does nothing, and returns "",
+// without a SafetyDir. Pruning the oldest copies is the caller's job, once the
+// download has worked (see keepLocalCopy).
+func (e *Engine) safetyCopy(job Job, m *Manifest) (string, error) {
 	if e.SafetyDir == "" {
-		return nil
+		return "", nil
 	}
 	e.emit(job.GameID, "backup", msg.SyncKeepingCopy.Msg(), cloud.Progress{})
-	dst := e.safetyPath(job.GameID, e.backupName(kindSafety))
+	name := e.backupName(kindSafety)
+	dst := e.safetyPath(job.GameID, name)
 	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
-		return err
+		return "", err
 	}
 	// Written under a temporary name so a cut-short copy is never listed.
 	tmp := dst + ".tmp"
 	if err := writeZip(tmp, localEntries(job, m), e.deviceManifest(m)); err != nil {
 		_ = os.Remove(tmp)
-		return err
+		return "", err
 	}
 	if err := os.Rename(tmp, dst); err != nil {
 		_ = os.Remove(tmp)
-		return err
+		return "", err
 	}
-	e.pruneSafety(job.GameID)
-	return nil
+	return name, nil
 }
 
 // safetyNames lists a game's safety copies by name, oldest first.
