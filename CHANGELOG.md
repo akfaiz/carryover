@@ -7,6 +7,12 @@ All notable changes to Carryover are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The desktop app shows how many games have a save conflict or a failed sync as a number on its taskbar button
+  (Windows), Dock icon (macOS) or launcher entry (Linux, where the dock supports it), so you see it while a game is
+  in front.
+
 ### Changed
 
 - The desktop app moved to MyGo 0.11. A crash of the desktop app is still written to the log file

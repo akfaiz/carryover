@@ -145,3 +145,22 @@ func TestClearProgressAndTrashCount(t *testing.T) {
 	assert.Equal(t, 3, s.TrashCount)
 	assert.Zero(t, heard, "SetTrashCount publishes nothing")
 }
+
+// The count the taskbar badge shows: games set up whose saves need a look.
+func TestNeedAttention(t *testing.T) {
+	s := New(Loader{}, nil)
+	assert.Zero(t, s.NeedAttention())
+
+	conflict := services.GameView{ID: "c", Ready: true}
+	conflict.Status.Conflict = true
+	failed := services.GameView{ID: "f", Ready: true}
+	failed.Status.LastError = "boom"
+	running := services.GameView{ID: "r", Ready: true}
+	running.Status.Conflict, running.Status.Running = true, true
+	unready := services.GameView{ID: "u"}
+	unready.Status.LastError = "boom"
+	synced := services.GameView{ID: "s", Ready: true}
+
+	s.Games = []services.GameView{conflict, failed, running, unready, synced}
+	assert.Equal(t, 2, s.NeedAttention(), "a conflict and a failed sync; not running, unready or fine games")
+}
