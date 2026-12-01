@@ -6,6 +6,7 @@ import (
 
 	"github.com/egoist/mygo"
 
+	"github.com/akfaiz/carryover/internal/app/applog"
 	"github.com/akfaiz/carryover/internal/app/singleinstance"
 	"github.com/akfaiz/carryover/services"
 	"github.com/akfaiz/carryover/ui/i18n"
@@ -18,6 +19,7 @@ import (
 func (u *Shell) RunMain(inst *singleinstance.Instance) {
 	u.instance = inst
 	mygo.App.WhenReady(func() {
+		applog.Rearm() // App.Run set its own crash.log
 		u.BuildMain()
 		u.startUpdates()
 		if inst != nil {

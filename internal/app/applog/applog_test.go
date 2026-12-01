@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 	"testing"
 
@@ -129,6 +130,35 @@ func TestCrashIsWrittenToLog(t *testing.T) {
 	assert.Contains(t, got, "----- crash test")
 	assert.Contains(t, got, "panic: boom from a goroutine")
 	assert.Contains(t, got, "goroutine ")
+}
+
+// MyGo's App.Run points the crash output at its own crash.log; Rearm takes it
+// back, so a crash still lands in the log users attach.
+func TestRearmRestoresCrashOutput(t *testing.T) {
+	if dir := os.Getenv("APPLOG_REARM_DIR"); dir != "" {
+		if _, err := Open(dir, "rearm test"); err != nil {
+			os.Exit(3)
+		}
+		other, err := os.Create(filepath.Join(dir, "crash.log"))
+		if err != nil {
+			os.Exit(3)
+		}
+		_ = debug.SetCrashOutput(other, debug.CrashOptions{}) // what App.Run does
+		Rearm()
+		panic("boom after rearm")
+	}
+	dir := t.TempDir()
+	cmd := exec.Command(os.Args[0], "-test.run=^TestRearmRestoresCrashOutput$")
+	cmd.Env = append(os.Environ(), "APPLOG_REARM_DIR="+dir)
+	var exit *exec.ExitError
+	require.ErrorAs(t, cmd.Run(), &exit, "the child must crash")
+
+	assert.Contains(t, readLog(t, dir, FileName), "panic: boom after rearm")
+}
+
+// Without an open log Rearm does nothing.
+func TestRearmWithoutLog(t *testing.T) {
+	assert.NotPanics(t, Rearm)
 }
 
 // The header names Steam's other variables but never shows their values,

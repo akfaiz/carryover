@@ -9,6 +9,8 @@ All notable changes to Carryover are listed here. The format follows
 
 ### Changed
 
+- The desktop app moved to MyGo 0.11. A crash of the desktop app is still written to the log file
+  (`carryover.log`) that you attach to bug reports.
 - The desktop app now calls a connection to your cloud a **cloud account**, as the Android app does, instead of a
   "remote".
 - On the desktop Cloud page, deleting an account moved into its row's **⋯** menu, so a red button no longer sits on
