@@ -45,10 +45,10 @@ func newHarness(t *testing.T) *uitest.Harness {
 	return h
 }
 
-// typeInto clicks the empty field showing placeholder and types text.
-func typeInto(t *testing.T, h *uitest.Harness, placeholder, text string) {
+// typeInto clicks the empty field named name and types text.
+func typeInto(t *testing.T, h *uitest.Harness, name, text string) {
 	t.Helper()
-	require.NoError(t, h.Tester.Click(placeholder))
+	h.ClickField(name)
 	h.Tester.Type(text)
 	h.Settle()
 }
@@ -64,18 +64,18 @@ func TestEditorSaveNeedsAName(t *testing.T) {
 		return a
 	}
 	assert.True(t, info().Disabled, "an empty form can't be saved")
-	typeInto(t, h, "Game name", "   ")
+	typeInto(t, h, "Name", "   ")
 	assert.True(t, info().Disabled, "a blank name doesn't count")
-	typeInto(t, h, "Game name", "A")
+	typeInto(t, h, "Name", "A")
 	assert.False(t, info().Disabled, "a name is enough")
 }
 
 func TestEditorCreatesGame(t *testing.T) {
 	h := newHarness(t)
 	h.Open("/new")
-	typeInto(t, h, "Game name", "Game A")
-	typeInto(t, h, "-windowed", "-windowed -nosplash")
-	typeInto(t, h, "{appdata}/Game/Saves", "{home}/GameA/Saves")
+	typeInto(t, h, "Name", "Game A")
+	typeInto(t, h, "Arguments", "-windowed -nosplash")
+	typeInto(t, h, "Path on this device", "{home}/GameA/Saves")
 	h.Click("Save")
 	h.Settle()
 
@@ -95,11 +95,11 @@ func TestEditorCreatesGame(t *testing.T) {
 func TestEditorSecondSaveLocation(t *testing.T) {
 	h := newHarness(t)
 	h.Open("/new")
-	typeInto(t, h, "Game name", "Game A")
-	typeInto(t, h, "{appdata}/Game/Saves", "{home}/one")
+	typeInto(t, h, "Name", "Game A")
+	typeInto(t, h, "Path on this device", "{home}/one")
 	h.Click("Add")
 	// Both locations show the same placeholder; the empty one is the second.
-	typeInto(t, h, "{appdata}/Game/Saves", "{home}/two")
+	typeInto(t, h, "Path on this device", "{home}/two")
 	h.Click("Save")
 	h.Settle()
 
@@ -135,7 +135,7 @@ func TestEditorAsksBeforeDiscarding(t *testing.T) {
 	h := newHarness(t)
 	h.Open("/")
 	h.Open("/new")
-	typeInto(t, h, "Game name", "Game A")
+	typeInto(t, h, "Name", "Game A")
 
 	h.Shell.Navigate("/settings")
 	h.Settle()
@@ -167,10 +167,10 @@ func TestEditorEmulatedGameShowsEmulators(t *testing.T) {
 func TestEditorAddsANewEmulatorInADialog(t *testing.T) {
 	h := newHarness(t)
 	h.Open("/new/emulator")
-	typeInto(t, h, "Game name", "Zelda")
+	typeInto(t, h, "Name", "Zelda")
 	h.Click("New emulator…")
 	assert.True(t, h.Shell.Dialogs().Open())
-	typeInto(t, h, "Emulator name (e.g. Eden)", "Eden")
+	typeInto(t, h, "Name", "Eden")
 	h.Click("Save")
 	h.Settle()
 	assert.False(t, h.Shell.Dialogs().Open(), "the dialog closed")

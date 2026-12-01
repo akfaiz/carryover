@@ -143,6 +143,9 @@ func TestGamePageConflictShowsTheChoice(t *testing.T) {
 	h.Settle()
 	assert.Contains(t, h.Texts(), "Keep this device's saves")
 	assert.Contains(t, h.Texts(), "Keep cloud saves")
+	assert.Contains(t, h.Texts(), "Saves changed both on this device and in the cloud. Use “Sync now” to compare them and choose which to keep.",
+		"the header says there is a conflict")
+	assert.NotContains(t, h.Texts(), "Unresolved save conflict. Compare with cloud to choose a version.")
 }
 
 // The delete confirmation says where kept cloud saves can be found again, and
@@ -189,7 +192,8 @@ func TestGamePageNotSetUp(t *testing.T) {
 
 	view := uitest.MustGame(t, h, g.ID)
 	require.False(t, view.Ready)
-	assert.Contains(t, h.Texts(), "Set up saves for this device")
+	assert.Contains(t, h.Texts(), "Set up for this device")
+	assert.NotContains(t, h.Texts(), "Set up saves for this device", "the header's button is enough")
 	assert.NotContains(t, h.Texts(), "Compare with cloud")
 	assert.NotContains(t, h.Texts(), "Back up now")
 	n := 0
@@ -200,8 +204,21 @@ func TestGamePageNotSetUp(t *testing.T) {
 	}
 	assert.Equal(t, 1, n, "the setup hint shows once")
 
-	h.Click("Set up saves for this device")
+	h.Click("Set up for this device")
 	assert.Equal(t, "/edit/"+g.ID, h.Shell.Route())
+}
+
+// Without a cloud, the page says why "Sync now" is off.
+func TestGamePageSaysHowToSync(t *testing.T) {
+	const hint = "To sync saves, set up cloud storage on the Cloud page."
+	h := newHarness(t)
+	g := h.AddGame("Game A", t.TempDir())
+	h.Open("/game/" + g.ID)
+	assert.Contains(t, h.Texts(), hint)
+
+	h.UseLocalCloud()
+	h.Settle()
+	assert.NotContains(t, h.Texts(), hint)
 }
 
 // With emulators, the Saves card doesn't repeat the header's setup hint.

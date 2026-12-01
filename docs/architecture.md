@@ -176,6 +176,11 @@ game's hero artwork faded behind its top, across the whole window. A page's cont
 fills any window), `kit.PageWide` or `kit.PageForm` wide, and centered in a wider window. Toasts are drawn by `kit.Toaster` (bottom right, kind by icon, a countdown bar); a
 controller's buttons are shown with `kit.PadHints`.
 
+The window follows the desktop's settings: text size as a zoom of the whole content (`kit.TextZoom`, no further than leaves the
+main window's 900 x 600 minimum; the session wrapper window only in full screen) and high contrast (`kit.WithContrast`). The
+accent stays Carryover's. A text field is named for screen readers by the `kit.Labeled` around it, else by its
+placeholder.
+
 `TestPagesUseTheKitStyle` (`ui`) fails when a page, component, flow or prompt uses `ui.Button`, `ui.PrimaryButton`,
 `ui.Checkbox`, `ui.TextInput`, `ui.TextArea`, a literal font size or a glyph in place of an icon. A long page view is
 split by topic into files of its package (`pages/game`: `hero.go`, `saves.go`, `backups.go`, `steam.go`;

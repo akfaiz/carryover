@@ -21,12 +21,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Status colours (as on the desktop: ui/kit/palette.go), outside Material's roles. */
+/** Status colours (as on the desktop: ui/kit/palette.go), outside Material's roles. The light ones keep 4.5:1 as small text. */
 @Immutable
 data class StatusColors(val ok: Color, val warn: Color, val err: Color, val info: Color)
 
 val LocalStatusColors = staticCompositionLocalOf {
-    StatusColors(ok = Color(0xFF128A5A), warn = Color(0xFFB36B00), err = Color(0xFFD03030), info = Color(0xFF2F62E0))
+    StatusColors(ok = Color(0xFF0D6944), warn = Color(0xFF855000), err = Color(0xFFAC2828), info = Color(0xFF2F62E0))
 }
 
 // The desktop palette (ui/kit/palette.go: Bg, Bg2 = cards, Bg3 = raised, Bg4 = pressed) as Material 3 roles.
@@ -35,15 +35,15 @@ private val Light = lightColorScheme(
     onPrimary = Color.White,
     primaryContainer = Color(0xFFDCE5FD),
     onPrimaryContainer = Color(0xFF0E2A73),
-    secondary = Color(0xFF5F6578),
+    secondary = Color(0xFF575D6E),
     onSecondary = Color.White,
     secondaryContainer = Color(0xFFE0E3EC),
     onSecondaryContainer = Color(0xFF1B1E28),
-    tertiary = Color(0xFF128A5A),
+    tertiary = Color(0xFF0D6944),
     onTertiary = Color.White,
     tertiaryContainer = Color(0xFFCFEFDF),
     onTertiaryContainer = Color(0xFF053D27),
-    error = Color(0xFFD03030),
+    error = Color(0xFFAC2828),
     onError = Color.White,
     errorContainer = Color(0xFFFADADA),
     onErrorContainer = Color(0xFF5C0E0E),
@@ -52,7 +52,7 @@ private val Light = lightColorScheme(
     surface = Color(0xFFF5F6F9),
     onSurface = Color(0xFF1B1E28),
     surfaceVariant = Color(0xFFE0E3EC),
-    onSurfaceVariant = Color(0xFF5F6578),
+    onSurfaceVariant = Color(0xFF575D6E),
     surfaceContainerLowest = Color(0xFFFFFFFF),
     surfaceContainerLow = Color(0xFFE9EBF1),
     surfaceContainer = Color(0xFFE9EBF1),
@@ -101,7 +101,7 @@ private val Dark = darkColorScheme(
     inversePrimary = Color(0xFF2F62E0),
 )
 
-private val LightStatus = StatusColors(Color(0xFF128A5A), Color(0xFFB36B00), Color(0xFFD03030), Color(0xFF2F62E0))
+private val LightStatus = StatusColors(Color(0xFF0D6944), Color(0xFF855000), Color(0xFFAC2828), Color(0xFF2F62E0))
 private val DarkStatus = StatusColors(Color(0xFF3CCF91), Color(0xFFF5B84B), Color(0xFFFF6B6B), Color(0xFF5B8CFF))
 
 // The desktop's radii (ui/kit/tokens.go): RadiusSM 6, Radius 8, RadiusLG 12; extraLarge is its pill/chip radius.

@@ -110,15 +110,11 @@ func (p *Page) closeForm() {
 
 func (p *Page) row(c *ui.Context, first bool, ev services.EmulatorView) {
 	nav := p.u.Navigator()
-	t := c.Theme()
 	p.reflow.Row(ui.Column(c.Key(ev.ID)).Gap(kit.S2).Children(func() {
 		if !first {
 			ui.Divider(c)
 		}
 		ui.Row(c).Gap(kit.S3).AlignItems(ui.Center).Children(func() {
-			ui.Row(c).Width(40).Height(40).Radius(kit.Radius).Background(t.Accent.Alpha(0.14)).Center().Children(func() {
-				ui.Icon(c, kit.IconGamepad).FontSize(kit.IconMD).TextColor(t.Accent)
-			})
 			ui.Column(c).Gap(2).Grow(1).Shrink(1).Children(func() {
 				kit.ItemName(c, ev.Name)
 				ui.Row(c).Gap(kit.S2).AlignItems(ui.Center).Children(func() {

@@ -1,6 +1,7 @@
 package components_test
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -272,4 +273,46 @@ func wait(t *testing.T, h *uitest.Harness, ch chan string) string {
 	}
 	t.Fatal("nothing arrived")
 	return ""
+}
+
+// With every token a Linux device with Steam has, the list is taller than the
+// smallest window: it scrolls, and the pad reaches the last one in sight.
+func TestTokenListFitsASmallWindow(t *testing.T) {
+	h, p := harness(t)
+	var tokens []pathvar.Token
+	for i := range 16 {
+		tokens = append(tokens, pathvar.Token{Token: fmt.Sprintf("{token%02d}", i), Value: "/somewhere"})
+	}
+	in := components.NewPathInput(h.Shell, "g", tokens, "", "", nil)
+	p.draw = func(c *ui.Context) { in.View(c, "path") }
+	h.Tester.SetSize(900, 600)
+	h.Settle()
+	h.Click("Tokens")
+	grown := func() {
+		for range 8 {
+			h.Tester.Advance(200 * time.Millisecond)
+		}
+		h.Tester.Frame()
+	}
+	grown()
+
+	inSight := func(how string) {
+		last, ok := h.Tester.AccessByRole(ui.RoleButton, "{token15}   /somewhere")
+		require.True(t, ok)
+		assert.InDelta(t, kit.ControlHeight, last.Bounds.H, 1, "%s: the whole button shows", how)
+		assert.LessOrEqual(t, last.Bounds.Y+last.Bounds.H, float32(560), "%s: inside the dialog", how)
+	}
+	h.Tester.Scroll(450, 300, 0, 1e6) // the wheel
+	h.Settle()
+	grown()
+	inSight("scrolled with the wheel")
+	h.Tester.Scroll(450, 300, 0, -1e6)
+	h.Settle()
+
+	for range 20 {
+		h.Shell.Navigator().Press(kit.PadDown)
+		h.Settle()
+		grown()
+	}
+	inSight("walked down with the pad")
 }

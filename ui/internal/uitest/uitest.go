@@ -107,3 +107,13 @@ func (h *Harness) Click(label string) {
 	require.NoError(h.T, h.Tester.Click(label))
 	h.Settle()
 }
+
+// ClickField clicks the text field assistive technology knows as name, so that
+// it takes what is typed next.
+func (h *Harness) ClickField(name string) {
+	h.T.Helper()
+	a, ok := h.Tester.AccessByRole(ui.RoleTextField, name)
+	require.True(h.T, ok, "no text field named %q", name)
+	h.Tester.ClickAt(a.Bounds.X+a.Bounds.W/2, a.Bounds.Y+a.Bounds.H/2)
+	h.Settle()
+}

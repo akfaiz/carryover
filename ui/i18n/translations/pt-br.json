@@ -222,6 +222,8 @@
   "This provider isn't included in Carryover": "Este provedor não está incluído no Carryover",
   "Unlink": "Desvincular",
   "Unresolved save conflict. Compare with cloud to choose a version.": "Conflito de saves não resolvido. Compare com a nuvem para escolher uma versão.",
+  "Saves changed both on this device and in the cloud. Use “Sync now” to compare them and choose which to keep.": "Os saves mudaram neste dispositivo e na nuvem. Use “Sincronizar agora” para compará-los e escolher quais manter.",
+  "To sync saves, set up cloud storage on the Cloud page.": "Para sincronizar os saves, configure o armazenamento na nuvem na página Nuvem.",
   "Update Steam shortcut": "Atualizar atalho da Steam",
   "Uploaded saves": "Saves enviados",
   "Use": "Usar",

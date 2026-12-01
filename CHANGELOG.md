@@ -7,8 +7,28 @@ All notable changes to Carryover are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- In the desktop's dark theme, text on blue buttons is now dark, as on Android, so it is easier to read. In the light
+  theme, on desktop and Android, the green, orange and red status colors and the gray text are darker, and on desktop
+  so is blue text.
+- The desktop game page says at the top when a game has a save conflict and how to settle it, and says why **Sync
+  now** is off without cloud storage. A game that needs setup has one setup button instead of two, and **Add to
+  Steam** no longer competes with **Play**. The emulator list drops the icon every emulator shared.
+
 ### Fixed
 
+- The desktop app now follows your system's larger text size (Windows and Linux) and high contrast setting. Larger
+  text grows the whole window's content, as far as the window's size allows: a maximized 1080p window grows up to
+  about 170%, one at the smallest size not at all. The session window opened from Steam
+  follows only in full screen.
+- Screen readers now announce desktop text fields by their label, not by the example text in them.
+- In a small window, long dialogs such as the game import lists no longer push their buttons out of the window. The
+  list scrolls in the room that is left. The game editor's list of path tokens now scrolls too, so its last entries can
+  be reached.
+- With a controller, you can now see which button is selected when it is a blue one, such as **Keep cloud saves** in
+  a save conflict. The selection ring was the same blue as the button; it is now white, or near black in the light
+  theme.
 - Keeping this device's saves in a conflict now always backs up the cloud saves they replace, also with cloud backups
   off (the last 5 per game). Before, the conflict dialog said the other version was backed up, but with backups off
   (the default) it wasn't. That choice takes a little longer, as the cloud saves are downloaded first.

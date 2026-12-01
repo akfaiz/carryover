@@ -222,6 +222,8 @@
   "This provider isn't included in Carryover": "Penyedia ini tidak disertakan dalam Carryover",
   "Unlink": "Putuskan tautan",
   "Unresolved save conflict. Compare with cloud to choose a version.": "Konflik save belum terselesaikan. Bandingkan dengan cloud untuk memilih versi.",
+  "Saves changed both on this device and in the cloud. Use “Sync now” to compare them and choose which to keep.": "Save berubah di perangkat ini dan di cloud. Gunakan “Sinkronkan sekarang” untuk membandingkannya dan memilih yang dipertahankan.",
+  "To sync saves, set up cloud storage on the Cloud page.": "Untuk menyinkronkan save, atur penyimpanan cloud di halaman Cloud.",
   "Update Steam shortcut": "Perbarui pintasan Steam",
   "Uploaded saves": "Save diunggah",
   "Use": "Pakai",

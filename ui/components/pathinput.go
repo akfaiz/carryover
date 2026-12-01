@@ -81,18 +81,24 @@ func (p *PathInput) View(c *ui.Context, key any) ui.Element {
 	})
 }
 
+// tokenListHeight is the tallest the list of tokens gets before it scrolls.
+const tokenListHeight float32 = 480
+
 // showTokens lists the tokens in a dialog; picking one adds it to the path.
 func (p *PathInput) showTokens() {
 	var d *kit.Dialog
 	d = p.u.Dialogs().Show(&kit.Dialog{Title: i18n.L("Tokens"), Width: 560, Body: func(c *ui.Context, nav *kit.Navigator) {
-		for i, t := range p.tokens {
-			desc := t.Value
-			if desc == "" {
-				desc = i18n.Text(t.Description, t.DescriptionMsg)
+		// A device can have more tokens than a small window holds.
+		kit.ScrollBox(c, tokenListHeight, kit.S3, func() {
+			for i, t := range p.tokens {
+				desc := t.Value
+				if desc == "" {
+					desc = i18n.Text(t.Description, t.DescriptionMsg)
+				}
+				kit.Btn(c, nav, [3]any{"path-token", p.gameID, i}, kit.BtnSecondary, nil, t.Token+"   "+desc, func() { d.Close(); p.insert(t.Token) }).
+					AlignSelf(ui.Stretch).Justify(ui.Start).Shrink(0)
 			}
-			kit.Btn(c, nav, [3]any{"path-token", p.gameID, i}, kit.BtnSecondary, nil, t.Token+"   "+desc, func() { d.Close(); p.insert(t.Token) }).
-				AlignSelf(ui.Stretch).Justify(ui.Start)
-		}
+		})
 	}})
 }
 

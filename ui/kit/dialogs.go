@@ -129,7 +129,9 @@ func (h *Dialogs) View(c *ui.Context, nav *Navigator) {
 			m := modal(c, h.ids[d], &open, func() {
 				ww, _ := c.Size()
 				w := d.width(ww) // never wider than the window
-				ui.Column(c).Width(w).MaxWidth(w).Padding(S6).Gap(S3).Children(func() {
+				// It shrinks to the modal's height, so that what in it can (a list, a
+				// ScrollBox) gives up room and the buttons below stay in sight.
+				ui.Column(c).Width(w).MaxWidth(w).Shrink(1).MinHeight(0).Padding(S6).Gap(S3).Children(func() {
 					if d.Title != "" {
 						Heading(c, d.Title).Wrap()
 					}

@@ -184,7 +184,7 @@ func (p *Page) steamForm(c *ui.Context, o steamFormOpts) {
 			addLabel = i18n.L("Update Steam shortcut")
 		}
 		ui.Row(c).Gap(kit.S2).Children(func() {
-			p.btn(c, "steam-add", kit.BtnPrimary, nil, addLabel, o.Busy || o.User == "", o.OnAdd)
+			p.btn(c, "steam-add", kit.BtnSecondary, nil, addLabel, o.Busy || o.User == "", o.OnAdd)
 			if g.Device.SteamAppID != "" {
 				remove()
 			}
