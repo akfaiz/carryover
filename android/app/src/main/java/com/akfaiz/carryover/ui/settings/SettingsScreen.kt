@@ -64,6 +64,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -90,6 +91,7 @@ import com.akfaiz.carryover.ui.kit.Pill
 import com.akfaiz.carryover.ui.kit.SectionCard
 import com.akfaiz.carryover.ui.kit.Spinner
 import com.akfaiz.carryover.ui.kit.Tone
+import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.nav.Screen
 import com.akfaiz.carryover.ui.state.backupChoices
@@ -248,7 +250,6 @@ fun SettingsScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
                         Icons.Outlined.Sync,
                         stringResource(R.string.setting_background_sync),
                         stringResource(R.string.setting_background_sync_hint),
-                        detailLines = Int.MAX_VALUE,
                         onClick = { vm.setBackgroundSync(!state.backgroundSync) },
                         trailing = { Switch(checked = state.backgroundSync, onCheckedChange = vm::setBackgroundSync) },
                     )
@@ -412,7 +413,7 @@ private fun ConfirmDeviceDialog(
         confirmButton = {
             AppButton(onClick = onConfirm, kind = if (danger) BtnKind.Danger else BtnKind.Primary) { Text(action) }
         },
-        dismissButton = { AppButton(onClick = onDismiss, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+        dismissButton = { AppButton(onClick = onDismiss, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
     )
 }
 
@@ -448,7 +449,6 @@ private fun LogsRow(vm: SettingsViewModel) {
         Icons.Outlined.BugReport,
         stringResource(R.string.about_logs),
         stringResource(R.string.about_logs_hint),
-        detailLines = Int.MAX_VALUE,
         trailing = null,
     )
     Row(
@@ -499,7 +499,9 @@ private fun ThemeChoice(theme: String, onChange: (String) -> Unit) = SegmentedCh
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SegmentedChoice(options: List<Pair<String, Int>>, chosen: String, onChange: (String) -> Unit) {
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(start = 56.dp, end = 16.dp, bottom = 12.dp)) {
+    // Under the row's text; with large text the segments need that indent, or their words are cut.
+    val indent = if (LocalDensity.current.fontScale > 1.3f) 16.dp else 56.dp
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(start = indent, end = 16.dp, bottom = 12.dp)) {
         options.forEachIndexed { i, (value, label) ->
             SegmentedButton(
                 selected = chosen == value,

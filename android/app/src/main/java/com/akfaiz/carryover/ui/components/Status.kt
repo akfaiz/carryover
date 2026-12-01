@@ -3,7 +3,10 @@ package com.akfaiz.carryover.ui.components
 import android.icu.text.RelativeDateTimeFormatter
 import android.icu.util.ULocale
 import android.text.format.DateUtils
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -17,8 +20,10 @@ import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,6 +31,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.akfaiz.carryover.R
 import com.akfaiz.carryover.core.GameStatus
@@ -36,6 +42,7 @@ import com.akfaiz.carryover.ui.kit.color
 import com.akfaiz.carryover.ui.kit.crossOver
 import com.akfaiz.carryover.ui.state.Badge
 import com.akfaiz.carryover.ui.state.formatBytes
+import com.akfaiz.carryover.ui.state.newestChange
 
 /** The colour of a status, as on the desktop (components/statusof.go): a conflict is an error, a game that needs setup a warning. */
 val Badge.tone: Tone
@@ -145,4 +152,29 @@ fun describe(s: Summary): String {
         files = stringResource(R.string.files_stored, files, formatBytes(s.storedBytes))
     }
     return if (s.deviceName.isNotEmpty()) stringResource(R.string.conflict_from, files, s.deviceName) else files
+}
+
+/** An RFC 3339 time from the core as a date and time in the app's language; as given if it doesn't parse. */
+@Composable
+fun dateTime(rfc3339: String): String {
+    val millis = runCatching { java.time.OffsetDateTime.parse(rfc3339).toInstant().toEpochMilli() }.getOrNull()
+        ?: return rfc3339
+    val locale = LocalConfiguration.current.locales[0]
+    return java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT, locale)
+        .format(java.util.Date(millis))
+}
+
+/**
+ * One side of a conflict ([label] takes what it holds): its saves, when they
+ * last changed and, when [newer], that they changed after the other side's.
+ */
+@Composable
+fun ConflictSide(@StringRes label: Int, s: Summary, newer: Boolean, modifier: Modifier = Modifier, style: TextStyle = LocalTextStyle.current) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(stringResource(label, describe(s)), style = style)
+        if (newestChange(s) != null) {
+            Text(stringResource(R.string.conflict_changed, dateTime(s.newest)), style = style)
+        }
+        if (newer) Pill(stringResource(R.string.conflict_newer), Tone.Ok)
+    }
 }

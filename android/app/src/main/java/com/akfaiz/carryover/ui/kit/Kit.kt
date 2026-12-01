@@ -117,7 +117,7 @@ fun AppButton(
     content: @Composable RowScope.() -> Unit,
 ) {
     val shape = MaterialTheme.shapes.small
-    val mod = if (large) modifier.heightIn(min = 52.dp) else modifier
+    val mod = (if (large) modifier.heightIn(min = 52.dp) else modifier).focusRing(shape)
     val inner: @Composable RowScope.() -> Unit = {
         if (icon != null) {
             Icon(icon, contentDescription = null, Modifier.size(18.dp))

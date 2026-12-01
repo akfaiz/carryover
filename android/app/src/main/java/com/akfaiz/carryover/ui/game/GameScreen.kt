@@ -81,6 +81,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.akfaiz.carryover.ui.components.ConflictSide
 import com.akfaiz.carryover.ui.components.coreText
 import com.akfaiz.carryover.R
 import com.akfaiz.carryover.core.ArtKind
@@ -93,7 +94,6 @@ import com.akfaiz.carryover.ui.components.Arriving
 import com.akfaiz.carryover.ui.components.CoverImage
 import com.akfaiz.carryover.ui.components.Placeholder
 import com.akfaiz.carryover.ui.components.StatusBadge
-import com.akfaiz.carryover.ui.components.describe
 import com.akfaiz.carryover.ui.components.folderLocation
 import com.akfaiz.carryover.ui.components.headerArt
 import com.akfaiz.carryover.ui.components.rememberDocumentName
@@ -109,6 +109,7 @@ import com.akfaiz.carryover.ui.kit.SubCard
 import com.akfaiz.carryover.ui.kit.Tone
 import com.akfaiz.carryover.ui.kit.color
 import com.akfaiz.carryover.ui.kit.crossOver
+import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.kit.focusRing
 import com.akfaiz.carryover.ui.kit.inert
 import com.akfaiz.carryover.ui.kit.sharedCover
@@ -116,9 +117,11 @@ import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.nav.Screen
 import com.akfaiz.carryover.ui.state.AppViewModel
 import com.akfaiz.carryover.ui.state.Badge
+import com.akfaiz.carryover.ui.state.NewerSide
 import com.akfaiz.carryover.ui.state.UiState
 import com.akfaiz.carryover.ui.state.badgeOf
 import com.akfaiz.carryover.ui.state.isContentUri
+import com.akfaiz.carryover.ui.state.newerSide
 import com.akfaiz.carryover.ui.state.profileTitle
 
 @Composable
@@ -286,7 +289,7 @@ private fun Header(g: GameView, badge: Badge, vm: AppViewModel, nav: Nav) {
                                 kind = BtnKind.Danger,
                             ) { Text(stringResource(R.string.action_delete)) }
                         },
-                        dismissButton = { AppButton(onClick = { deleting = false }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+                        dismissButton = { AppButton(onClick = { deleting = false }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
                     )
                 }
             }
@@ -483,13 +486,14 @@ private fun ConflictCard(g: GameView, p: Profile, vm: AppViewModel) {
         content = {
             plan?.let {
                 // What each side has, as on the desktop's two boxes.
-                SubCard { Text(stringResource(R.string.conflict_this_device, describe(it.local)), style = MaterialTheme.typography.bodySmall) }
-                SubCard { Text(stringResource(R.string.conflict_cloud, describe(it.remote)), style = MaterialTheme.typography.bodySmall) }
+                val newer = newerSide(it.local, it.remote)
+                SubCard { ConflictSide(R.string.conflict_this_device, it.local, newer == NewerSide.Local, style = MaterialTheme.typography.bodySmall) }
+                SubCard { ConflictSide(R.string.conflict_cloud, it.remote, newer == NewerSide.Cloud, style = MaterialTheme.typography.bodySmall) }
             }
         },
         actions = {
             AppButton(onClick = { vm.sync(p.key, profileTitle(g, p), Resolution.Local) }) { Text(stringResource(R.string.action_keep_local)) }
-            AppButton(onClick = { vm.sync(p.key, profileTitle(g, p), Resolution.Cloud) }, kind = BtnKind.Secondary) {
+            AppButton(onClick = { vm.sync(p.key, profileTitle(g, p), Resolution.Cloud) }) {
                 Text(stringResource(R.string.action_keep_cloud))
             }
         },

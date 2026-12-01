@@ -43,6 +43,7 @@ import com.akfaiz.carryover.ui.kit.PageColumn
 import com.akfaiz.carryover.ui.kit.PageTopBar
 import com.akfaiz.carryover.ui.kit.SectionCard
 import com.akfaiz.carryover.ui.kit.Spinner
+import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.state.daysLeft
 import com.akfaiz.carryover.ui.state.formatBytes
@@ -161,7 +162,7 @@ fun TrashScreen(nav: Nav, vm: TrashViewModel = viewModel()) {
                     kind = BtnKind.Danger,
                 ) { Text(stringResource(R.string.action_delete)) }
             },
-            dismissButton = { AppButton(onClick = { forLeftover = null }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { AppButton(onClick = { forLeftover = null }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }
@@ -224,7 +225,7 @@ private fun DeleteForeverDialog(name: String, onKeepSaves: () -> Unit, onWithSav
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
                 AppButton(onClick = onWithSaves, kind = BtnKind.Danger) { Text(stringResource(R.string.action_delete_with_saves)) }
                 AppButton(onClick = onKeepSaves, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_delete_keep_saves)) }
-                AppButton(onClick = onDismiss, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) }
+                AppButton(onClick = onDismiss, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) }
             }
         },
     )

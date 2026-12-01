@@ -1,10 +1,13 @@
 package com.akfaiz.carryover.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,6 +21,9 @@ import com.akfaiz.carryover.core.Prompt
 import com.akfaiz.carryover.core.PromptKind
 import com.akfaiz.carryover.ui.kit.AppButton
 import com.akfaiz.carryover.ui.kit.BtnKind
+import com.akfaiz.carryover.ui.kit.dpadStart
+import com.akfaiz.carryover.ui.state.NewerSide
+import com.akfaiz.carryover.ui.state.newerSide
 
 /** A question from a play session (before or after playing); the session waits for the answer. */
 @Composable
@@ -27,20 +33,21 @@ fun PromptDialog(p: Prompt, onAnswer: (String) -> Unit) {
             onDismissRequest = {},
             title = { Text(stringResource(R.string.prompt_conflict_title, p.gameName)) },
             text = {
-                Column {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(stringResource(if (p.beforePlay) R.string.prompt_conflict_play else R.string.prompt_conflict_keep))
                     p.conflict?.let {
-                        Text(stringResource(R.string.conflict_this_device, describe(it.local)), Modifier.padding(top = 12.dp))
-                        Text(stringResource(R.string.conflict_cloud, describe(it.remote)), Modifier.padding(top = 4.dp))
+                        val newer = newerSide(it.local, it.remote)
+                        ConflictSide(R.string.conflict_this_device, it.local, newer == NewerSide.Local, Modifier.padding(top = 12.dp))
+                        ConflictSide(R.string.conflict_cloud, it.remote, newer == NewerSide.Cloud, Modifier.padding(top = 8.dp))
                     }
                 }
             },
             confirmButton = {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.End) {
                     AppButton(onClick = { onAnswer(Answer.Local.wire) }) { Text(stringResource(R.string.action_keep_local)) }
-                    AppButton(onClick = { onAnswer(Answer.Cloud.wire) }, kind = BtnKind.Secondary) { Text(stringResource(R.string.action_keep_cloud)) }
+                    AppButton(onClick = { onAnswer(Answer.Cloud.wire) }) { Text(stringResource(R.string.action_keep_cloud)) }
                     // Skip leaves both sides as they are: before playing, the game starts with this device's saves.
-                    AppButton(onClick = { onAnswer(Answer.Skip.wire) }, kind = BtnKind.Ghost) {
+                    AppButton(onClick = { onAnswer(Answer.Skip.wire) }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) {
                         Text(stringResource(if (p.beforePlay) R.string.action_play_no_sync else R.string.action_decide_later))
                     }
                 }
@@ -59,7 +66,9 @@ fun PromptDialog(p: Prompt, onAnswer: (String) -> Unit) {
             },
             text = { Text(stringResource(R.string.prompt_lock_text)) },
             confirmButton = { AppButton(onClick = { onAnswer(Answer.Yes.wire) }) { Text(stringResource(R.string.action_play_anyway)) } },
-            dismissButton = { AppButton(onClick = { onAnswer(Answer.No.wire) }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_dont_play)) } },
+            dismissButton = {
+                AppButton(onClick = { onAnswer(Answer.No.wire) }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_dont_play)) }
+            },
         )
         PromptKind.SyncError -> AlertDialog(
             onDismissRequest = {},
@@ -79,7 +88,11 @@ fun PromptDialog(p: Prompt, onAnswer: (String) -> Unit) {
                 }
             },
             dismissButton = if (p.beforePlay) {
-                { AppButton(onClick = { onAnswer(Answer.No.wire) }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_dont_play)) } }
+                {
+                    AppButton(onClick = { onAnswer(Answer.No.wire) }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) {
+                        Text(stringResource(R.string.action_dont_play))
+                    }
+                }
             } else {
                 null
             },

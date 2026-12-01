@@ -64,6 +64,7 @@ import com.akfaiz.carryover.ui.kit.SectionCard
 import com.akfaiz.carryover.ui.kit.Spinner
 import com.akfaiz.carryover.ui.kit.Tone
 import com.akfaiz.carryover.ui.kit.color
+import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.nav.Screen
 import com.akfaiz.carryover.ui.state.defaultRemoteName
@@ -184,7 +185,7 @@ fun CloudScreen(nav: Nav, vm: CloudViewModel = viewModel()) {
                     vm.deleteRemote(name)
                 }, kind = BtnKind.Danger) { Text(stringResource(R.string.action_delete)) }
             },
-            dismissButton = { AppButton(onClick = { deleting = null }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { AppButton(onClick = { deleting = null }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }

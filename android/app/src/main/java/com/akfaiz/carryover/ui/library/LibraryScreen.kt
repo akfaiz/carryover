@@ -57,6 +57,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -138,8 +139,8 @@ fun LibraryScreen(state: UiState, vm: AppViewModel, nav: Nav) {
             modifier = Modifier.fillMaxSize().padding(padding),
         ) {
             LazyVerticalGrid(
-                // Three covers across a phone, more on wider screens.
-                columns = GridCells.Adaptive(minSize = 104.dp),
+                // Three covers across a phone, more on wider screens, fewer with large text.
+                columns = GridCells.Adaptive(minSize = tileMinWidth(LocalDensity.current.fontScale).dp),
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

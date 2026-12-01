@@ -107,10 +107,12 @@
     <string name="game_play_with">Jugar con</string>
     <string name="game_choose_app_title">Elegir la app de %1$s</string>
     <string name="game_conflict_title">Las partidas cambiaron en ambos lados</string>
-    <string name="game_conflict_text">Elige qué partidas conservar. Las del otro lado se reemplazan.</string>
+    <string name="game_conflict_text">Elige qué partidas conservar. Las del otro lado se reemplazan, y se guarda una copia de ellas.</string>
     <string name="conflict_this_device">Este dispositivo: %1$s</string>
     <string name="conflict_cloud">Nube: %1$s</string>
     <string name="conflict_from">%1$s, de %2$s</string>
+    <string name="conflict_changed">Último cambio: %1$s</string>
+    <string name="conflict_newer">Más reciente</string>
     <string name="files_stored">%1$s, %2$s en la nube (comprimido)</string>
     <plurals name="files_size">
         <item quantity="one">%1$d archivo, %2$s</item>
@@ -123,8 +125,8 @@
 
     <!-- Questions while starting or ending a game -->
     <string name="prompt_conflict_title">%1$s: las partidas cambiaron en ambos lados</string>
-    <string name="prompt_conflict_play">Elige con qué partidas jugar. Las del otro lado se reemplazan.</string>
-    <string name="prompt_conflict_keep">Elige qué partidas conservar. Las del otro lado se reemplazan.</string>
+    <string name="prompt_conflict_play">Elige con qué partidas jugar. Las del otro lado se reemplazan, y se guarda una copia de ellas.</string>
+    <string name="prompt_conflict_keep">Elige qué partidas conservar. Las del otro lado se reemplazan, y se guarda una copia de ellas.</string>
     <string name="prompt_lock_title">%1$s se está jugando en %2$s</string>
     <string name="prompt_lock_another">otro dispositivo</string>
     <string name="prompt_lock_text">Si también juegas aquí, pueden quedar dos conjuntos de partidas que no se pueden combinar. ¿Jugar de todos modos?</string>
@@ -393,6 +395,8 @@
     <string name="notif_checking">Comprobando las sesiones de juego…</string>
     <string name="notif_auto">Tus partidas se suben cuando sales del juego.</string>
     <string name="notif_manual">Toca He terminado de jugar cuando acabes para que se suban tus partidas.</string>
+    <string name="notif_offline_auto">Sin conexión: no se sincronizó nada antes de jugar. Tus partidas se suben después de salir del juego, cuando haya conexión.</string>
+    <string name="notif_offline_manual">Sin conexión: no se sincronizó nada antes de jugar. Toca He terminado de jugar cuando acabes; tus partidas se suben cuando haya conexión.</string>
     <string name="notif_playing">Jugando a %1$s</string>
     <string name="result_failed">%1$s: falló la subida</string>
     <string name="result_offline">%1$s: sin conexión</string>

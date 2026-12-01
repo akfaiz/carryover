@@ -57,6 +57,7 @@ import com.akfaiz.carryover.ui.kit.LocalPageInsets
 import com.akfaiz.carryover.ui.kit.PageColumn
 import com.akfaiz.carryover.ui.kit.PageTopBar
 import com.akfaiz.carryover.ui.kit.SectionCard
+import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.nav.Screen
 import com.akfaiz.carryover.ui.state.AppViewModel
@@ -278,7 +279,7 @@ private fun EmulatorEditor(e: EmulatorView, vm: AppViewModel, nav: Nav, modifier
                     nav.back()
                 }, kind = BtnKind.Danger) { Text(stringResource(R.string.action_remove)) }
             },
-            dismissButton = { AppButton(onClick = { removing = false }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { AppButton(onClick = { removing = false }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
     if (deleting) {
@@ -295,7 +296,7 @@ private fun EmulatorEditor(e: EmulatorView, vm: AppViewModel, nav: Nav, modifier
                     kind = BtnKind.Danger,
                 ) { Text(stringResource(R.string.action_delete)) }
             },
-            dismissButton = { AppButton(onClick = { deleting = false }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { AppButton(onClick = { deleting = false }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
     if (picking) {

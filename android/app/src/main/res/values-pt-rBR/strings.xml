@@ -107,10 +107,12 @@
     <string name="game_play_with">Jogar com</string>
     <string name="game_choose_app_title">Escolha o app de %1$s</string>
     <string name="game_conflict_title">Os saves mudaram nos dois lados</string>
-    <string name="game_conflict_text">Escolha quais saves manter. Os do outro lado são substituídos.</string>
+    <string name="game_conflict_text">Escolha quais saves manter. Os do outro lado são substituídos, e um backup deles é guardado.</string>
     <string name="conflict_this_device">Este dispositivo: %1$s</string>
     <string name="conflict_cloud">Nuvem: %1$s</string>
     <string name="conflict_from">%1$s, de %2$s</string>
+    <string name="conflict_changed">Última alteração: %1$s</string>
+    <string name="conflict_newer">Mais recente</string>
     <string name="files_stored">%1$s, %2$s na nuvem (compactado)</string>
     <plurals name="files_size">
         <item quantity="one">%1$d arquivo, %2$s</item>
@@ -123,8 +125,8 @@
 
     <!-- Questions while starting or ending a game -->
     <string name="prompt_conflict_title">%1$s: os saves mudaram nos dois lados</string>
-    <string name="prompt_conflict_play">Escolha com quais saves jogar. Os do outro lado são substituídos.</string>
-    <string name="prompt_conflict_keep">Escolha quais saves manter. Os do outro lado são substituídos.</string>
+    <string name="prompt_conflict_play">Escolha com quais saves jogar. Os do outro lado são substituídos, e um backup deles é guardado.</string>
+    <string name="prompt_conflict_keep">Escolha quais saves manter. Os do outro lado são substituídos, e um backup deles é guardado.</string>
     <string name="prompt_lock_title">%1$s está sendo jogado em %2$s</string>
     <string name="prompt_lock_another">outro dispositivo</string>
     <string name="prompt_lock_text">Jogar aqui também pode gerar dois conjuntos de saves que não podem ser unidos. Jogar mesmo assim?</string>
@@ -393,6 +395,8 @@
     <string name="notif_checking">Verificando sessões de jogo…</string>
     <string name="notif_auto">Seus saves são enviados quando você sai do jogo.</string>
     <string name="notif_manual">Toque em Terminei de jogar quando acabar, para seus saves serem enviados.</string>
+    <string name="notif_offline_auto">Sem conexão: nada foi sincronizado antes de jogar. Seus saves são enviados depois que você sai do jogo, quando houver conexão.</string>
+    <string name="notif_offline_manual">Sem conexão: nada foi sincronizado antes de jogar. Toque em Terminei de jogar quando acabar; seus saves são enviados quando houver conexão.</string>
     <string name="notif_playing">Jogando %1$s</string>
     <string name="result_failed">%1$s: o envio falhou</string>
     <string name="result_offline">%1$s: offline</string>

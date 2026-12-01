@@ -50,6 +50,7 @@ import com.akfaiz.carryover.ui.kit.AppButton
 import com.akfaiz.carryover.ui.kit.BtnKind
 import com.akfaiz.carryover.ui.kit.Hint
 import com.akfaiz.carryover.ui.kit.SectionCard
+import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.nav.Screen
 import com.akfaiz.carryover.ui.state.AppViewModel
@@ -165,7 +166,7 @@ fun ProfileEditCard(g: GameView, p: Profile, state: UiState, vm: AppViewModel, n
                     vm.setSlots(p.key, p.slots.filter { it.key != sl.key })
                 }, kind = BtnKind.Danger) { Text(stringResource(R.string.action_remove)) }
             },
-            dismissButton = { AppButton(onClick = { removing = null }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { AppButton(onClick = { removing = null }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }

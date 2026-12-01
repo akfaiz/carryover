@@ -41,3 +41,9 @@ internal fun libraryList(games: List<GameView>, emulators: List<EmulatorView>, q
         showFilters = attention.isNotEmpty() || ready.size < games.size || filter != LibraryFilter.All,
     )
 }
+
+/**
+ * The narrowest a cover gets, in dp: three across a phone. It widens with the system's text size, so that a tile's name
+ * and status still read: by half at most, which keeps two across a phone at 200%.
+ */
+internal fun tileMinWidth(fontScale: Float): Float = 104f * fontScale.coerceIn(1f, 1.5f)

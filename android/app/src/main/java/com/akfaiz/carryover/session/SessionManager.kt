@@ -77,10 +77,11 @@ class SessionManager(
     /** A game whose session ended because the user left it: if it comes back, it is offered to be tracked again. */
     private class Recent(val key: String, val pkg: String, val title: String, val endedAt: Long)
 
-    /** What the ongoing notification shows. */
-    data class Snapshot(val playing: List<String>, val uploading: Boolean, val waiting: List<String>)
+    /** What the ongoing notification shows; [offline]: a game watched started without syncing. */
+    data class Snapshot(val playing: List<String>, val uploading: Boolean, val waiting: List<String>, val offline: Boolean = false)
 
     private val watches = ConcurrentHashMap<String, Watch>()
+    private val startedOffline: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val recent = ConcurrentHashMap<String, Recent>()
     private var lastQuery = 0L
     private var frontPkg: String? = null
@@ -114,7 +115,13 @@ class SessionManager(
         playing = watches.values.map { it.title },
         uploading = _ending.value.isNotEmpty(),
         waiting = recent.values.map { it.title },
+        offline = watches.keys.any { it in startedOffline },
     )
+
+    /** How the session of [key] about to be watched started: [offline], without syncing first. */
+    fun startedOffline(key: String, offline: Boolean) {
+        if (offline) startedOffline += key else startedOffline -= key
+    }
 
     /** The poll starts: events from just before (the game's start) on are looked at. */
     fun startPolling() {
@@ -191,6 +198,7 @@ class SessionManager(
      */
     fun end(key: String, rememberForTracking: Boolean = false) {
         val w = watches.remove(key)
+        startedOffline -= key
         if (key in _ending.getAndUpdate { it + key }) return
         val title = w?.title ?: key
         if (rememberForTracking && w != null && w.pkg.isNotEmpty()) {

@@ -104,10 +104,12 @@
     <string name="game_play_with">Main dengan</string>
     <string name="game_choose_app_title">Pilih aplikasi %1$s</string>
     <string name="game_conflict_title">Save berubah di kedua sisi</string>
-    <string name="game_conflict_text">Pilih save mana yang dipertahankan. Save di sisi lain akan diganti.</string>
+    <string name="game_conflict_text">Pilih save mana yang dipertahankan. Save di sisi lain akan diganti, dan cadangannya disimpan.</string>
     <string name="conflict_this_device">Perangkat ini: %1$s</string>
     <string name="conflict_cloud">Cloud: %1$s</string>
     <string name="conflict_from">%1$s, dari %2$s</string>
+    <string name="conflict_changed">Terakhir diubah %1$s</string>
+    <string name="conflict_newer">Lebih baru</string>
     <string name="files_stored">%1$s, %2$s di cloud (terkompresi)</string>
     <plurals name="files_size">
         <item quantity="other">%1$d file, %2$s</item>
@@ -118,8 +120,8 @@
 
     <!-- Questions while starting or ending a game -->
     <string name="prompt_conflict_title">%1$s: save berubah di kedua sisi</string>
-    <string name="prompt_conflict_play">Pilih save mana yang dipakai bermain. Save di sisi lain akan diganti.</string>
-    <string name="prompt_conflict_keep">Pilih save mana yang dipertahankan. Save di sisi lain akan diganti.</string>
+    <string name="prompt_conflict_play">Pilih save mana yang dipakai bermain. Save di sisi lain akan diganti, dan cadangannya disimpan.</string>
+    <string name="prompt_conflict_keep">Pilih save mana yang dipertahankan. Save di sisi lain akan diganti, dan cadangannya disimpan.</string>
     <string name="prompt_lock_title">%1$s sedang dimainkan di %2$s</string>
     <string name="prompt_lock_another">perangkat lain</string>
     <string name="prompt_lock_text">Bermain di sini juga bisa menghasilkan dua set save yang tidak dapat digabungkan. Tetap main?</string>
@@ -377,6 +379,8 @@
     <string name="notif_checking">Memeriksa sesi bermain…</string>
     <string name="notif_auto">Save Anda diunggah saat Anda meninggalkan game.</string>
     <string name="notif_manual">Ketuk Selesai bermain saat Anda selesai, agar save Anda diunggah.</string>
+    <string name="notif_offline_auto">Offline: tidak ada yang disinkronkan sebelum bermain. Save Anda diunggah setelah Anda meninggalkan game, saat sudah online.</string>
+    <string name="notif_offline_manual">Offline: tidak ada yang disinkronkan sebelum bermain. Ketuk Selesai bermain saat Anda selesai; save Anda diunggah saat sudah online.</string>
     <string name="notif_playing">Memainkan %1$s</string>
     <string name="result_failed">%1$s: unggahan gagal</string>
     <string name="result_offline">%1$s: offline</string>

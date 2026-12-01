@@ -6,6 +6,7 @@ import com.akfaiz.carryover.core.GameView
 import com.akfaiz.carryover.core.Profile
 import com.akfaiz.carryover.core.ProfileView
 import com.akfaiz.carryover.core.SaveSlot
+import com.akfaiz.carryover.core.Summary
 import com.akfaiz.carryover.core.SyncEvent
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.nav.Screen
@@ -286,5 +287,20 @@ class DisplayLogicTest {
         assertEquals(listOf("ULUS10067_*"), shownFilters(listOf("ULUS10067_*", "ULUS10067_*/" + "**")))
         assertEquals("a twin alone is the pattern", listOf("saves/" + "**"), shownFilters(listOf("saves/" + "**")))
         assertEquals(emptyList<String>(), shownFilters(emptyList()))
+    }
+
+    @Test
+    fun theSideThatChangedLaterIsTheNewerOne() {
+        val early = Summary(files = 1, newest = "2026-11-29T09:12:00Z")
+        val late = Summary(files = 1, newest = "2026-11-30T21:04:00+07:00")
+        val none = Summary(newest = "0001-01-01T00:00:00Z")
+        assertEquals(NewerSide.Local, newerSide(late, early))
+        assertEquals(NewerSide.Cloud, newerSide(early, late))
+        assertEquals(NewerSide.Neither, newerSide(early, early))
+        assertEquals("no files here: the cloud is newer", NewerSide.Cloud, newerSide(none, early))
+        assertEquals(NewerSide.Neither, newerSide(none, none))
+        assertNull(newestChange(none))
+        assertNull(newestChange(Summary()))
+        assertNotNull(newestChange(early))
     }
 }

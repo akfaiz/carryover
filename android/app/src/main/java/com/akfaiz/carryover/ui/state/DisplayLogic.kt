@@ -2,6 +2,7 @@ package com.akfaiz.carryover.ui.state
 
 import com.akfaiz.carryover.core.GameView
 import com.akfaiz.carryover.core.Profile
+import com.akfaiz.carryover.core.Summary
 import com.akfaiz.carryover.data.MAX_BACKUPS
 import java.time.Instant
 import java.time.OffsetDateTime
@@ -118,4 +119,22 @@ fun filtersText(patterns: List<String>): String = patterns.joinToString("\n")
 fun shownFilters(patterns: List<String>): List<String> {
     val twin = "/" + "**"
     return patterns.filter { p -> !p.endsWith(twin) || p.removeSuffix(twin) !in patterns }.distinct()
+}
+
+/** When the newest file of a side of a conflict changed, or null without files (the core's zero time). */
+fun newestChange(s: Summary): Instant? =
+    runCatching { OffsetDateTime.parse(s.newest).toInstant() }.getOrNull()?.takeIf { it.epochSecond > 0 }
+
+/** The side of a conflict that changed later. */
+enum class NewerSide { Local, Cloud, Neither }
+
+/** Which side to mark as newer, as the desktop does: a side without files is the older one. */
+fun newerSide(local: Summary, cloud: Summary): NewerSide {
+    val here = newestChange(local) ?: Instant.MIN
+    val there = newestChange(cloud) ?: Instant.MIN
+    return when {
+        here.isAfter(there) -> NewerSide.Local
+        there.isAfter(here) -> NewerSide.Cloud
+        else -> NewerSide.Neither
+    }
 }
