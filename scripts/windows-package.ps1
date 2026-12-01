@@ -55,12 +55,6 @@ $name = "carryover-$Version-windows-amd64"
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 
 Push-Location $root
-# mygo.json holds the app's name, identifier and icon; the version is put in for
-# this build and the file put back as it was.
-$mygoJson = Join-Path $root 'mygo.json'
-$mygoJsonBytes = [IO.File]::ReadAllBytes($mygoJson)
-(Get-Content -Raw $mygoJson) -replace '"version":\s*"[^"]*"', "`"version`": `"$numeric`"" |
-    Set-Content -NoNewline -Encoding utf8 $mygoJson
 # The exe is built here and only shipped inside the zip and the installer.
 $work = Join-Path $OutDir 'windows-work'
 try {
@@ -69,8 +63,9 @@ try {
 
     Write-Host 'Building carryover.exe'
     # mygo build compiles without cgo and adds the icon, the manifest (per-monitor
-    # DPI awareness) and the version info; the zip and installer are made below.
-    go tool mygo build -platform windows/amd64 -skip-installer -o (Join-Path $work 'out')
+    # DPI awareness) and the version info (-version puts the release's number in
+    # place of mygo.json's); the zip and installer are made below.
+    go tool mygo build -platform windows/amd64 -skip-installer -version $numeric -o (Join-Path $work 'out')
     if ($LASTEXITCODE) { throw 'mygo build failed' }
     # Named carryover.exe, without the version: Steam shortcuts point at the path,
     # so it can be replaced by a newer one under the same name.
@@ -94,6 +89,5 @@ try {
     Write-Host "Wrote $setup"
 } finally {
     if (Test-Path $work) { Remove-Item -Recurse -Force $work }
-    [IO.File]::WriteAllBytes($mygoJson, $mygoJsonBytes)
     Pop-Location
 }
