@@ -656,6 +656,7 @@
   "couldn't download images": "no se pudieron descargar las imágenes",
   "couldn't list cloud images": "no se pudieron listar las imágenes de la nube",
   "couldn't upload images": "no se pudieron subir las imágenes",
+  "the cloud service sent an error page ({{.Page}}); try again in a few minutes": "el servicio en la nube devolvió una página de error ({{.Page}}); inténtalo de nuevo en unos minutos",
   "{{.Path}} is a file, not a folder": "{{.Path}} es un archivo, no una carpeta",
   "couldn't read the cloud library": "no se pudo leer la biblioteca de la nube",
   "remote name is required": "el nombre del remoto es obligatorio",

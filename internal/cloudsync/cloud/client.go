@@ -124,17 +124,23 @@ func isNotFound(err error) bool {
 func (c *Client) ReadJSON(ctx context.Context, rel string, v any) (bool, error) {
 	f, p, err := c.fs(ctx, rel)
 	if err != nil {
-		return false, err
+		return false, readable(err)
 	}
-	o, err := f.NewObject(ctx, p)
-	if err != nil {
+	var b []byte
+	found := false
+	err = retryServer(ctx, func() error {
+		o, err := f.NewObject(ctx, p)
 		if isNotFound(err) {
-			return false, nil
+			return nil
 		}
-		return false, err
-	}
-	b, err := operations.ReadFile(ctx, o)
-	if err != nil {
+		if err != nil {
+			return err
+		}
+		b, err = operations.ReadFile(ctx, o)
+		found = err == nil
+		return err
+	})
+	if err != nil || !found {
 		return false, err
 	}
 	return true, json.Unmarshal(b, v)
@@ -148,10 +154,12 @@ func (c *Client) WriteJSON(ctx context.Context, rel string, v any) error {
 	}
 	f, p, err := c.fs(ctx, rel)
 	if err != nil {
-		return err
+		return readable(err)
 	}
-	_, err = operations.RcatSize(ctx, f, p, io.NopCloser(bytes.NewReader(b)), int64(len(b)), time.Now(), nil)
-	return err
+	return retryServer(ctx, func() error {
+		_, err := operations.RcatSize(ctx, f, p, io.NopCloser(bytes.NewReader(b)), int64(len(b)), time.Now(), nil)
+		return err
+	})
 }
 
 // Delete removes a single file at rel (no error if missing).
@@ -178,7 +186,7 @@ func (c *Client) DeleteFilesProgress(ctx context.Context, dir string, files []st
 	var mu gosync.Mutex
 	done := 0
 	return forEachFile(ctx, files, func(name string) error {
-		if err := deleteOne(ctx, f, path.Join(p, name)); err != nil {
+		if err := retryServer(ctx, func() error { return deleteOne(ctx, f, path.Join(p, name)) }); err != nil {
 			return err
 		}
 		if onDeleted != nil {
@@ -277,6 +285,18 @@ type FileStat struct {
 // ListFilesInfo is like ListFiles but also returns each file's modification
 // time (as the backend reports it).
 func (c *Client) ListFilesInfo(ctx context.Context, rel string) (map[string]FileStat, error) {
+	var out map[string]FileStat
+	err := retryServer(ctx, func() (err error) {
+		out, err = c.listFilesInfo(ctx, rel)
+		return err
+	})
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *Client) listFilesInfo(ctx context.Context, rel string) (map[string]FileStat, error) {
 	out := map[string]FileStat{}
 	f, p, err := c.fs(ctx, rel)
 	if err != nil {
@@ -389,7 +409,9 @@ func copyFiles(ctx context.Context, fdst fs.Fs, dstDir string, fsrc fs.Fs, srcDi
 	}
 
 	err := forEachFile(ctx, files, func(name string) error {
-		return copyOne(ctx, fdst, path.Join(dstDir, name), fsrc, path.Join(srcDir, name))
+		return retryServer(ctx, func() error {
+			return copyOne(ctx, fdst, path.Join(dstDir, name), fsrc, path.Join(srcDir, name))
+		})
 	})
 	close(done)
 	report()

@@ -645,6 +645,7 @@
   "couldn't download images": "tidak dapat mengunduh gambar",
   "couldn't list cloud images": "tidak dapat membaca daftar gambar di cloud",
   "couldn't upload images": "tidak dapat mengunggah gambar",
+  "the cloud service sent an error page ({{.Page}}); try again in a few minutes": "layanan cloud mengirim halaman galat ({{.Page}}); coba lagi beberapa menit lagi",
   "{{.Path}} is a file, not a folder": "{{.Path}} adalah file, bukan folder",
   "couldn't read the cloud library": "tidak dapat membaca pustaka di cloud",
   "remote name is required": "nama remote wajib diisi",

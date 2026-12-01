@@ -36,6 +36,7 @@ internal val CORE_TEXTS: Map<String, CoreString> = mapOf(
     "cloud.delete_failed" to CoreString.Text(R.string.core_cloud_delete_failed),
     "cloud.empty_file" to CoreString.Text(R.string.core_cloud_empty_file),
     "cloud.encrypted" to CoreString.Text(R.string.core_cloud_encrypted),
+    "cloud.error_page" to CoreString.Text(R.string.core_cloud_error_page, "Page"),
     "cloud.images_download" to CoreString.Text(R.string.core_cloud_images_download),
     "cloud.images_list" to CoreString.Text(R.string.core_cloud_images_list),
     "cloud.images_upload" to CoreString.Text(R.string.core_cloud_images_upload),

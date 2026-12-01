@@ -645,6 +645,7 @@
   "couldn't download images": "couldn't download images",
   "couldn't list cloud images": "couldn't list cloud images",
   "couldn't upload images": "couldn't upload images",
+  "the cloud service sent an error page ({{.Page}}); try again in a few minutes": "the cloud service sent an error page ({{.Page}}); try again in a few minutes",
   "{{.Path}} is a file, not a folder": "{{.Path}} is a file, not a folder",
   "couldn't read the cloud library": "couldn't read the cloud library",
   "remote name is required": "remote name is required",

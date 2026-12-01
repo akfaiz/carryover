@@ -104,6 +104,7 @@ var (
 	CloudOffline         = define("cloud.offline", "no internet connection")
 	CloudNoAnswer        = define("cloud.no_answer", "no answer from the cloud within {{.Time}}")
 	CloudNotConfigured   = define("cloud.not_configured", "no cloud remote configured")
+	CloudErrorPage       = define("cloud.error_page", "the cloud service sent an error page ({{.Page}}); try again in a few minutes")
 	CloudIsFile          = define("cloud.is_file", "{{.Path}} is a file, not a folder")
 	CloudNameRequired    = define("cloud.name_required", "remote name is required")
 	CloudUnsupported     = define("cloud.unsupported", "unsupported provider \"{{.Provider}}\"")
