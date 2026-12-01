@@ -169,7 +169,8 @@ The git tag is the only version number. Release jobs run `scripts/stamp-version.
 git-ignored `internal/app/version/zz_release.go`; local builds report "dev" plus the git commit. It is a generated
 file rather than `-ldflags -X` so `go build` and `mygo build` pick it up the same way. `version` in `mygo.json` is
 only the number in the Windows file properties and the macOS `Info.plist`; the packaging scripts pass the tag's
-number to `mygo build -version`, so the file is never rewritten.
+number to `mygo build -version`, so the file is never rewritten. They also pass `-max-size 50`: a program (each
+macOS half too) over 50 MB fails the build, as a size budget (about 40 MB today); raise it on purpose in both scripts.
 
 ### CI
 
