@@ -83,8 +83,13 @@ game's page is easier: backups hold the files uncompressed.
 
 ## An older version says a save file isn't found in the cloud
 
-Versions before compressed saves can't read them, and stop before they change anything on the device. Update
-Carryover on that device.
+Carryover 0.6.0 and older can't download compressed saves: the sync fails and the save files on that device are not
+changed. Update Carryover on that device to 0.7.0 or later.
+
+Don't keep retrying before you update. Each try, including starting the game, makes another backup and deletes the
+oldest ones (cloud backups if they are on, otherwise the copies kept on that device), even though the download
+fails. Pin the cloud backups you want to keep. In a conflict, don't choose to keep that device's saves unless you
+want them to replace the cloud's.
 
 ## A conflict was skipped
 

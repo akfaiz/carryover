@@ -116,4 +116,9 @@ sync still uploads only the files that changed. Saves that are already compresse
 cost nothing extra. Game folders synced by an older version are converted the next time their saves are uploaded.
 That upload sends every file and then removes the old ones, which can take a few minutes for a game with many
 files. If you cancel while they are being removed, the saves are already uploaded; the next upload removes the rest.
+
+Update all your devices to Carryover 0.7.0 or later: older versions can't download compressed saves. Before you try
+to sync on an older one, read
+[what retrying there does to your backups](troubleshooting.md#an-older-version-says-a-save-file-isnt-found-in-the-cloud).
+
 See [Cloud layout](architecture.md#cloud-layout) in the architecture notes.
