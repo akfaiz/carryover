@@ -111,6 +111,7 @@
     <string name="conflict_this_device">Este dispositivo: %1$s</string>
     <string name="conflict_cloud">Nube: %1$s</string>
     <string name="conflict_from">%1$s, de %2$s</string>
+    <string name="files_stored">%1$s, %2$s en la nube (comprimido)</string>
     <plurals name="files_size">
         <item quantity="one">%1$d archivo, %2$s</item>
         <item quantity="many">%1$d archivos, %2$s</item>

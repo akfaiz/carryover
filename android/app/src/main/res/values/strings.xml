@@ -116,6 +116,7 @@
     <string name="conflict_this_device">This device: %1$s</string>
     <string name="conflict_cloud">Cloud: %1$s</string>
     <string name="conflict_from">%1$s, from %2$s</string>
+    <string name="files_stored">%1$s, %2$s in the cloud (compressed)</string>
     <plurals name="files_size">
         <item quantity="one">%1$d file, %2$s</item>
         <item quantity="other">%1$d files, %2$s</item>

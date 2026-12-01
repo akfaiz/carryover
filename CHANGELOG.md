@@ -13,6 +13,8 @@ All notable changes to Carryover are listed here. The format follows
   moves to the page you open, and rows slide into place when you delete or restore something. With a controller, the
   focus ring fades from one button to the next and the game you're on in the library grows slightly. If your system
   asks apps for less motion, Carryover only fades.
+- Comparing a game's saves with the cloud, and the save conflict dialog, now also show how much space the compressed
+  saves take in the cloud.
 - Animations on Android. A game's cover flies from the library to the game's page and back, pages slide forward and
   back, library tiles move into place when you search or filter, and the play button, status badges, folding cards,
   deleted rows and progress bars change smoothly. With a controller, the focus ring fades and the focused game grows

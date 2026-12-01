@@ -275,6 +275,7 @@
     "one": "found · {{.Count}} file · {{.Size}} · {{.Age}}",
     "other": "found · {{.Count}} files · {{.Size}} · {{.Age}}"
   },
+  "{{.Size}} in the cloud (compressed)": "{{.Size}} in the cloud (compressed)",
   "{{.Count}} file · {{.Size}}\nLast modified {{.Date}}": {
     "one": "{{.Count}} file · {{.Size}}\nLast modified {{.Date}}",
     "other": "{{.Count}} files · {{.Size}}\nLast modified {{.Date}}"

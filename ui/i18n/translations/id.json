@@ -275,6 +275,7 @@
     "one": "ditemukan · {{.Count}} file · {{.Size}} · {{.Age}}",
     "other": "ditemukan · {{.Count}} file · {{.Size}} · {{.Age}}"
   },
+  "{{.Size}} in the cloud (compressed)": "{{.Size}} di cloud (terkompresi)",
   "{{.Count}} file · {{.Size}}\nLast modified {{.Date}}": {
     "one": "{{.Count}} file · {{.Size}}\nTerakhir diubah {{.Date}}",
     "other": "{{.Count}} file · {{.Size}}\nTerakhir diubah {{.Date}}"
