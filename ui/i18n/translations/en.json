@@ -804,6 +804,10 @@
     "one": "Deleted {{.Count}} file from cloud",
     "other": "Deleted {{.Count}} files from cloud"
   },
+  "Removing {{.Count}} old files from cloud": {
+    "one": "Removing {{.Count}} old file from cloud",
+    "other": "Removing {{.Count}} old files from cloud"
+  },
   "Deleted {{.Count}} files from this device": {
     "one": "Deleted {{.Count}} file from this device",
     "other": "Deleted {{.Count}} files from this device"

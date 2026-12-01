@@ -115,6 +115,13 @@ func TestCheckLocalChanges(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, string(syncer.ActionPush), a)
 	require.False(t, flagged(), "still flagged after the sync uploaded the saves")
+
+	// svc has no bus, like a sync by another process (carryover run): the
+	// check tells the pages to reload, or they would keep showing the flag.
+	lib.CheckLocalChanges()
+	require.Equal(t, 2, notified, "after a sync this process wasn't told about")
+	lib.CheckLocalChanges()
+	require.Equal(t, 2, notified)
 }
 
 // A game that is being played holds its local lock: a manual sync refuses it,

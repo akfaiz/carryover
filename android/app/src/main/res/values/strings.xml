@@ -871,6 +871,10 @@
     <string name="core_sync_no_slots">game has no save locations configured</string>
     <string name="core_sync_not_folder">save path is not a directory: %1$s</string>
     <string name="core_sync_nothing_changed">Saves are up to date (nothing changed)</string>
+    <plurals name="core_sync_removing_old">
+        <item quantity="one">Removing %1$s old file from cloud</item>
+        <item quantity="other">Removing %1$s old files from cloud</item>
+    </plurals>
     <string name="core_sync_restoring">Restoring %1$s</string>
     <string name="core_sync_running">a sync is running; try again once it is done</string>
     <string name="core_sync_scan_failed">couldn\'t scan local saves</string>

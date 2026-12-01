@@ -207,6 +207,7 @@ internal val CORE_TEXTS: Map<String, CoreString> = mapOf(
     "sync.no_slots" to CoreString.Text(R.string.core_sync_no_slots),
     "sync.not_folder" to CoreString.Text(R.string.core_sync_not_folder, "Path"),
     "sync.nothing_changed" to CoreString.Text(R.string.core_sync_nothing_changed),
+    "sync.removing_old" to CoreString.Plural(R.plurals.core_sync_removing_old, "Count"),
     "sync.restoring" to CoreString.Text(R.string.core_sync_restoring, "Slot"),
     "sync.running" to CoreString.Text(R.string.core_sync_running),
     "sync.scan_failed" to CoreString.Text(R.string.core_sync_scan_failed),

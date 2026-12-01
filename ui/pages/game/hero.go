@@ -76,7 +76,14 @@ func (p *Page) session(c *ui.Context, g services.GameView) {
 		kit.Card(c, "", func() {
 			ui.Text(c, i18n.Text(st.Message, st.Msg)).Bold().Wrap()
 			if st.Phase != "playing" && st.Phase != "choose" {
-				kit.ProgressLine(c, "", ev.Bytes, ev.TotalBytes)
+				// What the sync is doing now: some steps, such as removing old
+				// cloud files, have no byte count to show. A "done" event is
+				// left from the sync before this one.
+				step := ""
+				if st.Phase == "sync" && ev.Phase != "done" {
+					step = i18n.Text(ev.Message, ev.Msg)
+				}
+				kit.ProgressLine(c, step, ev.Bytes, ev.TotalBytes)
 			}
 			if st.Phase == "sync" {
 				// Before the game starts this cancels the launch; afterwards the upload.

@@ -14,6 +14,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/akfaiz/carryover/internal/app/appdir"
+	"github.com/akfaiz/carryover/internal/app/msg"
 	"github.com/akfaiz/carryover/internal/cloudsync/syncer"
 	"github.com/akfaiz/carryover/internal/library"
 )
@@ -34,6 +35,47 @@ func (u *cancelUI) SyncCancelable(cancel func()) {
 	u.phase++
 	if u.phase == u.cancelAt {
 		cancel()
+	}
+}
+
+// A cancel that comes once the upload has succeeded, while the old cloud files
+// are being deleted, doesn't turn it into a cancelled one.
+func TestPlayCancelWhileDeletingOldFormat(t *testing.T) {
+	c, id, saves, _ := newPlayable(t)
+	require.NoError(t, os.WriteFile(filepath.Join(saves, "old.sav"), []byte("old"), 0o644))
+	eng, err := c.Engine()
+	require.NoError(t, err)
+	eng.WriteFormat = syncer.FormatRaw // as an older version left it
+	job, err := c.Job(mustFind(t, c, id))
+	require.NoError(t, err)
+	_, _, err = eng.Sync(context.Background(), job, syncer.ResolveAuto)
+	require.NoError(t, err)
+
+	ui := &cleanupCancelUI{}
+	c.SetEventHandler(func(ev syncer.Event) {
+		if ev.Msg != nil && ev.Msg.Code == msg.SyncRemovingOld.Code {
+			ui.cancelled = true
+			ui.cancel()
+		}
+	})
+	res, err := c.Play(context.Background(), id, RunOptions{}, ui)
+	require.NoError(t, err)
+	require.True(t, ui.cancelled, "cancelled during the deletion")
+	require.NoError(t, res.PostError)
+	require.Equal(t, syncer.ActionPush, res.PostAction)
+}
+
+// cleanupCancelUI keeps the cancel of the current sync phase.
+type cleanupCancelUI struct {
+	HeadlessUI
+
+	cancel    func()
+	cancelled bool
+}
+
+func (u *cleanupCancelUI) SyncCancelable(cancel func()) {
+	if cancel != nil {
+		u.cancel = cancel
 	}
 }
 

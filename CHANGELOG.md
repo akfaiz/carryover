@@ -22,7 +22,9 @@ All notable changes to Carryover are listed here. The format follows
 
 - Cloud saves are stored compressed, each save file on its own, so they take less space and upload faster: on real
   saves from 6% (already compressed by the game) to over 99%. A sync still uploads only the files that changed.
-  Each game's cloud folder is uploaded once in full the next time its saves change.
+  Each game's cloud folder is uploaded once in full the next time its saves change. That upload ends by removing
+  the old cloud files, which can take a few minutes for a game with many files. Carryover counts them down, and if
+  you cancel then, your saves are already uploaded and the next upload removes the rest.
   **Update all your devices to 0.7.0 or later.** Version 0.6.0 and older can't download compressed saves and show a
   sync error; the save files on that device are not changed. Don't keep retrying there: each try, including starting
   the game, makes another backup and deletes the oldest ones (cloud backups if they are on, otherwise the copies
@@ -52,6 +54,8 @@ All notable changes to Carryover are listed here. The format follows
   failed download that didn't change your saves no longer leaves a new copy behind.
 - Restoring the oldest cloud backup could fail with "object not found" once you had as many backups as are kept:
   it was deleted before it could be read.
+- On the desktop, a game could stay marked "Not uploaded" after the window Steam opens had uploaded its saves.
+  Carryover now notices the upload when you switch back to it.
 
 ## [0.7.0] - 2026-11-28
 

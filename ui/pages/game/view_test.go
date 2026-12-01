@@ -10,6 +10,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/akfaiz/carryover/internal/app/msg"
+	"github.com/akfaiz/carryover/internal/cloudsync/syncer"
 	"github.com/akfaiz/carryover/internal/library"
 	"github.com/akfaiz/carryover/services"
 	"github.com/akfaiz/carryover/ui/env"
@@ -322,4 +324,25 @@ func TestGamePageLeavesOutAnAndroidOnlyEmulator(t *testing.T) {
 	assert.Contains(t, h.Texts(), "Eden")
 	assert.Contains(t, h.Texts(), "Ryujinx")
 	assert.NotContains(t, h.Texts(), "Lemon", "no pill, no Steam shortcut choice")
+}
+
+// During a play session's sync the page says what the sync is doing, also in
+// the steps that have no byte count.
+func TestGamePageShowsSessionSyncStep(t *testing.T) {
+	h := newHarness(t)
+	g := h.AddGame("Game A", t.TempDir())
+	h.Open("/game/" + g.ID)
+	st := h.Shell.Store()
+	st.Status[g.ID] = services.Status{GameID: g.ID, Phase: "sync", Message: "Uploading saves…"}
+
+	// Left from the sync before playing: not what happens now.
+	st.Progress[g.ID] = syncer.Event{Phase: "done", Message: "Saves are up to date"}
+	h.Settle()
+	assert.Contains(t, h.Texts(), "Uploading saves…")
+	assert.NotContains(t, h.Texts(), "Saves are up to date")
+
+	removing := msg.SyncRemovingOld.Msg(msg.CountArg, 12)
+	st.Progress[g.ID] = syncer.Event{Phase: "upload", Message: removing.Text, Msg: &removing}
+	h.Settle()
+	assert.Contains(t, h.Texts(), "Removing 12 old files from cloud")
 }

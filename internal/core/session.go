@@ -298,9 +298,12 @@ func (s *playSession) end(ui SessionUI) (syncer.Action, error) {
 		// repairs what it left in the cloud.
 		isOffline = offline(upCtx, err)
 	}
+	userCancelled := upDone()
 	switch {
-	case upDone():
-		// Saves stay as they are locally; the next sync uploads them.
+	case userCancelled && err != nil:
+		// Saves stay as they are locally; the next sync uploads them. (A
+		// cancel that came while old cloud files were being deleted didn't
+		// stop the sync: it is reported as done.)
 		action, err = syncer.ActionNone, ErrCancelled
 		log.Printf("play %s: upload after playing cancelled by the user", key)
 	case isOffline:

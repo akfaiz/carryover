@@ -159,9 +159,15 @@ func (c *Client) Delete(ctx context.Context, rel string) error {
 	return c.DeleteFiles(ctx, path.Dir(rel), []string{path.Base(rel)})
 }
 
-// DeleteFiles deletes the listed files ('/'-separated paths relative to dir).
-// Files that are already gone are ignored.
+// DeleteFiles deletes the listed files ('/'-separated paths relative to dir),
+// a few at a time. Files that are already gone are ignored.
 func (c *Client) DeleteFiles(ctx context.Context, dir string, files []string) error {
+	return c.DeleteFilesProgress(ctx, dir, files, nil)
+}
+
+// DeleteFilesProgress is DeleteFiles, calling onDeleted (nil: none) with how
+// many of the files are done after each one. The calls don't overlap.
+func (c *Client) DeleteFilesProgress(ctx context.Context, dir string, files []string, onDeleted func(done int)) error {
 	if len(files) == 0 {
 		return nil
 	}
@@ -169,19 +175,31 @@ func (c *Client) DeleteFiles(ctx context.Context, dir string, files []string) er
 	if err != nil {
 		return err
 	}
-	for _, name := range files {
-		o, err := f.NewObject(ctx, path.Join(p, name))
-		if isNotFound(err) {
-			continue
-		}
-		if err != nil {
+	var mu gosync.Mutex
+	done := 0
+	return forEachFile(ctx, files, func(name string) error {
+		if err := deleteOne(ctx, f, path.Join(p, name)); err != nil {
 			return err
 		}
-		if err := operations.DeleteFile(ctx, o); err != nil {
-			return err
+		if onDeleted != nil {
+			mu.Lock()
+			defer mu.Unlock()
+			done++
+			onDeleted(done)
 		}
+		return nil
+	})
+}
+
+func deleteOne(ctx context.Context, f fs.Fs, name string) error {
+	o, err := f.NewObject(ctx, name)
+	if isNotFound(err) {
+		return nil
 	}
-	return nil
+	if err != nil {
+		return err
+	}
+	return operations.DeleteFile(ctx, o)
 }
 
 // Purge removes a directory tree at rel (no error if missing).
@@ -370,6 +388,18 @@ func copyFiles(ctx context.Context, fdst fs.Fs, dstDir string, fsrc fs.Fs, srcDi
 		}()
 	}
 
+	err := forEachFile(ctx, files, func(name string) error {
+		return copyOne(ctx, fdst, path.Join(dstDir, name), fsrc, path.Join(srcDir, name))
+	})
+	close(done)
+	report()
+	return err
+}
+
+// forEachFile runs work on each file, as many at a time as rclone transfers,
+// and returns the first error. After one, or once ctx is cancelled, it starts
+// no more files.
+func forEachFile(ctx context.Context, files []string, work func(name string) error) error {
 	workers := max(fs.GetConfig(ctx).Transfers, 1)
 	sem := make(chan struct{}, workers)
 	var (
@@ -394,7 +424,7 @@ func copyFiles(ctx context.Context, fdst fs.Fs, dstDir string, fsrc fs.Fs, srcDi
 		wg.Add(1)
 		go func(name string) {
 			defer func() { <-sem; wg.Done() }()
-			if err := copyOne(ctx, fdst, path.Join(dstDir, name), fsrc, path.Join(srcDir, name)); err != nil {
+			if err := work(name); err != nil {
 				mu.Lock()
 				if firstErr == nil {
 					firstErr = err
@@ -404,8 +434,6 @@ func copyFiles(ctx context.Context, fdst fs.Fs, dstDir string, fsrc fs.Fs, srcDi
 		}(name)
 	}
 	wg.Wait()
-	close(done)
-	report()
 	return firstErr
 }
 

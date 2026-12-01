@@ -114,4 +114,6 @@ directly isn't synced around it: the next time you open Carryover, it is marked 
 Each save file is stored compressed on its own (zstd, as `<name>.zst`), so the saves take less cloud space and a
 sync still uploads only the files that changed. Saves that are already compressed by the game shrink little, but
 cost nothing extra. Game folders synced by an older version are converted the next time their saves are uploaded.
+That upload sends every file and then removes the old ones, which can take a few minutes for a game with many
+files. If you cancel while they are being removed, the saves are already uploaded; the next upload removes the rest.
 See [Cloud layout](architecture.md#cloud-layout) in the architecture notes.
