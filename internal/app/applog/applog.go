@@ -80,6 +80,18 @@ func Open(logsDir, header string) (*Log, error) {
 	return l, nil
 }
 
+// Rearm sends crash output to the open log again. MyGo's App.Run points it at
+// its own crash.log, replacing what Open set; call this from App.WhenReady,
+// as MyGo's docs say, so a crash stays in the one file users attach. It does
+// nothing when no log is open.
+func Rearm() {
+	mu.Lock()
+	defer mu.Unlock()
+	if current != nil && current.f != nil {
+		_ = debug.SetCrashOutput(current.f, debug.CrashOptions{})
+	}
+}
+
 // fileFirst writes log lines to the file, then to also (stderr) ignoring its
 // errors. Not io.MultiWriter: it stops at the first failing writer, and the
 // Windows GUI build started without a console (by Steam, from a shortcut) has

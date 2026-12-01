@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/dropbox/dropbox-sdk-go-unofficial/v6 v6.6.2
-	github.com/egoist/mygo v0.10.0
+	github.com/egoist/mygo v0.11.0
 	github.com/godbus/dbus/v5 v5.2.2
 	github.com/google/uuid v1.6.0
 	github.com/jeandeaual/go-locale v0.0.0-20250612000132-0ef82f21eade

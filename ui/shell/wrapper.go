@@ -7,6 +7,7 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
+	"github.com/akfaiz/carryover/internal/app/applog"
 	"github.com/akfaiz/carryover/internal/app/gamemode"
 	"github.com/akfaiz/carryover/internal/core"
 	"github.com/akfaiz/carryover/services"
@@ -23,6 +24,7 @@ func (u *Shell) RunWrapper(newPage func(e env.Env) env.Page, gameID string, opts
 	exitCode := 0
 
 	mygo.App.WhenReady(func() {
+		applog.Rearm() // App.Run set its own crash.log
 		u.wrapper = true
 		u.prompts.Wrapper = true
 		u.page = newPage(u)
