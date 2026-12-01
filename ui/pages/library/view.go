@@ -254,8 +254,9 @@ func (p *Page) tile(c *ui.Context, g services.GameView) {
 	col.Children(func() {
 		open := func() { u.Navigate("/game/" + g.ID) }
 		t := c.Theme()
-		// Long names get a second line rather than a tooltip: there is no hover
-		// on a Steam Deck.
+		// Long names get a second line first: there is no hover on a Steam Deck.
+		// A name that does not fit even then shows whole as a tooltip, for those
+		// who have a pointer.
 		// The hovered look is painted in Draw, not chosen here: reading Hovered as
 		// the view builds would build the whole grid anew each time the pointer
 		// crosses a tile.
@@ -269,8 +270,11 @@ func (p *Page) tile(c *ui.Context, g services.GameView) {
 			ui.Column(c).FillWidth().Gap(kit.S2).Children(func() {
 				kit.CoverFill(c, kit.CoverSource{Path: g.CoverPath, Version: g.CoverVersion, Name: g.Name}, CoverRatio)
 				// Always two lines tall, so the Play buttons of a row line up.
-				ui.Text(c, g.Name).FontWeight(600).Wrap().MaxLines(2).
+				title := ui.Text(c, g.Name).FontWeight(600).Wrap().MaxLines(2).
 					FixedLineHeight(titleLine).Height(2 * titleLine)
+				if title.Truncated() {
+					title.Tooltip(g.Name)
+				}
 				ui.Row(c).Gap(kit.S2).AlignItems(ui.Center).Children(func() {
 					components.StatusBadge(c, g)
 					// The badge already says "not synced": no "never" after it.

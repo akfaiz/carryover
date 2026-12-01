@@ -12,6 +12,7 @@ All notable changes to Carryover are listed here. The format follows
 - The desktop app shows how many games have a save conflict or a failed sync as a number on its taskbar button
   (Windows), Dock icon (macOS) or launcher entry (Linux, where the dock supports it), so you see it while a game is
   in front.
+- On the desktop library, hovering a game's name shows it in full when it is too long for the tile.
 
 ### Changed
 

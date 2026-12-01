@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -232,4 +233,44 @@ func TestTilesAreTheSameSizeWhateverTheirCovers(t *testing.T) {
 		}
 	}
 	assert.InDelta(t, before[0].H, after[0].H, 1, "loading the pictures doesn't resize the tiles")
+}
+
+// A name too long for its two lines shows whole as a tooltip; a short one has
+// none to show.
+func TestTileShowsTheWholeNameOfATruncatedTitle(t *testing.T) {
+	h := newHarness(t)
+	h.Tester.SetSize(1200, 1000)
+	long := strings.Repeat("The Incredibly Long Adventures of ", 4) + "Sir Tooltip"
+	addGame(t, h, long)
+	addGame(t, h, "Short")
+	h.Settle()
+
+	// tipShows rests the pointer on each part of the tile, top to bottom, and
+	// reports whether the tile's name was drawn one more time while it did.
+	tipShows := func(name string) bool {
+		r, ok := h.Tester.Find(name)
+		require.True(t, ok, name)
+		count := func() (n int) {
+			for _, tx := range h.Texts() {
+				if tx == name {
+					n++
+				}
+			}
+			return n
+		}
+		before := count()
+		for y := r.Y + 10; y < r.Y+r.H; y += 10 {
+			h.Tester.Move(r.X+r.W/2, y)
+			h.Tester.Advance(100 * time.Millisecond)
+			h.Tester.Move(r.X+r.W/2+1, y+1)
+			h.Tester.Advance(2 * time.Second)
+			h.Tester.Frame()
+			if count() > before {
+				return true
+			}
+		}
+		return false
+	}
+	assert.True(t, tipShows(long), "the tooltip adds the whole name")
+	assert.False(t, tipShows("Short"), "a name that fits has no tooltip")
 }
