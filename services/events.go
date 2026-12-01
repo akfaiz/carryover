@@ -31,6 +31,9 @@ type Status struct {
 	// BeforePlay is set during the sync before the game starts (cancelling it
 	// cancels the launch); a sync after the game closed has it false.
 	BeforePlay bool `json:"beforePlay,omitempty"`
+	// NotUploaded is set on the "done" of a session whose game ran but whose
+	// saves weren't uploaded: offline, cancelled, or a conflict left open.
+	NotUploaded bool `json:"notUploaded,omitempty"`
 }
 
 // saying is the status with m as its text.

@@ -83,6 +83,8 @@ func (u *Shell) RunWrapper(newPage func(e env.Env) env.Page, gameID string, opts
 					exitCode = 1
 				}
 				time.Sleep(4 * time.Second) // long enough to read the error
+			} else if out.Unsynced {
+				time.Sleep(4 * time.Second) // and that the saves weren't uploaded
 			} else {
 				time.Sleep(1200 * time.Millisecond)
 			}

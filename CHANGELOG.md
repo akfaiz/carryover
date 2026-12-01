@@ -38,6 +38,9 @@ All notable changes to Carryover are listed here. The format follows
 - With a controller, you can now see which button is selected when it is a blue one, such as **Keep cloud saves** in
   a save conflict. The selection ring was the same blue as the button; it is now white, or near black in the light
   theme.
+- The window Steam opens no longer shows **Upload saves** as done when your saves weren't uploaded (you were offline,
+  cancelled the upload or left a conflict open). It marks that step with a warning and stays open long enough to read
+  why. A session cancelled before the game started no longer ends with a success tick.
 - Keeping this device's saves in a conflict now always backs up the cloud saves they replace, also with cloud backups
   off (the last 5 per game). Before, the conflict dialog said the other version was backed up, but with backups off
   (the default) it wasn't. That choice takes a little longer, as the cloud saves are downloaded first.
