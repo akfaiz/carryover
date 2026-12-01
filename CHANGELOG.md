@@ -7,6 +7,8 @@ All notable changes to Carryover are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-01
+
 ### Added
 
 - Animations on the desktop. Pages, covers, dialogs, lists and notifications fade or slide in, the sidebar's marker
@@ -488,7 +490,8 @@ First stable release.
   `carryover-0.1.0-windows-amd64.exe`). Rename the AppImage to `carryover.AppImage` so Steam shortcuts survive
   updates. The README explains how to download, install, verify and update each release file.
 
-[Unreleased]: https://github.com/akfaiz/carryover/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/akfaiz/carryover/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/akfaiz/carryover/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/akfaiz/carryover/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/akfaiz/carryover/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/akfaiz/carryover/compare/v0.5.0...v0.5.1
