@@ -243,8 +243,10 @@ func (p *Page) moreCards(c *ui.Context) {
 		}
 		components.Help(c, p.u, i18n.L("Backups make syncing a little slower."),
 			i18n.L("Each backup is a zip uploaded before a sync replaces saves, so syncing gets slower, especially after playing. Older backups are deleted once there are more than this; pinned backups are always kept."),
-			i18n.L("When off, only the current save is in the cloud. Before a download replaces this device's saves, a copy is still kept on this device (the last {{.Count}}).",
-				map[string]any{"Count": syncer.SafetyKeep}))
+			i18n.L("When off, a copy of this device's saves is still kept on this device before a download replaces them (the last {{.Count}}).",
+				map[string]any{"Count": syncer.SafetyKeep}),
+			i18n.L("If you keep this device's saves in a conflict, the cloud saves they replace are still backed up in the cloud (the last {{.Count}}).",
+				map[string]any{"Count": syncer.ConflictKeep}))
 	})
 
 	kit.Card(c, i18n.L("Library sharing"), func() {

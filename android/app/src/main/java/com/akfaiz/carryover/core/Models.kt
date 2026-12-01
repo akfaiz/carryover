@@ -358,7 +358,8 @@ data class Summary(
 /**
  * Why a backup was made, as the core's syncer.Backup.Kind names it: [Local] the saves of a device, before a download
  * replaced them; [Cloud] the saves in the cloud, before an upload replaced them; [Manual] on request ("Back up now");
- * [Safety] a copy a device keeps for itself. A kind this app doesn't know reads as [Cloud] ([json] coerces it).
+ * [Safety] a copy a device keeps for itself. A kind this app doesn't know reads as [Cloud] ([json] coerces it), as
+ * does "conflict", a [Cloud] one made with backups off.
  */
 @Serializable
 enum class BackupKind {

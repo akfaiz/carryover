@@ -284,7 +284,9 @@ func (e *Engine) apply(ctx context.Context, p *Plan, res Resolution) (Action, st
 			st.LastSynced = &adopted
 		}
 	case ActionPush:
-		m, summary, err := e.push(ctx, p)
+		// Forced over a plan that wasn't an upload (a conflict, or a cloud
+		// that was newer): the cloud holds saves this device never had.
+		m, summary, err := e.push(ctx, p, res == ResolveLocal && p.Action != ActionPush)
 		if err != nil {
 			return action, "", err
 		}
@@ -349,7 +351,9 @@ func (e *Engine) progress(gameID, phase string, text msg.Message) func(cloud.Pro
 	return func(pr cloud.Progress) { e.emit(gameID, phase, text, pr) }
 }
 
-func (e *Engine) push(ctx context.Context, p *Plan) (*Manifest, msg.Message, error) {
+// push uploads this device's saves. overUnseen says the cloud saves it replaces
+// were never on this device, so they are backed up even with backups off.
+func (e *Engine) push(ctx context.Context, p *Plan, overUnseen bool) (*Manifest, msg.Message, error) {
 	id := p.Job.GameID
 	if time.Since(p.plannedAt) > planFreshFor {
 		if err := e.checkCloudUnchanged(ctx, p); err != nil {
@@ -407,14 +411,22 @@ func (e *Engine) push(ctx context.Context, p *Plan) (*Manifest, msg.Message, err
 		deltas[i] = d
 		changes = changes || !d.empty()
 	}
-	// Back up the cloud side only when something there will change.
-	backUp := changes && len(listed) > 0 && e.Retention > 0
-	if backUp {
+	// Back up the cloud side only when something there will change: always when
+	// backups are on, and with them off only if this device never had it.
+	backupKind := ""
+	switch {
+	case !changes || len(listed) == 0:
+	case e.Retention > 0:
+		backupKind = kindCloud
+	case overUnseen:
+		backupKind = kindConflict
+	}
+	if backupKind != "" {
 		remote := p.Remote
 		if remote == nil {
 			remote = &Manifest{}
 		}
-		if err := e.backupCloud(ctx, id, remote, listed); err != nil {
+		if err := e.backupCloud(ctx, id, remote, listed, backupKind); err != nil {
 			return nil, msg.Message{}, msg.BackupCloudFailed.Wrap(err)
 		}
 	}
@@ -474,8 +486,11 @@ func (e *Engine) push(ctx context.Context, p *Plan) (*Manifest, msg.Message, err
 	e.deleteLate(ctx, p, late)
 	// Only now: a push that keeps failing must not use up the older backups.
 	// Errors are ignored, they are pruned again after the next backup.
-	if backUp {
+	switch backupKind {
+	case kindCloud:
 		_ = e.prune(ctx, id)
+	case kindConflict:
+		_ = e.pruneConflict(ctx, id)
 	}
 	return m, transferSummary(msg.SyncDoneUploaded, msg.SyncDeletedCloud, msg.SyncAndDeletedCloud, copied, deleted), nil
 }

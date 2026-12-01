@@ -37,6 +37,19 @@ const (
 	backupManifestName = "manifest.json"
 )
 
+const (
+	// kindCloud is the cloud saves, backed up before an upload replaced them.
+	kindCloud = "cloud"
+	// kindConflict is the same, made with backups off because the uploading
+	// device never had those saves. The apps show it as a kindCloud one, as
+	// versions that don't know it do.
+	kindConflict = "conflict"
+)
+
+// ConflictKeep is how many kindConflict backups are kept per game while
+// backups are off.
+const ConflictKeep = 5
+
 var unsafeChars = regexp.MustCompile(`[^A-Za-z0-9._-]+`)
 
 func (e *Engine) backupName(kind string) string {
@@ -60,8 +73,8 @@ type zipEntry struct {
 // compressed ones are decompressed, so any version can restore it. Objects
 // named for another format (left by an interrupted push) aren't part of this
 // version and are left out.
-func (e *Engine) backupCloud(ctx context.Context, id string, m *Manifest, listed map[string]int64) error {
-	name := e.backupName("cloud")
+func (e *Engine) backupCloud(ctx context.Context, id string, m *Manifest, listed map[string]int64, kind string) error {
+	name := e.backupName(kind)
 	e.emit(id, "backup", msg.SyncBackingUpCloud.Msg(), cloud.Progress{})
 	tmp, err := os.MkdirTemp("", "carryover-backup-")
 	if err != nil {
@@ -295,6 +308,29 @@ func (e *Engine) prune(ctx context.Context, id string) error {
 	return nil
 }
 
+// pruneConflict deletes the oldest kindConflict backups beyond ConflictKeep.
+// With backups off nothing else prunes, and no other kind is touched: the user
+// may have made those while backups were on. Pinned ones are kept and don't
+// count.
+func (e *Engine) pruneConflict(ctx context.Context, id string) error {
+	names, isZip, err := e.backupEntries(ctx, id)
+	if err != nil {
+		return err
+	}
+	pins, err := e.readPins(ctx, id)
+	if err != nil {
+		return err
+	}
+	names = slices.DeleteFunc(names, func(n string) bool { return pins[n] || !strings.HasSuffix(n, "_"+kindConflict) })
+	for len(names) > ConflictKeep {
+		if err := e.removeBackup(ctx, id, names[0], isZip[names[0]]); err != nil {
+			return err
+		}
+		names = names[1:]
+	}
+	return nil
+}
+
 // removeBackup deletes one backup: an archive, or an older folder backup.
 func (e *Engine) removeBackup(ctx context.Context, id, name string, isZip bool) error {
 	p := backupsDir(id) + "/" + name
@@ -420,7 +456,8 @@ type Backup struct {
 	Time       time.Time `json:"time"`
 	DeviceName string    `json:"deviceName"`
 	// Kind is "local" (taken before a download), "cloud" (taken before an
-	// upload), "manual" (taken on request) or "safety" (a safety copy).
+	// upload), "conflict" (the same, with backups off: see kindConflict),
+	// "manual" (taken on request) or "safety" (a safety copy).
 	Kind   string `json:"kind"`
 	Pinned bool   `json:"pinned"`
 	// Local marks a safety copy, stored only on this device.

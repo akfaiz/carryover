@@ -503,7 +503,7 @@
         <item quantity="many">Antes que um download ou envio substitua os saves, um backup é guardado na nuvem (os últimos %1$d de cada jogo). Os backups que você mesmo faz ficam fixados, e backups fixados nunca são excluídos automaticamente.</item>
         <item quantity="other">Antes que um download ou envio substitua os saves, um backup é guardado na nuvem (os últimos %1$d de cada jogo). Os backups que você mesmo faz ficam fixados, e backups fixados nunca são excluídos automaticamente.</item>
     </plurals>
-    <string name="backups_intro_off">Os backups na nuvem estão desativados. Antes que um download substitua os saves deste dispositivo, uma cópia é guardada nele. Ative os backups na nuvem em Configurações para guardá-los na nuvem. Os backups que você mesmo faz ficam fixados, e backups fixados nunca são excluídos automaticamente.</string>
+    <string name="backups_intro_off">Os backups na nuvem estão desativados. Antes que um download substitua os saves deste dispositivo, uma cópia é guardada nele. Se em um conflito você mantiver os saves deste dispositivo, os saves da nuvem ainda são copiados para a nuvem. Ative os backups na nuvem em Configurações para fazer um a cada envio. Os backups que você mesmo faz ficam fixados, e backups fixados nunca são excluídos automaticamente.</string>
     <string name="action_backup_now">Fazer backup agora</string>
     <string name="backups_making">Fazendo backup…</string>
     <string name="backups_none">Ainda não há backups.</string>

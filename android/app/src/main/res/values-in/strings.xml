@@ -483,7 +483,7 @@
     <plurals name="backups_intro_on">
         <item quantity="other">Sebelum unduhan atau unggahan menimpa save, cadangan disimpan di cloud (%1$d terakhir per game). Cadangan yang Anda buat sendiri disematkan, dan cadangan yang disematkan tidak pernah dihapus otomatis.</item>
     </plurals>
-    <string name="backups_intro_off">Cadangan cloud mati. Sebelum unduhan menimpa save di perangkat ini, salinannya disimpan di perangkat ini. Aktifkan cadangan cloud di Pengaturan untuk menyimpan cadangan di cloud. Cadangan yang Anda buat sendiri disematkan, dan cadangan yang disematkan tidak pernah dihapus otomatis.</string>
+    <string name="backups_intro_off">Cadangan cloud mati. Sebelum unduhan menimpa save di perangkat ini, salinannya disimpan di perangkat ini. Jika Anda mempertahankan save perangkat ini saat konflik, save cloud tetap dicadangkan di cloud. Aktifkan cadangan cloud di Pengaturan untuk membuat cadangan di setiap unggahan. Cadangan yang Anda buat sendiri disematkan, dan cadangan yang disematkan tidak pernah dihapus otomatis.</string>
     <string name="action_backup_now">Cadangkan sekarang</string>
     <string name="backups_making">Mencadangkan…</string>
     <string name="backups_none">Belum ada cadangan.</string>

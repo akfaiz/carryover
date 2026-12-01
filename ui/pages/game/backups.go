@@ -55,7 +55,9 @@ func (p *Page) backupsCard(c *ui.Context, pe profileEntry, busy, hasRemote bool)
 	}
 	summary := i18n.L("Cloud backups are off. A copy of this device's saves is kept here before a download replaces them.")
 	details := []string{i18n.L("Cloud backups are off. Before a download replaces this device's saves, a copy is kept on this device (the last {{.Count}}). Turn on cloud backups in Settings to keep backups in the cloud.",
-		map[string]any{"Count": syncer.SafetyKeep})}
+		map[string]any{"Count": syncer.SafetyKeep}),
+		i18n.L("If you keep this device's saves in a conflict, the cloud saves they replace are still backed up in the cloud (the last {{.Count}}).",
+			map[string]any{"Count": syncer.ConflictKeep})}
 	if n := p.u.Store().Settings.BackupRetention; n > 0 {
 		summary = i18n.N("Cloud backups are on: the last {{.Count}} backup is kept.", n, map[string]any{"Count": n})
 		details = []string{i18n.N("A backup is taken in the cloud whenever saves are about to be overwritten (keeping the last {{.Count}} backup).", n,

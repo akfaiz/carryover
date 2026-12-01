@@ -298,7 +298,7 @@ to bring back or delete. `TrashViewModel` is the page and `TrashCore` the part o
 The backups are the desktop's (`syncer` zips, see "How Carryover syncs saves"), reached through `mobile/backup.go`, so
 a user who only has Android can undo a bad overwrite too. Settings → Cloud backups is `Settings.BackupRetention`,
 shared with the desktop (0, off, is the default); with it off, a download that replaces this device's saves still
-keeps a copy on this device only. A game's page lists the backups per profile, since each emulator has its own saves:
+keeps a copy on this device only, and keeping this device's saves in a conflict still backs up the cloud's. A game's page lists the backups per profile, since each emulator has its own saves:
 back up now, pin, delete and restore. Restoring backs up the saves it replaces first, and backing up and restoring
 can be cancelled. `BackupsViewModel` is the page and `BackupCore` the part of the core it uses; restoring changes the
 game's status, which reaches the library through the core's library event like a sync does.
