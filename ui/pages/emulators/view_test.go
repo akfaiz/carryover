@@ -28,7 +28,7 @@ func newHarness(t *testing.T) *uitest.Harness {
 // typeName types into the form's name field.
 func typeName(t *testing.T, h *uitest.Harness, name string) {
 	t.Helper()
-	require.NoError(t, h.Tester.Click("Emulator name (e.g. Eden)"))
+	h.ClickField("Name")
 	h.Tester.Type(name)
 	h.Settle()
 }

@@ -81,8 +81,10 @@ type Shell struct {
 	toastQ []toastReq
 	// themeDirty asks the next frame to apply the palette again.
 	themeDirty bool
-	closing    bool
-	wrapper    bool // the window is the wrapper of `carryover run`
+	// highContrast is the desktop setting the theme was last applied with.
+	highContrast bool
+	closing      bool
+	wrapper      bool // the window is the wrapper of `carryover run`
 	// wrapFull: the wrapper window is full screen (Game Mode, Big Picture);
 	// wrapGrown: the desktop wrapper window is grown for a prompt.
 	wrapFull, wrapGrown bool
@@ -241,10 +243,12 @@ func (u *Shell) askClose() {
 // frame is what every window of the shell shares around its content: the
 // theme, the gamepad's registry, toasts and the yes/no dialog.
 func (u *Shell) frame(c *ui.Context, shortcuts bool, content func()) {
-	if u.themeDirty || c.Theme().Background != kitTheme().Background {
-		c.SetTheme(kitTheme())
-		u.themeDirty = false
+	prefs := c.Preferences()
+	if u.themeDirty || prefs.HighContrast != u.highContrast || c.Theme().Background != kitTheme().Background {
+		c.SetTheme(kit.WithContrast(kitTheme(), prefs))
+		u.themeDirty, u.highContrast = false, prefs.HighContrast
 	}
+	u.followTextSize(c, prefs.TextScale)
 	u.nav.Begin(c)
 	u.showToasts(c)
 	if shortcuts {
@@ -256,6 +260,21 @@ func (u *Shell) frame(c *ui.Context, shortcuts bool, content func()) {
 	u.confirm.View(c, u.nav)
 	u.nav.Keys(c)
 	u.nav.End(c)
+}
+
+// followTextSize zooms the window to the desktop's text size, as far as the
+// window can take it: no further than leaves the main window's minimum size,
+// the smallest the pages are laid out for (below it a library tile no longer
+// fits, which hides its Play button). The wrapper window keeps its size on the desktop (it is
+// made to fit its content), so it only follows in full screen, as in Game Mode.
+func (u *Shell) followTextSize(c *ui.Context, textScale float32) {
+	zoom := float32(1)
+	if !u.wrapper || u.wrapFull {
+		w, h := c.Size() // the content's, which the current zoom divides
+		z := c.Zoom()
+		zoom = kit.TextZoom(textScale, w*z, h*z, mainMinW, mainMinH)
+	}
+	c.SetZoom(zoom)
 }
 
 // view is the main window's content, built every frame.

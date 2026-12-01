@@ -238,13 +238,25 @@ func (n *Navigator) Item(h *ui.Handle, el ui.Element, action func(), opts ...Ite
 		if h.Focused(n.ctx) && !el.FocusVisible() {
 			n.ringed = h
 			// A shadow with a spread is a ring outside the box: it changes no layout.
-			el = el.Shadow(0, 0, 0, 2, col(ColAccent))
+			// Not the accent: around a primary button an accent ring is the
+			// button's own color, and which button A presses can't be told (some
+			// overwrite saves).
+			el = el.Shadow(0, 0, 0, 2, ringColor())
 		}
 		// On every control while the pad is in use, so that the one the ring
 		// leaves fades it out as the next fades it in.
 		el = el.Transition(ringMotion)
 	}
 	return el.Bind(h)
+}
+
+// ringColor is the gamepad ring's: white in the dark theme and the text color in
+// the light one, both 3:1 or more against the accent and the page.
+func ringColor() ui.Color {
+	if LightOn {
+		return col(ColText)
+	}
+	return ui.RGB(0xff, 0xff, 0xff)
 }
 
 // Overlay declares a dialog's controls: while open is true, fn runs with the

@@ -4,6 +4,9 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"time"
+
+	"github.com/egoist/mygo/ui"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -148,4 +151,23 @@ func TestImportPadWalksUpTheList(t *testing.T) {
 		require.Equal(t, row-1, focusedRow(), "step %d: one row up", step)
 		row--
 	}
+}
+
+// The list gives up height in the smallest window the app allows, so Close stays
+// inside the window.
+func TestImportKeepsCloseInASmallWindow(t *testing.T) {
+	h := newHarness(t)
+	h.Tester.SetSize(900, 600)
+	flows.ShowImportRows(h.Shell, importRows(30))
+	h.Settle()
+	for range 8 {
+		h.Tester.Advance(200 * time.Millisecond) // the dialog grows into place
+	}
+	h.Tester.Frame()
+
+	b, ok := h.Tester.AccessByRole(ui.RoleButton, "Close")
+	require.True(t, ok)
+	assert.InDelta(t, kit.ControlHeight, b.Bounds.H, 1, "all of the button shows")
+	assert.LessOrEqual(t, b.Bounds.Y+b.Bounds.H, float32(560), "inside the dialog")
+	assert.NotEmpty(t, built(h), "and rows still show")
 }

@@ -81,7 +81,7 @@ func showImport(u env.Env, t importText, load func() []importRow) {
 					}
 				})
 			})
-		}).MaxHeight(380).Margin(-kit.RingRoom).Padding(kit.RingRoom).Gap(kit.S1).Children(func() {
+		}).MaxHeight(380).Shrink(1).MinHeight(0).Margin(-kit.RingRoom).Padding(kit.RingRoom).Gap(kit.S1).Children(func() {
 			// What shows while there are no rows.
 			switch {
 			case !loaded:

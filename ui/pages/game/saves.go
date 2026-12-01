@@ -79,7 +79,7 @@ func (p *Page) savesCard(c *ui.Context, pe profileEntry, busy, hasRemote, severa
 	kit.Card(c, "", func() {
 		kit.CardHead(c, i18n.L("Saves"), func() {
 			if !g.Ready {
-				return // nothing to compare yet: the card offers the setup instead
+				return // nothing to compare yet
 			}
 			label := i18n.L("Compare with cloud")
 			if p.vm.busyFor("plan", pe.id) {
@@ -111,7 +111,8 @@ func (p *Page) savesCard(c *ui.Context, pe profileEntry, busy, hasRemote, severa
 		for _, sl := range g.Slots {
 			p.saveLocationRow(c, sl, g.ResolvedPaths[sl.Key], pathError(g, sl.Key))
 		}
-		if !g.Ready {
+		// With one way to play, the header's button already offers the setup.
+		if !g.Ready && (several || whole.Ready) {
 			p.btn(c, "setup:"+pe.id, kit.BtnPrimary, kit.IconPencil, i18n.L("Set up saves for this device"), false,
 				func() { p.u.Navigate("/edit/" + p.vm.id) }).AlignSelf(ui.Start)
 		}
@@ -121,7 +122,9 @@ func (p *Page) savesCard(c *ui.Context, pe profileEntry, busy, hasRemote, severa
 		if pl := st.plan; pl != nil {
 			ui.Divider(c)
 			p.plan(c, pe.id, pl, pl.Action == "conflict" || g.Status.Conflict)
-		} else if g.Status.Conflict {
+		} else if g.Status.Conflict && (several || !hasRemote) {
+			// With one way to play, the header says it; with several, this says
+			// whose saves.
 			ui.Divider(c)
 			kit.Colored(c, i18n.L("Unresolved save conflict. Compare with cloud to choose a version."), th.Warning)
 		}

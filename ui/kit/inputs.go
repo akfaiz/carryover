@@ -1,6 +1,7 @@
 package kit
 
 import (
+	"cmp"
 	"fmt"
 
 	"github.com/egoist/mygo/ui"
@@ -83,17 +84,18 @@ func selectOption(c *ui.Context, nav *Navigator, key any, i int, label string, c
 
 // Field is a one-line text input bound to v, registered with the Navigator
 // under key as a text field (A opens Steam's keyboard), so nav.Handle(key)
-// focuses it. placeholder shows while it is empty and names it for assistive
-// technology. Chain more styling on the result (Font, Password, Grow, Width).
+// focuses it. placeholder shows while it is empty. Assistive technology hears
+// the label of the Labeled around it, else the placeholder. Chain more styling
+// on the result (Font, Password, Grow, Width).
 func Field(c *ui.Context, nav *Navigator, key any, v *string, placeholder string) ui.Element {
-	in := ui.TextInput(c.Key(key), v).Placeholder(placeholder).Label(placeholder).Height(ControlHeight)
+	in := ui.TextInput(c.Key(key), v).Placeholder(placeholder).Label(cmp.Or(fieldName, placeholder)).Height(ControlHeight)
 	return nav.Item(nav.Handle(key), in, nil, TextField)
 }
 
 // TextArea is Field for text of several lines, in a monospaced font, height
 // DIPs tall.
 func TextArea(c *ui.Context, nav *Navigator, key any, v *string, placeholder string, height float32) ui.Element {
-	in := ui.TextArea(c.Key(key), v).Placeholder(placeholder).Label(placeholder).Font("monospace").Height(height)
+	in := ui.TextArea(c.Key(key), v).Placeholder(placeholder).Label(cmp.Or(fieldName, placeholder)).Font("monospace").Height(height)
 	return nav.Item(nav.Handle(key), in, nil, TextField)
 }
 
@@ -121,7 +123,7 @@ func Chips(c *ui.Context, nav *Navigator, key any, options []ChipOption, selecte
 				bg, fg = t.SurfaceHover, t.TextMuted
 				switch {
 				case on:
-					bg, fg = t.Accent.Alpha(0.18), t.Accent
+					bg, fg = t.Accent.Alpha(0.18), col(accentInk())
 				case o.Warn && hovered:
 					bg, fg = t.Warning.Alpha(0.24), t.Warning
 				case o.Warn:

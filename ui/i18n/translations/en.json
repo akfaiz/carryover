@@ -222,6 +222,8 @@
   "This provider isn't included in Carryover": "This provider isn't included in Carryover",
   "Unlink": "Unlink",
   "Unresolved save conflict. Compare with cloud to choose a version.": "Unresolved save conflict. Compare with cloud to choose a version.",
+  "Saves changed both on this device and in the cloud. Use “Sync now” to compare them and choose which to keep.": "Saves changed both on this device and in the cloud. Use “Sync now” to compare them and choose which to keep.",
+  "To sync saves, set up cloud storage on the Cloud page.": "To sync saves, set up cloud storage on the Cloud page.",
   "Update Steam shortcut": "Update Steam shortcut",
   "Uploaded saves": "Uploaded saves",
   "Use": "Use",

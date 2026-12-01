@@ -44,7 +44,7 @@ flowchart TD
      (the last 5 per game). Nothing is uploaded.
    - With it off, **keeping this device's saves in a conflict still backs up the cloud saves** in the cloud, because
      this device never had them (the last 5 per game). So does forcing an upload over newer cloud saves
-     (`carryover sync --keep local`).
+     (`carryover sync <game> --push`).
    - Old backups and copies are removed only after the sync works, so one that keeps failing doesn't push them
      out. A download that fails without changing your saves doesn't keep the new copy it made either.
    - "Back up now" on the game page makes a manual backup. Manual backups are pinned, and pinned backups are never

@@ -72,7 +72,11 @@ func kindColor(c *ui.Context, kind int) ui.Color {
 // changes crosses over to the new text and tint.
 func Badge(c *ui.Context, text string, kind int) ui.Element {
 	fg := kindColor(c, kind)
-	return ui.Row(c).Padding(2, S2).Radius(RadiusLG).Background(fg.Alpha(0.15)).Transition(badgeMotion).Children(func() {
+	bg := fg.Alpha(0.15)
+	if kind == BadgeInfo {
+		fg = col(accentInk())
+	}
+	return ui.Row(c).Padding(2, S2).Radius(RadiusLG).Background(bg).Transition(badgeMotion).Children(func() {
 		ui.Text(c, text).FontSize(TextXS).FontWeight(600).TextColor(fg).ContentTransition(ui.ContentTransition{})
 	})
 }
@@ -165,9 +169,10 @@ const RingRoom float32 = 4
 // apart, for a list or a form inside a dialog or a card. A scroll clips what it
 // holds, so the column is padded by RingRoom to keep a focused control's ring
 // in sight even at the edge; the box reaches as far out again, so the content
-// sits where it would without the padding.
+// sits where it would without the padding. In a window too short for maxHeight
+// (a dialog in a small one) it shrinks.
 func ScrollBox(c *ui.Context, maxHeight, gap float32, fn func()) ui.Element {
-	return ui.Scroll(c).MaxHeight(maxHeight).Margin(-RingRoom).Children(func() {
+	return ui.Scroll(c).MaxHeight(maxHeight).Shrink(1).MinHeight(0).Margin(-RingRoom).Children(func() {
 		ui.Column(c).Gap(gap).Padding(RingRoom).Children(fn)
 	})
 }
@@ -186,9 +191,17 @@ func CardHead(c *ui.Context, title string, actions func()) ui.Element {
 func Labeled(c *ui.Context, label string, fn func()) ui.Element {
 	return ui.Column(c).Gap(S1).Children(func() {
 		ui.Text(c, label).FontSize(TextSM).TextColor(c.Theme().TextMuted)
+		outer := fieldName
+		fieldName = label
+		defer func() { fieldName = outer }()
 		fn()
 	})
 }
+
+// fieldName is the label of the Labeled being built, "" outside one: it names
+// the Field or TextArea inside for assistive technology. The UI is built on one
+// goroutine.
+var fieldName string
 
 // PageBackKey is the key of the Back button PageHead draws (see BtnHandle).
 const PageBackKey = "page-back"

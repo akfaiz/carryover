@@ -28,7 +28,11 @@ func (p *Page) hero(c *ui.Context, orig, g services.GameView, profs []profileEnt
 	if g.Status.LastError != "" && !g.Status.Running {
 		kit.Callout(c, kit.BadgeErr, kit.IconAlert, i18n.Text(g.Status.LastError, g.Status.LastErrorMsg), nil)
 	}
-	if g.Status.LocalChanges && !g.Status.Running {
+	hasConflict := g.Status.Conflict && !g.Status.Running && hasRemote
+	if hasConflict {
+		kit.Callout(c, kit.BadgeErr, kit.IconAlert, i18n.L("Saves changed both on this device and in the cloud. Use “Sync now” to compare them and choose which to keep."), nil)
+	}
+	if g.Status.LocalChanges && !g.Status.Running && !hasConflict {
 		kit.Callout(c, kit.BadgeWarn, kit.IconUpload, i18n.L("The saves on this device changed after the last sync, so the game was probably played without Carryover. Use “Sync now” to upload them."), nil)
 	}
 	steamLaunched := g.Device.LaunchMode == "steamwrap"
@@ -56,6 +60,9 @@ func (p *Page) hero(c *ui.Context, orig, g services.GameView, profs []profileEnt
 		p.btn(c, "edit", kit.BtnSecondary, kit.IconPencil, i18n.L("Edit"), false, func() { u.Navigate("/edit/" + p.vm.id) })
 		kit.MenuButton(c, u.Navigator(), [2]any{"game", "more"}, kit.BtnSecondary, kit.IconMore, i18n.L("More"), p.moreMenu(orig, busy))
 	})
+	if !hasRemote && g.Ready {
+		kit.Small(c, i18n.L("To sync saves, set up cloud storage on the Cloud page.")).Wrap()
+	}
 	if steamLaunched && g.Ready && services.SteamRunURL(orig) == "" {
 		kit.Callout(c, kit.BadgeInfo, kit.IconInfo, i18n.L("This game is launched from Steam on this device (Proton). Use “Add to Steam” below, then start it from Steam."), nil)
 	}

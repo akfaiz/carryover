@@ -39,11 +39,11 @@ func TestShowDialogAddsAnEmulator(t *testing.T) {
 		assert.Contains(t, h.Texts(), want)
 	}
 
-	require.NoError(t, h.Tester.Click("Emulator name (e.g. Eden)"))
+	h.ClickField("Name")
 	h.Tester.Type("My Emu")
 	h.Settle()
 	exe := t.TempDir() + "/emu.exe"
-	require.NoError(t, h.Tester.Click(exampleExe(h)))
+	h.ClickField("Executable on this device")
 	h.Tester.Type(exe)
 	h.Settle()
 
@@ -59,18 +59,6 @@ func TestShowDialogAddsAnEmulator(t *testing.T) {
 	assert.False(t, h.Shell.Dialogs().Open())
 }
 
-// exampleExe is the placeholder of the program field: the only text of it on screen.
-func exampleExe(h *uitest.Harness) string {
-	for _, tx := range h.Texts() {
-		for _, ext := range []string{"eden.exe", "eden.AppImage", "Eden.app"} {
-			if len(tx) > len(ext) && tx[len(tx)-len(ext):] == ext {
-				return tx
-			}
-		}
-	}
-	return ""
-}
-
 // Leaving the form clean closes it; with something typed it asks first.
 func TestCancelAsksOnlyWhenSomethingChanged(t *testing.T) {
 	h := newHarness(t)
@@ -83,7 +71,7 @@ func TestCancelAsksOnlyWhenSomethingChanged(t *testing.T) {
 	emulatorform.ShowDialog(h.Shell, func(services.EmulatorView) {})
 	h.Settle()
 	h.Settle()
-	require.NoError(t, h.Tester.Click("Emulator name (e.g. Eden)"))
+	h.ClickField("Name")
 	h.Tester.Type("x")
 	h.Settle()
 	h.Click("Cancel")
