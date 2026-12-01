@@ -21,8 +21,7 @@ type Page struct {
 	w  services.WrapperState
 
 	msg      string
-	failed   bool
-	ended    bool
+	outcome  Outcome
 	step     Step
 	sync     bool
 	progress syncer.Event
@@ -128,9 +127,11 @@ func (p *Page) stepMark(c *ui.Context, st Step, s sessionStep, big bool) {
 	switch {
 	case p.step > st:
 		bg, fg, text, border, icon = t.Accent, t.AccentText, t.Text, t.Accent, kit.IconCheck
-	case p.step == st && p.failed:
+	case p.step == st && p.outcome == OutcomeFailed:
 		bg, fg, text, border, icon, weight = t.Danger.Alpha(0.18), t.Danger, t.Danger, t.Danger, kit.IconAlert, 600
-	case p.step == st && !p.ended:
+	case p.step == st && p.outcome == OutcomeNotUploaded:
+		bg, fg, text, border, icon, weight = t.Warning.Alpha(0.18), t.Warning, t.Warning, t.Warning, kit.IconAlert, 600
+	case p.step == st && p.outcome == OutcomeRunning:
 		bg, fg, text, border, weight = t.Accent.Alpha(0.18), t.Accent, t.Text, t.Accent, 600
 	}
 	ui.Row(c).Gap(kit.S2).AlignItems(ui.Center).Children(func() {
@@ -163,7 +164,7 @@ func (p *Page) card(c *ui.Context, big bool) {
 				} else {
 					msg.FontSize(kit.TextLG)
 				}
-				if p.failed {
+				if p.outcome == OutcomeFailed {
 					msg.TextColor(t.Danger)
 				}
 				if info := p.transferInfo(); info != "" {
@@ -188,7 +189,8 @@ func (p *Page) card(c *ui.Context, big bool) {
 }
 
 // indicator is the card's leading mark: a spinner while something runs, a
-// tick when the session ended well, a warning when it failed.
+// tick when the session ended well, a warning when it failed or left the saves
+// to upload, and a cross when it ended before the game started.
 func (p *Page) indicator(c *ui.Context, big bool) {
 	t := c.Theme()
 	size := float32(36)
@@ -198,10 +200,14 @@ func (p *Page) indicator(c *ui.Context, big bool) {
 	var icon *ui.SVG
 	col := t.Accent
 	switch {
-	case p.failed:
+	case p.outcome == OutcomeFailed:
 		icon, col = kit.IconAlert, t.Danger
-	case p.ended:
+	case p.outcome == OutcomeNotUploaded:
+		icon, col = kit.IconAlert, t.Warning
+	case p.outcome == OutcomeDone:
 		icon, col = kit.IconCheck, t.Success
+	case p.outcome == OutcomeStopped:
+		icon, col = kit.IconX, t.TextMuted
 	case p.step == StepPlay:
 		icon = kit.IconPlay
 	}
@@ -294,7 +300,7 @@ func (p *Page) StateChanged(store.Topic) {
 		return
 	}
 	up := p.vm.Apply(st, s.Progress[p.w.GameID])
-	p.msg, p.failed, p.ended, p.step = i18n.Text(up.Message, up.Msg), up.Failed, up.Ended, up.Step
+	p.msg, p.outcome, p.step = i18n.Text(up.Message, up.Msg), up.Outcome, up.Step
 	p.sync, p.progress = up.Sync, up.Progress
 	if up.HideCancel {
 		p.cancelLabel, p.cancelling = "", false

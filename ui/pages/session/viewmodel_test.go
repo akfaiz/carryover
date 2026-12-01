@@ -103,3 +103,33 @@ func TestAFailureStaysAtItsStep(t *testing.T) {
 	assert.True(t, u.Failed)
 	assert.True(t, u.Ended)
 }
+
+// After the game, a session can end without having uploaded: offline, with the
+// upload cancelled or with a conflict left open. It isn't done, and the upload
+// step must not be ticked.
+func TestAnEndWithoutAnUploadIsNotDone(t *testing.T) {
+	vm := NewViewModel()
+	vm.Apply(services.Status{Phase: "playing", Message: "Playing"}, syncer.Event{})
+	vm.Apply(syncing("Uploading saves", false), syncer.Event{})
+	vm.Apply(services.Status{Phase: "offline", Message: "Offline"}, syncer.Event{})
+
+	u := vm.Apply(services.Status{Phase: "done", Message: "Game closed — offline", NotUploaded: true}, syncer.Event{})
+	assert.Equal(t, StepUpload, u.Step)
+	assert.Equal(t, OutcomeNotUploaded, u.Outcome)
+	assert.True(t, u.Ended)
+	assert.False(t, u.Failed)
+}
+
+// Only a session that uploaded (or had nothing to) ends well.
+func TestOutcomes(t *testing.T) {
+	vm := NewViewModel()
+	assert.Equal(t, OutcomeRunning, vm.Apply(syncing("Checking", true), syncer.Event{}).Outcome)
+	cancelled := vm.Apply(services.Status{Phase: "done", Message: "Cancelled"}, syncer.Event{})
+	assert.Equal(t, OutcomeStopped, cancelled.Outcome, "cancelled before the game started")
+
+	vm = NewViewModel()
+	vm.Apply(services.Status{Phase: "playing", Message: "Playing"}, syncer.Event{})
+	assert.Equal(t, OutcomeDone, vm.Apply(services.Status{Phase: "done", Message: "Synced"}, syncer.Event{}).Outcome)
+
+	assert.Equal(t, OutcomeFailed, NewViewModel().Apply(services.Status{Phase: "error", Message: "x"}, syncer.Event{}).Outcome)
+}

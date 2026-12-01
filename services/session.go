@@ -48,6 +48,9 @@ type SessionService struct {
 type SessionOutcome struct {
 	ExitCode int
 	Err      error
+	// Unsynced: the game ran but its saves weren't uploaded, which the window
+	// stays open long enough to say.
+	Unsynced bool
 }
 
 // NewSessionService creates the service and routes core sync progress to bus.
@@ -78,7 +81,8 @@ func (s *SessionService) Start() {
 	s.startOnce.Do(func() {
 		go func() {
 			res, err := s.play(context.Background(), s.wrapGameID, s.wrapOpts)
-			s.done <- SessionOutcome{ExitCode: res.ExitCode, Err: err}
+			unsynced := res.PostError != nil || res.PostAction == syncer.ActionConflict
+			s.done <- SessionOutcome{ExitCode: res.ExitCode, Err: err, Unsynced: err == nil && unsynced}
 		}()
 	})
 }
@@ -144,23 +148,29 @@ func (s *SessionService) playAsking(ctx context.Context, gameID string, opts cor
 	}
 	defer r.done()
 	res, err := s.c.Play(ctx, r.game.ID, r.opts, r.ui)
+	r.status(closingStatus(res, err))
+	return res, err
+}
+
+// closingStatus is the last status of a session that came to res and err.
+func closingStatus(res core.SessionResult, err error) Status {
+	done := Status{Phase: "done"}
+	left := Status{Phase: "done", NotUploaded: true}
 	switch {
 	case errors.Is(err, core.ErrCancelled):
-		r.status(Status{Phase: "done"}.saying(msg.SessionCancelled.Msg()))
+		return done.saying(msg.SessionCancelled.Msg())
 	case err != nil:
-		r.status(Status{Phase: "error"}.saying(msg.Of(err)))
+		return Status{Phase: "error"}.saying(msg.Of(err))
 	case errors.Is(res.PostError, core.ErrOffline):
-		r.status(Status{Phase: "done"}.saying(msg.SessionClosedOffline.Msg()))
+		return left.saying(msg.SessionClosedOffline.Msg())
 	case errors.Is(res.PostError, core.ErrCancelled):
-		r.status(Status{Phase: "done"}.saying(msg.SessionClosedCancelled.Msg()))
+		return left.saying(msg.SessionClosedCancelled.Msg())
 	case res.PostError != nil:
-		r.status(Status{Phase: "error"}.saying(msg.SessionUploadFailed.Wrap(res.PostError).Message()))
+		return Status{Phase: "error"}.saying(msg.SessionUploadFailed.Wrap(res.PostError).Message())
 	case res.PostAction == syncer.ActionConflict:
-		r.status(Status{Phase: "done"}.saying(msg.SessionClosedConflict.Msg()))
-	default:
-		r.status(Status{Phase: "done"}.saying(msg.SessionClosedSynced.Msg()))
+		return left.saying(msg.SessionClosedConflict.Msg())
 	}
-	return res, err
+	return done.saying(msg.SessionClosedSynced.Msg())
 }
 
 // sessionRun is a session the service is running: the game, the profile it

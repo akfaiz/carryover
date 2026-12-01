@@ -22,6 +22,17 @@ const (
 	StepDone
 )
 
+// Outcome is how a session stands.
+type Outcome int
+
+const (
+	OutcomeRunning     Outcome = iota // still going
+	OutcomeDone                       // played, and the saves are in sync
+	OutcomeStopped                    // ended before the game started
+	OutcomeNotUploaded                // played, but the saves weren't uploaded
+	OutcomeFailed                     // ended on an error
+)
+
 // Update is what the window shows after a status change.
 type Update struct {
 	Message string
@@ -30,8 +41,9 @@ type Update struct {
 
 	// Step is the step the session is at (on a failure, the one that failed).
 	// Ended is set once nothing runs any more: done, cancelled or failed.
-	Step  Step
-	Ended bool
+	Step    Step
+	Ended   bool
+	Outcome Outcome
 
 	// Sync is set during a sync phase: the progress bar shows Progress.
 	Sync     bool
@@ -75,7 +87,10 @@ func (vm *ViewModel) advance(st services.Status) {
 	case "playing":
 		vm.step = StepPlay
 	case "done":
-		if vm.step >= StepPlay {
+		switch {
+		case st.NotUploaded:
+			vm.step = StepUpload // the upload is what is left to do
+		case vm.step >= StepPlay:
 			vm.step = StepDone
 		}
 	}
@@ -87,6 +102,18 @@ func (vm *ViewModel) Apply(st services.Status, ev syncer.Event) Update {
 	vm.advance(st)
 	u := Update{Message: st.Message, Msg: st.Msg, Failed: st.Phase == "error", Step: vm.step}
 	u.Ended = st.Phase == "done" || st.Phase == "error"
+	switch {
+	case u.Failed:
+		u.Outcome = OutcomeFailed
+	case !u.Ended:
+		u.Outcome = OutcomeRunning
+	case st.NotUploaded:
+		u.Outcome = OutcomeNotUploaded
+	case vm.step == StepDone:
+		u.Outcome = OutcomeDone
+	default:
+		u.Outcome = OutcomeStopped
+	}
 	if st.Phase != "sync" {
 		vm.phase = ""
 		u.HideCancel = true
