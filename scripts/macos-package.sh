@@ -49,7 +49,9 @@ trap 'rm -rf "$work"' EXIT
 export MACOSX_DEPLOYMENT_TARGET=12.0 # what Go itself supports
 echo "Building Carryover.app"
 # -version puts the release's number in the Info.plist, in place of mygo.json's.
-go tool mygo build -platform darwin/universal -version "$numeric" -skip-dmg -skip-notarize -skip-installer -o "$work/out"
+# -max-size is the size budget (MB) of each half's program, ~38 MB today: a
+# dependency that bloats it fails the build instead of shipping.
+go tool mygo build -platform darwin/universal -version "$numeric" -max-size 50 -skip-dmg -skip-notarize -skip-installer -o "$work/out"
 mv "$work/out/darwin-universal/Carryover.app" "$app"
 
 # Apple Silicon only runs signed code: sign the whole bundle ad hoc.

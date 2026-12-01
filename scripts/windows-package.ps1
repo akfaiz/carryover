@@ -64,8 +64,10 @@ try {
     Write-Host 'Building carryover.exe'
     # mygo build compiles without cgo and adds the icon, the manifest (per-monitor
     # DPI awareness) and the version info (-version puts the release's number in
-    # place of mygo.json's); the zip and installer are made below.
-    go tool mygo build -platform windows/amd64 -skip-installer -version $numeric -o (Join-Path $work 'out')
+    # place of mygo.json's); the zip and installer are made below. -max-size is the
+    # size budget (MB) of the program, ~40 MB today: a dependency that bloats it
+    # fails the build instead of shipping.
+    go tool mygo build -platform windows/amd64 -skip-installer -version $numeric -max-size 50 -o (Join-Path $work 'out')
     if ($LASTEXITCODE) { throw 'mygo build failed' }
     # Named carryover.exe, without the version: Steam shortcuts point at the path,
     # so it can be replaced by a newer one under the same name.
