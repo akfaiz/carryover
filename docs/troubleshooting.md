@@ -98,7 +98,7 @@ When both sides changed, `carryover run --headless` leaves both untouched and fl
 
 ## Trying things without touching your real data
 
-Set `CARRYOVER_HOME` to another folder to run with separate settings, library and cloud remotes.
+Set `CARRYOVER_HOME` to another folder to run with separate settings, library and cloud accounts.
 
 ## Android: Usage access is greyed out ("Restricted setting")
 

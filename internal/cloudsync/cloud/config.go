@@ -382,11 +382,11 @@ func parseINI(s string) []iniSection {
 func Test(ctx context.Context, remotePath string) error {
 	f, err := fs.NewFs(ctx, remotePath)
 	if err != nil {
-		return err
+		return readable(err)
 	}
 	if err := operations.Mkdir(ctx, f, ""); err != nil {
-		return err
+		return readable(err)
 	}
 	_, err = f.List(ctx, "")
-	return err
+	return readable(err)
 }
