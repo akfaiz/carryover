@@ -677,6 +677,7 @@
     <string name="core_cloud_delete_failed">couldn\'t delete cloud saves</string>
     <string name="core_cloud_empty_file">the file is empty</string>
     <string name="core_cloud_encrypted">encrypted rclone configs are not supported; decrypt it first (rclone config encryption remove)</string>
+    <string name="core_cloud_error_page">the cloud service sent an error page (%1$s); try again in a few minutes</string>
     <string name="core_cloud_images_download">couldn\'t download images</string>
     <string name="core_cloud_images_list">couldn\'t list cloud images</string>
     <string name="core_cloud_images_upload">couldn\'t upload images</string>

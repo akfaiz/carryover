@@ -58,6 +58,9 @@ All notable changes to Carryover are listed here. The format follows
   it was deleted before it could be read.
 - On the desktop, a game could stay marked "Not uploaded" after the window Steam opens had uploaded its saves.
   Carryover now notices the upload when you switch back to it.
+- When Dropbox or another cloud service had a server error, a sync failed at once and showed the whole error web
+  page. Carryover now tries again a few times, and then shows a short message.
+- On the desktop, a long sync error could push the dialog's buttons out of the window.
 
 ## [0.7.0] - 2026-11-28
 

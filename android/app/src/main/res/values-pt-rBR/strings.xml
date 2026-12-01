@@ -673,6 +673,7 @@
     <string name="core_cloud_delete_failed">não foi possível excluir os saves da nuvem</string>
     <string name="core_cloud_empty_file">o arquivo está vazio</string>
     <string name="core_cloud_encrypted">configurações criptografadas do rclone não têm suporte; descriptografe antes (rclone config encryption remove)</string>
+    <string name="core_cloud_error_page">o serviço de nuvem retornou uma página de erro (%1$s); tente novamente em alguns minutos</string>
     <string name="core_cloud_images_download">não foi possível baixar as imagens</string>
     <string name="core_cloud_images_list">não foi possível listar as imagens da nuvem</string>
     <string name="core_cloud_images_upload">não foi possível enviar as imagens</string>

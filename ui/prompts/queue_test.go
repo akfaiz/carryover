@@ -1,6 +1,7 @@
 package prompts_test
 
 import (
+	"strings"
 	"testing"
 	"time"
 
@@ -212,5 +213,23 @@ func TestPromptWrapperHint(t *testing.T) {
 	add(h, services.Prompt{ID: "x", Kind: "syncError", GameName: "A", Error: "e"})
 	for _, s := range []string{"D-pad", "Choose", "A / Enter", "Confirm", "B / Esc", "Back"} {
 		assert.Contains(t, h.Texts(), s)
+	}
+}
+
+// A long error can't push the dialog's buttons out of the window, where they
+// can't be pressed.
+func TestPromptLongErrorKeepsItsButtons(t *testing.T) {
+	for _, before := range []bool{false, true} {
+		h := newHarness(t)
+		add(h, services.Prompt{
+			ID: "e", Kind: "syncError", GameName: "Game A", BeforePlay: before,
+			Error: strings.Repeat("a line of a very long error\n", 60),
+		})
+		button := "OK"
+		if before {
+			button = "Play offline"
+		}
+		h.Click(button)
+		assert.Nil(t, h.Shell.Prompts().Current())
 	}
 }

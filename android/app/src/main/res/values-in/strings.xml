@@ -645,6 +645,7 @@
     <string name="core_cloud_delete_failed">tidak dapat menghapus save di cloud</string>
     <string name="core_cloud_empty_file">file kosong</string>
     <string name="core_cloud_encrypted">konfigurasi rclone terenkripsi tidak didukung; dekripsi dulu (rclone config encryption remove)</string>
+    <string name="core_cloud_error_page">layanan cloud mengirim halaman galat (%1$s); coba lagi beberapa menit lagi</string>
     <string name="core_cloud_images_download">tidak dapat mengunduh gambar</string>
     <string name="core_cloud_images_list">tidak dapat membaca daftar gambar di cloud</string>
     <string name="core_cloud_images_upload">tidak dapat mengunggah gambar</string>
