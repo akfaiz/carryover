@@ -107,7 +107,7 @@ func (c *Client) Probe(ctx context.Context, timeout time.Duration) error {
 	case IsOffline(err):
 		return fmt.Errorf("%w: %w", ErrOffline, err)
 	}
-	return err
+	return readable(err)
 }
 
 // probeFile is what Probe looks up: the library catalog, small and at the

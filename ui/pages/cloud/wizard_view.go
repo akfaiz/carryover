@@ -41,7 +41,7 @@ func newWizardView(p *Page, vm *Wizard) *wizardView {
 }
 
 func (w *wizardView) show() {
-	w.d = w.p.u.Dialogs().Show(&kit.Dialog{Title: i18n.L("Add remote"), Wide: true, Back: w.close, Body: w.body})
+	w.d = w.p.u.Dialogs().Show(&kit.Dialog{Title: i18n.L("Add cloud account"), Wide: true, Back: w.close, Body: w.body})
 }
 
 func (w *wizardView) close() { w.d.Close() }
@@ -102,18 +102,22 @@ func (w *wizardView) form(c *ui.Context, nav *kit.Navigator) {
 	if w.name != vm.Name() {
 		vm.SetName(w.name)
 	}
-	kit.Heading(c, i18n.L("New {{.Provider}} remote", map[string]any{"Provider": pr.Description}))
+	kit.Heading(c, i18n.L("New {{.Provider}} account", map[string]any{"Provider": pr.Description}))
 	kit.Labeled(c, i18n.L("Name"), func() {
 		kit.Field(c, nav, "wiz-name", &w.name, "").Label(i18n.L("Name"))
 	})
 	opts, more := vm.VisibleOptions()
 	for _, o := range opts {
-		label := o.Name
+		label := OptionLabel(o.Name)
 		if o.Required {
 			label += " *"
 		}
-		label += " — " + firstLine(o.Help)
-		kit.Labeled(c, label, func() { w.optionInput(c, nav, o) })
+		kit.Labeled(c, label, func() {
+			if help := firstLine(o.Help); help != "" {
+				kit.Small(c, help).Wrap()
+			}
+			w.optionInput(c, nav, o)
+		})
 	}
 	if more {
 		w.button(c, nav, "all", i18n.L("Show all options"), kit.BtnSecondary, false, vm.ShowAll)
@@ -164,14 +168,14 @@ func (w *wizardView) optionInput(c *ui.Context, nav *kit.Navigator, o cloud.Prov
 		for _, ex := range o.Examples {
 			ch.Add(ex.Value, ex.Value+" — "+ex.Help)
 		}
-		kit.SelectOf(c, nav, k, o.Name, ch, *cur, func(v string) { *cur = v })
+		kit.SelectOf(c, nav, k, OptionLabel(o.Name), ch, *cur, func(v string) { *cur = v })
 		return
 	}
 	placeholder := ""
 	if !o.IsPassword && o.Default != "<nil>" {
 		placeholder = o.Default
 	}
-	in := kit.Field(c, nav, k, cur, placeholder).Label(o.Name)
+	in := kit.Field(c, nav, k, cur, placeholder).Label(OptionLabel(o.Name))
 	if o.IsPassword {
 		in.Password()
 	}
@@ -212,7 +216,7 @@ func (w *wizardView) next(r Result) {
 		w.answer = w.vm.Question().Default
 	case ResultCreated:
 		w.close()
-		w.p.u.Toast(i18n.L("Remote “{{.Name}}” created", map[string]any{"Name": r.Name}), kit.ToastOK)
+		w.p.u.Toast(i18n.L("Cloud account “{{.Name}}” added", map[string]any{"Name": r.Name}), kit.ToastOK)
 		w.p.vm.RemoteCreated(r.Name)
 	}
 }

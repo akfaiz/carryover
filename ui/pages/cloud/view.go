@@ -68,7 +68,7 @@ func (p *Page) reportImport(res cloud.ImportResult) {
 	if len(res.Skipped) > 0 {
 		u.Toast(i18n.L("Skipped unsupported: {{.Names}}", map[string]any{"Names": strings.Join(res.Skipped, ", ")}), kit.ToastErr)
 	} else if len(res.Imported) == 0 {
-		u.Toast(i18n.L("No remotes found in that file"), kit.ToastErr)
+		u.Toast(i18n.L("No cloud accounts found in that file"), kit.ToastErr)
 	}
 }
 
@@ -94,7 +94,7 @@ func (p *Page) View(c *ui.Context) {
 		if !p.vm.HasRemote() {
 			// First run: the remote comes first; the first one added becomes the
 			// sync location by itself.
-			kit.Muted(c, i18n.L("Carryover keeps your saves in your own cloud storage. Add a remote (or import your rclone config) and it becomes the sync location; every device then uses the same one."))
+			kit.Muted(c, i18n.L("Carryover keeps your saves in your own cloud storage. Add a cloud account (or import your rclone config) and it becomes the sync location; every device then uses the same one."))
 			p.remotes(c)
 			p.location(c)
 			return
@@ -131,11 +131,11 @@ func (p *Page) location(c *ui.Context) {
 	}
 	p.test.SetAllowed(vm.Remote() != "")
 	p.reflow.Box(kit.Card(c.Key("cloud-location"), i18n.L("Sync location"), func() {
-		kit.Muted(c, i18n.L("All devices must use the same remote storage and folder. Saves go to <folder>/games/<game>/."))
+		kit.Muted(c, i18n.L("All devices must use the same cloud account and folder. Saves go to <folder>/games/<game>/."))
 		ui.Row(c).Gap(kit.S3).Children(func() {
 			ui.Column(c).Grow(1).Children(func() {
-				kit.Labeled(c, i18n.L("Remote"), func() {
-					kit.SelectOf(c, nav, "remote", i18n.L("Remote"), remotes, vm.Remote(), func(v string) {
+				kit.Labeled(c, i18n.L("Cloud account"), func() {
+					kit.SelectOf(c, nav, "remote", i18n.L("Cloud account"), remotes, vm.Remote(), func(v string) {
 						if vm.Unsupported(v) {
 							u.Toast(i18n.L("This provider isn't included in Carryover"), kit.ToastErr)
 						}
@@ -165,25 +165,25 @@ func (p *Page) remotes(c *ui.Context) {
 			p.btn(c, "import-default", kit.BtnSecondary, kit.IconDownload, i18n.L("Import from rclone"), func() { vm.ImportConf(vm.DefaultConfig()) })
 		}
 		p.btn(c, "import-file", kit.BtnSecondary, kit.IconFolderOpen, i18n.L("Import rclone.conf…"), p.pickConf)
-		p.btn(c, "add", kit.BtnPrimary, kit.IconPlus, i18n.L("Add remote"), p.addRemote)
+		p.btn(c, "add", kit.BtnPrimary, kit.IconPlus, i18n.L("Add cloud account"), p.addRemote)
 	}
 	if len(vm.Remotes()) == 0 {
 		// The first step of the setup: one empty state with every way to start.
 		p.reflow.Box(kit.Card(c.Key("cloud-no-remotes"), "", func() {
-			kit.EmptyState(c, kit.IconCloud, i18n.L("No remotes yet"),
+			kit.EmptyState(c, kit.IconCloud, i18n.L("No cloud accounts yet"),
 				i18n.L("Add one (Google Drive, Dropbox, OneDrive, WebDAV/Nextcloud, SFTP or SMB) or import your existing rclone config."), actions)
 		}))
 		return
 	}
 	p.reflow.Box(kit.Card(c.Key("cloud-remotes"), "", func() {
-		kit.CardHead(c, i18n.L("Remotes"), actions)
+		kit.CardHead(c, i18n.L("Cloud accounts"), actions)
 		for i, r := range vm.Remotes() {
 			p.remoteRow(c, i == 0, r, vm.IsActive(r.Name), func() {
-				msg := i18n.L("Delete remote “{{.Name}}”? The files in it are not touched.", map[string]any{"Name": r.Name})
+				msg := i18n.L("Delete the cloud account “{{.Name}}” from Carryover? The files in your cloud are not touched.", map[string]any{"Name": r.Name})
 				if vm.IsActive(r.Name) {
-					msg = i18n.L("Delete remote “{{.Name}}”? It is the sync location, so syncing stops until you choose another one. The files in it are not touched.", map[string]any{"Name": r.Name})
+					msg = i18n.L("Delete the cloud account “{{.Name}}” from Carryover? It is the sync location, so syncing stops until you choose another one. The files in your cloud are not touched.", map[string]any{"Name": r.Name})
 				}
-				components.ConfirmDanger(u, components.ConfirmOpts{Title: i18n.L("Delete remote"), Message: msg, OnConfirm: func(bool) {
+				components.ConfirmDanger(u, components.ConfirmOpts{Title: i18n.L("Delete cloud account"), Message: msg, OnConfirm: func(bool) {
 					vm.DeleteRemote(r.Name)
 				}})
 			})
@@ -191,8 +191,9 @@ func (p *Page) remotes(c *ui.Context) {
 	}))
 }
 
-// remoteRow is one configured rclone remote: name (with an "active" badge),
-// type (with an "unsupported" badge) and a delete button.
+// remoteRow is one cloud account (an rclone remote): its name, its type with an
+// "active" or "unsupported" badge, and a menu that deletes it. As on the other
+// pages, a row's rare, destructive action sits in that menu.
 func (p *Page) remoteRow(c *ui.Context, first bool, r cloud.Remote, active bool, onDelete func()) {
 	p.reflow.Row(kit.ListRow(c, r.Name, first, r.Name, func() {
 		ui.Row(c).Gap(kit.S2).AlignItems(ui.Center).Children(func() {
@@ -205,7 +206,8 @@ func (p *Page) remoteRow(c *ui.Context, first bool, r cloud.Remote, active bool,
 			}
 		})
 	}, func() {
-		p.btn(c, "remote-delete:"+r.Name, kit.BtnDanger, kit.IconTrash, i18n.L("Delete"), onDelete)
+		kit.MenuButton(c, p.u.Navigator(), [2]any{"cloud-more", r.Name}, kit.BtnSecondary, kit.IconMore, i18n.L("More"),
+			[]kit.MenuItem{{Key: "delete", Label: i18n.L("Delete…"), Icon: kit.IconTrash, Danger: true, Action: onDelete}})
 	}))
 }
 

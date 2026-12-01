@@ -126,7 +126,7 @@ If Carryover can't update itself, see [Troubleshooting](docs/troubleshooting.md#
 
 On each device:
 
-1. **Connect your cloud storage** — select **＋ Add remote** (a "remote" is a connection to your cloud account). If
+1. **Connect your cloud storage** — select **＋ Add cloud account**. If
    you already use rclone, you can import its settings instead. The first one you add is where your saves are synced;
    check the folder under **Sync location**. Use the same account and folder on every device.
 2. **Add a game** — select **＋ Add game** and choose "From Steam", "PC game" or "Emulated game". Then set how it

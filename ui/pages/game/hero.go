@@ -29,7 +29,9 @@ func (p *Page) hero(c *ui.Context, orig, g services.GameView, profs []profileEnt
 		kit.Callout(c, kit.BadgeErr, kit.IconAlert, i18n.Text(g.Status.LastError, g.Status.LastErrorMsg), nil)
 	}
 	hasConflict := g.Status.Conflict && !g.Status.Running && hasRemote
-	if hasConflict {
+	// Once the saves shown below are compared, the choice is on screen.
+	comparing := p.vm.state(p.vm.selectedProfile(profs).id).plan != nil
+	if hasConflict && !comparing {
 		kit.Callout(c, kit.BadgeErr, kit.IconAlert, i18n.L("Saves changed both on this device and in the cloud. Use “Sync now” to compare them and choose which to keep."), nil)
 	}
 	if g.Status.LocalChanges && !g.Status.Running && !hasConflict {

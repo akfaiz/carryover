@@ -641,7 +641,7 @@
     <string name="core_backup_write_failed">tidak dapat menulis arsip cadangan</string>
     <string name="core_cloud_bad_save_folder">folder save \"%1$s\" tidak valid</string>
     <string name="core_cloud_choose_config">pilih file rclone.conf</string>
-    <string name="core_cloud_choose_remote">pilih remote</string>
+    <string name="core_cloud_choose_remote">pilih akun cloud</string>
     <string name="core_cloud_delete_failed">tidak dapat menghapus save di cloud</string>
     <string name="core_cloud_empty_file">file kosong</string>
     <string name="core_cloud_encrypted">konfigurasi rclone terenkripsi tidak didukung; dekripsi dulu (rclone config encryption remove)</string>
@@ -651,13 +651,15 @@
     <string name="core_cloud_images_upload">tidak dapat mengunggah gambar</string>
     <string name="core_cloud_is_file">%1$s adalah file, bukan folder</string>
     <string name="core_cloud_library_read">tidak dapat membaca pustaka di cloud</string>
-    <string name="core_cloud_name_required">nama remote wajib diisi</string>
+    <string name="core_cloud_name_required">akun cloud memerlukan nama</string>
     <string name="core_cloud_no_answer">tidak ada jawaban dari cloud dalam %1$s</string>
-    <string name="core_cloud_not_configured">remote cloud belum diatur</string>
+    <string name="core_cloud_not_configured">akun cloud belum diatur</string>
     <string name="core_cloud_offline">tidak ada koneksi internet</string>
     <string name="core_cloud_port_in_use">%1$s\n\nProgram lain (sering kali proses masuk rclone lain) sedang memakai port 53682. Tutup program itu lalu coba lagi.</string>
     <string name="core_cloud_port_reserved">%1$s\n\nWindows telah memesan port TCP 53682 yang dibutuhkan untuk masuk (biasanya oleh Hyper-V, WSL2, atau Docker). Untuk memperbaikinya, jalankan di terminal Administrator:\n\u0020\u0020net stop winnat\n\u0020\u0020netsh int ipv4 add excludedportrange protocol=tcp startport=53682 numberofports=1\n\u0020\u0020net start winnat\nlalu coba lagi. Periksa rentang yang dipesan dengan: netsh int ipv4 show excludedportrange protocol=tcp</string>
     <string name="core_cloud_sign_in_cancelled">proses masuk dibatalkan</string>
+    <string name="core_cloud_sign_in_expired">login cloud Anda kedaluwarsa atau dicabut; di pengaturan cloud, hapus akunnya, tambahkan lagi dengan nama yang sama, lalu pastikan akun itu menjadi lokasi sinkronisasi</string>
+    <string name="core_cloud_sign_in_rejected">cloud menolak login Anda; di pengaturan cloud, hapus akunnya, tambahkan lagi dengan nama yang sama dan data login yang benar, lalu pastikan akun itu menjadi lokasi sinkronisasi</string>
     <string name="core_cloud_unsupported">penyedia \"%1$s\" tidak didukung</string>
     <string name="core_edit_already_played">%1$s sudah dimainkan dengan %2$s</string>
     <string name="core_edit_choose_game">pilih game dulu</string>
@@ -833,7 +835,7 @@
     <string name="core_sync_keeping_copy">Menyimpan salinan save perangkat ini</string>
     <string name="core_sync_list_failed">tidak dapat membaca daftar save di cloud</string>
     <string name="core_sync_locked">game sedang berjalan atau disinkronkan oleh proses Carryover lain</string>
-    <string name="core_sync_manifest_read">tidak dapat membaca manifes cloud</string>
+    <string name="core_sync_manifest_read">tidak dapat membaca save di cloud</string>
     <string name="core_sync_manifest_write">tidak dapat menulis manifes cloud</string>
     <string name="core_sync_mismatch">%1$s yang diunduh tidak cocok dengan manifes cloud (perangkat lain mungkin sedang mengunggah); coba lagi</string>
     <string name="core_sync_newer_format">save cloud ini ditulis oleh Carryover versi lebih baru; perbarui perangkat ini</string>

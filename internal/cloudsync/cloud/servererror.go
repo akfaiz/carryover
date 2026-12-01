@@ -6,6 +6,7 @@ import (
 	"html"
 	"log"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -47,11 +48,41 @@ func isServerError(err error) bool {
 	return ok && status5xx.MatchString(title)
 }
 
-// readable replaces an error whose text is a whole web page with one a person
-// can read.
+// signInRefusals are what the backends without OAuth say when the cloud turns
+// down the user name, password or key: WebDAV's status, SSH's and SMB's logon
+// errors. A 403 is not one of them: it is about a folder or a quota, mostly.
+var signInRefusals = []string{
+	"401 unauthorized",
+	"ssh: unable to authenticate",
+	"the attempted logon is invalid",
+}
+
+// signInRejected reports whether err is one of signInRefusals.
+func signInRejected(err error) bool {
+	text := strings.ToLower(err.Error())
+	return slices.ContainsFunc(signInRefusals, func(s string) bool { return strings.Contains(text, s) })
+}
+
+// signInExpired reports whether err is a provider turning down the saved
+// sign-in. rclone's errors for that say to run "rclone config reconnect", which
+// a Carryover user has no way to do; its other OAuth errors don't.
+func signInExpired(err error) bool {
+	return strings.Contains(err.Error(), "rclone config reconnect")
+}
+
+// readable replaces an error a person can't act on, a whole web page, advice to
+// run rclone or a bare refusal to sign in, with one they can.
 func readable(err error) error {
 	if err == nil {
 		return nil
+	}
+	if signInExpired(err) {
+		log.Printf("cloud: sign-in rejected: %v", err)
+		return msg.CloudSignInExpired.Err()
+	}
+	if signInRejected(err) {
+		log.Printf("cloud: sign-in rejected: %v", err)
+		return msg.CloudSignInRejected.Err()
 	}
 	title, ok := errorPage(err)
 	if !ok {

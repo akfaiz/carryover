@@ -143,3 +143,9 @@ func TestWhereAnErrorGoes(t *testing.T) {
 	w.Reply("x", syncRun, func(r Result) { res = r })
 	assert.Equal(t, Result{Kind: ResultQuestion, Err: "timed out"}, res)
 }
+
+func TestOptionLabel(t *testing.T) {
+	for name, want := range map[string]string{"host": "Host", "key_file": "Key file", "client_id": "Client id", "": ""} {
+		assert.Equal(t, want, OptionLabel(name), name)
+	}
+}

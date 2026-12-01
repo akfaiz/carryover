@@ -49,6 +49,8 @@ internal val CORE_TEXTS: Map<String, CoreString> = mapOf(
     "cloud.port_in_use" to CoreString.Text(R.string.core_cloud_port_in_use, "Detail"),
     "cloud.port_reserved" to CoreString.Text(R.string.core_cloud_port_reserved, "Detail"),
     "cloud.sign_in_cancelled" to CoreString.Text(R.string.core_cloud_sign_in_cancelled),
+    "cloud.sign_in_expired" to CoreString.Text(R.string.core_cloud_sign_in_expired),
+    "cloud.sign_in_rejected" to CoreString.Text(R.string.core_cloud_sign_in_rejected),
     "cloud.unsupported" to CoreString.Text(R.string.core_cloud_unsupported, "Provider"),
     "edit.already_played" to CoreString.Text(R.string.core_edit_already_played, "Game", "Emulator"),
     "edit.choose_game" to CoreString.Text(R.string.core_edit_choose_game),

@@ -90,7 +90,7 @@ func (c *Client) fs(ctx context.Context, rel string) (fs.Fs, string, error) {
 		err = msg.CloudIsFile.Err("Path", c.root)
 	}
 	if err != nil {
-		return nil, "", err
+		return nil, "", readable(err)
 	}
 	// Only slashes are trimmed: a folder or slot named ".carryover" or "saves."
 	// must keep its dot. path.Join already cleaned the path, and "." is the root.
@@ -247,7 +247,7 @@ func (c *Client) List(ctx context.Context, rel string) (dirs, files []string, er
 		if isNotFound(err) {
 			return nil, nil, nil
 		}
-		return nil, nil, err
+		return nil, nil, readable(err)
 	}
 	for _, e := range entries {
 		switch e.(type) {

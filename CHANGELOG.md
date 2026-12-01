@@ -9,6 +9,12 @@ All notable changes to Carryover are listed here. The format follows
 
 ### Changed
 
+- The desktop app now calls a connection to your cloud a **cloud account**, as the Android app does, instead of a
+  "remote".
+- On the desktop Cloud page, deleting an account moved into its row's **⋯** menu, so a red button no longer sits on
+  every row.
+- Adding a cloud account on desktop shows readable field names, such as **Host**, with the explanation under them,
+  instead of "host * — SSH host to connect to.".
 - In the desktop's dark theme, text on blue buttons is now dark, as on Android, so it is easier to read. In the light
   theme, on desktop and Android, the green, orange and red status colors and the gray text are darker, and on desktop
   so is blue text.
@@ -22,6 +28,9 @@ All notable changes to Carryover are listed here. The format follows
   text grows the whole window's content, as far as the window's size allows: a maximized 1080p window grows up to
   about 170%, one at the smallest size not at all. The session window opened from Steam
   follows only in full screen.
+- An expired or revoked cloud sign-in now says what to do, instead of showing an error that asks you to run rclone.
+- A wrong user name or password for WebDAV, SFTP or SMB now says what to do, instead of "401 Unauthorized" or the
+  server's own words. Errors from reading cloud saves no longer mention a "manifest".
 - Screen readers now announce desktop text fields by their label, not by the example text in them.
 - In a small window, long dialogs such as the game import lists no longer push their buttons out of the window. The
   list scrolls in the room that is left. The game editor's list of path tokens now scrolls too, so its last entries can

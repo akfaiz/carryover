@@ -669,7 +669,7 @@
     <string name="core_backup_write_failed">não foi possível gravar o arquivo do backup</string>
     <string name="core_cloud_bad_save_folder">pasta de saves inválida \"%1$s\"</string>
     <string name="core_cloud_choose_config">escolha um arquivo rclone.conf</string>
-    <string name="core_cloud_choose_remote">escolha um remoto</string>
+    <string name="core_cloud_choose_remote">escolha uma conta na nuvem</string>
     <string name="core_cloud_delete_failed">não foi possível excluir os saves da nuvem</string>
     <string name="core_cloud_empty_file">o arquivo está vazio</string>
     <string name="core_cloud_encrypted">configurações criptografadas do rclone não têm suporte; descriptografe antes (rclone config encryption remove)</string>
@@ -679,13 +679,15 @@
     <string name="core_cloud_images_upload">não foi possível enviar as imagens</string>
     <string name="core_cloud_is_file">%1$s é um arquivo, não uma pasta</string>
     <string name="core_cloud_library_read">não foi possível ler a biblioteca da nuvem</string>
-    <string name="core_cloud_name_required">o nome do remoto é obrigatório</string>
+    <string name="core_cloud_name_required">a conta na nuvem precisa de um nome</string>
     <string name="core_cloud_no_answer">a nuvem não respondeu em %1$s</string>
-    <string name="core_cloud_not_configured">nenhum remoto na nuvem configurado</string>
+    <string name="core_cloud_not_configured">nenhuma conta na nuvem configurada</string>
     <string name="core_cloud_offline">sem conexão com a internet</string>
     <string name="core_cloud_port_in_use">%1$s\n\nOutro programa (muitas vezes outro login do rclone) está usando a porta 53682. Feche-o e tente novamente.</string>
     <string name="core_cloud_port_reserved">%1$s\n\nO Windows reservou a porta TCP 53682, necessária para o login (geralmente por causa do Hyper-V, WSL2 ou Docker). Para resolver, execute em um terminal de administrador:\n\u0020\u0020net stop winnat\n\u0020\u0020netsh int ipv4 add excludedportrange protocol=tcp startport=53682 numberofports=1\n\u0020\u0020net start winnat\ne tente novamente. Confira os intervalos reservados com: netsh int ipv4 show excludedportrange protocol=tcp</string>
     <string name="core_cloud_sign_in_cancelled">login cancelado</string>
+    <string name="core_cloud_sign_in_expired">o login na nuvem expirou ou foi revogado; nas configurações da nuvem, exclua a conta, adicione-a de novo com o mesmo nome e confira se ela é o local de sincronização</string>
+    <string name="core_cloud_sign_in_rejected">a nuvem recusou seu login; nas configurações da nuvem, exclua a conta, adicione-a de novo com o mesmo nome e os dados de acesso corretos, e confira se ela é o local de sincronização</string>
     <string name="core_cloud_unsupported">provedor sem suporte \"%1$s\"</string>
     <string name="core_edit_already_played">%1$s já é jogado com %2$s</string>
     <string name="core_edit_choose_game">escolha um jogo primeiro</string>
@@ -869,7 +871,7 @@
     <string name="core_sync_keeping_copy">Guardando uma cópia dos saves deste dispositivo</string>
     <string name="core_sync_list_failed">não foi possível listar os saves da nuvem</string>
     <string name="core_sync_locked">o jogo já está em execução ou sincronizando em outro processo do Carryover</string>
-    <string name="core_sync_manifest_read">não foi possível ler o manifesto da nuvem</string>
+    <string name="core_sync_manifest_read">não foi possível ler os saves na nuvem</string>
     <string name="core_sync_manifest_write">não foi possível gravar o manifesto da nuvem</string>
     <string name="core_sync_mismatch">o arquivo baixado %1$s não corresponde ao manifesto da nuvem (outro dispositivo pode estar enviando); tente novamente</string>
     <string name="core_sync_newer_format">estes saves da nuvem foram gravados por uma versão mais nova do Carryover; atualize este dispositivo</string>

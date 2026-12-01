@@ -669,7 +669,7 @@
     <string name="core_backup_write_failed">no se pudo escribir el archivo de la copia</string>
     <string name="core_cloud_bad_save_folder">carpeta de partidas no válida \"%1$s\"</string>
     <string name="core_cloud_choose_config">elige un archivo rclone.conf</string>
-    <string name="core_cloud_choose_remote">elige un remoto</string>
+    <string name="core_cloud_choose_remote">elige una cuenta en la nube</string>
     <string name="core_cloud_delete_failed">no se pudieron eliminar las partidas de la nube</string>
     <string name="core_cloud_empty_file">el archivo está vacío</string>
     <string name="core_cloud_encrypted">no se admiten configuraciones de rclone cifradas; descífrala primero (rclone config encryption remove)</string>
@@ -679,13 +679,15 @@
     <string name="core_cloud_images_upload">no se pudieron subir las imágenes</string>
     <string name="core_cloud_is_file">%1$s es un archivo, no una carpeta</string>
     <string name="core_cloud_library_read">no se pudo leer la biblioteca de la nube</string>
-    <string name="core_cloud_name_required">el nombre del remoto es obligatorio</string>
+    <string name="core_cloud_name_required">la cuenta en la nube necesita un nombre</string>
     <string name="core_cloud_no_answer">la nube no respondió en %1$s</string>
-    <string name="core_cloud_not_configured">no hay ningún remoto en la nube configurado</string>
+    <string name="core_cloud_not_configured">no hay ninguna cuenta en la nube configurada</string>
     <string name="core_cloud_offline">no hay conexión a internet</string>
     <string name="core_cloud_port_in_use">%1$s\n\nOtro programa (a menudo otro inicio de sesión de rclone) está usando el puerto 53682. Ciérralo e inténtalo de nuevo.</string>
     <string name="core_cloud_port_reserved">%1$s\n\nWindows ha reservado el puerto TCP 53682, necesario para iniciar sesión (normalmente lo hacen Hyper-V, WSL2 o Docker). Para solucionarlo, ejecuta en una terminal de administrador:\n\u0020\u0020net stop winnat\n\u0020\u0020netsh int ipv4 add excludedportrange protocol=tcp startport=53682 numberofports=1\n\u0020\u0020net start winnat\ny vuelve a intentarlo. Consulta los rangos reservados con: netsh int ipv4 show excludedportrange protocol=tcp</string>
     <string name="core_cloud_sign_in_cancelled">inicio de sesión cancelado</string>
+    <string name="core_cloud_sign_in_expired">el inicio de sesión en la nube ha caducado o se ha revocado; en los ajustes de la nube, elimina la cuenta, vuelve a añadirla con el mismo nombre y comprueba que sea la ubicación de sincronización</string>
+    <string name="core_cloud_sign_in_rejected">la nube rechazó tu inicio de sesión; en los ajustes de la nube, elimina la cuenta, vuelve a añadirla con el mismo nombre y los datos de acceso correctos, y comprueba que sea la ubicación de sincronización</string>
     <string name="core_cloud_unsupported">proveedor no compatible \"%1$s\"</string>
     <string name="core_edit_already_played">%1$s ya se juega con %2$s</string>
     <string name="core_edit_choose_game">elige primero un juego</string>
@@ -869,7 +871,7 @@
     <string name="core_sync_keeping_copy">Guardando una copia de las partidas de este dispositivo</string>
     <string name="core_sync_list_failed">no se pudieron listar las partidas de la nube</string>
     <string name="core_sync_locked">el juego ya se está ejecutando o sincronizando en otro proceso de Carryover</string>
-    <string name="core_sync_manifest_read">no se pudo leer el manifiesto de la nube</string>
+    <string name="core_sync_manifest_read">no se pudieron leer las partidas de la nube</string>
     <string name="core_sync_manifest_write">no se pudo escribir el manifiesto de la nube</string>
     <string name="core_sync_mismatch">el archivo descargado %1$s no coincide con el manifiesto de la nube (puede que otro dispositivo esté subiendo datos); inténtalo de nuevo</string>
     <string name="core_sync_newer_format">una versión más reciente de Carryover escribió estas partidas de la nube; actualiza este dispositivo</string>

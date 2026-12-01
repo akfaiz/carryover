@@ -58,6 +58,16 @@ func NewWizard(be WizardBackend, providers []cloud.Provider, exists func(string)
 // Providers are the storage providers to choose from.
 func (w *Wizard) Providers() []cloud.Provider { return w.providers }
 
+// OptionLabel is an rclone option's name as a field's label ("key_file" is
+// "Key file"): rclone has no display names. As on Android.
+func OptionLabel(name string) string {
+	s := strings.ReplaceAll(name, "_", " ")
+	if s == "" {
+		return ""
+	}
+	return strings.ToUpper(s[:1]) + s[1:] // option names are ASCII
+}
+
 // DefaultName is a name for a new remote of a provider type that no existing
 // remote has: the type (gdrive for Google Drive), then type2, type3...
 func DefaultName(typ string, exists func(string) bool) string {

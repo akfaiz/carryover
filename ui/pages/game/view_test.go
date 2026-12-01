@@ -143,9 +143,14 @@ func TestGamePageConflictShowsTheChoice(t *testing.T) {
 	h.Settle()
 	assert.Contains(t, h.Texts(), "Keep this device's saves")
 	assert.Contains(t, h.Texts(), "Keep cloud saves")
-	assert.Contains(t, h.Texts(), "Saves changed both on this device and in the cloud. Use “Sync now” to compare them and choose which to keep.",
-		"the header says there is a conflict")
+	const callout = "Saves changed both on this device and in the cloud. Use “Sync now” to compare them and choose which to keep."
+	assert.NotContains(t, h.Texts(), callout, "the choice is on screen: nothing left to compare")
 	assert.NotContains(t, h.Texts(), "Unresolved save conflict. Compare with cloud to choose a version.")
+
+	// Opened again, the page has no comparison yet: the header says what to do.
+	h.Open("/")
+	h.Open("/game/" + g.ID)
+	assert.Contains(t, h.Texts(), callout)
 }
 
 // The delete confirmation says where kept cloud saves can be found again, and

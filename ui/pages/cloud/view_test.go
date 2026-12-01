@@ -53,13 +53,18 @@ func TestCloudDeleteRemoteAsksFirst(t *testing.T) {
 	h.Open("/cloud")
 	require.Len(t, h.Shell.Cloud().Remotes(), 2)
 
-	// Cancelling keeps the remote.
-	h.Click("Delete")
+	// Deleting is in the row's menu, not a button on every row.
+	assert.NotContains(t, h.Texts(), "Delete…")
+
+	// Cancelling keeps the account.
+	h.Click("More")
+	h.Click("Delete…")
 	h.Click("Cancel")
 	assert.Len(t, h.Shell.Cloud().Remotes(), 2, "cancelled")
 
 	// Confirming deletes it and the list updates.
-	h.Click("Delete")
+	h.Click("More")
+	h.Click("Delete…")
 	h.Click("Delete")
 	h.Settle()
 	assert.Len(t, h.Shell.Cloud().Remotes(), 1)
@@ -83,10 +88,13 @@ func TestCloudFirstRemoteBecomesTheLocation(t *testing.T) {
 func TestCloudAddRemoteWizard(t *testing.T) {
 	h := newHarness(t)
 	h.Open("/cloud")
-	h.Click("Add remote")
+	h.Click("Add cloud account")
 	assert.Contains(t, h.Texts(), "Choose storage provider")
 	h.Click("SSH/SFTP")
 	assert.Contains(t, h.Texts(), "Show all options")
+	assert.Contains(t, h.Texts(), "Host *")
+	_, named := h.Tester.AccessByRole(ui.RoleTextField, "Host")
+	assert.True(t, named, "the field is named by its label")
 
 	h.Click("Show all options")
 	h.Click("Back")
@@ -100,7 +108,7 @@ func TestCloudAddRemoteWizard(t *testing.T) {
 func TestCloudAddRemoteCancel(t *testing.T) {
 	h := newHarness(t)
 	h.Open("/cloud")
-	h.Click("Add remote")
+	h.Click("Add cloud account")
 	h.Click("Cancel")
 	assert.False(t, h.Shell.Dialogs().Open())
 }
