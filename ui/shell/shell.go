@@ -61,6 +61,11 @@ type Shell struct {
 	instance *singleinstance.Instance
 	// toldUpdate is the newer version a toast has already announced.
 	toldUpdate string
+	// setBadge shows a count on the app's taskbar button or Dock icon; nil until
+	// the main window exists (tests and the wrapper never set it). badge is the
+	// count shown now.
+	setBadge func(int)
+	badge    int
 
 	// store is the state shared by every page (see package store).
 	store *store.Store
@@ -151,6 +156,9 @@ func New(c *core.Core, bus *services.Bus, cfg Config) *Shell {
 // onStore hands a change to the open page. Pages see "Sync all" as transfer
 // progress. The window redraws by itself: kit.OnUI invalidates it.
 func (u *Shell) onStore(t store.Topic) {
+	if t == store.Library {
+		u.updateBadge()
+	}
 	if t == store.Updates {
 		u.announceUpdate() // pages read the state as they draw
 		return
@@ -160,6 +168,19 @@ func (u *Shell) onStore(t store.Topic) {
 	}
 	if s, ok := u.page.(env.Stateful); ok {
 		s.StateChanged(t)
+	}
+}
+
+// updateBadge puts the number of games whose saves need a look (a conflict or a
+// failed sync) on the app's taskbar button (Windows), Dock icon (macOS) or
+// launcher entry (Linux), so it shows while the window is behind a game.
+func (u *Shell) updateBadge() {
+	if u.setBadge == nil {
+		return
+	}
+	if n := u.store.NeedAttention(); n != u.badge {
+		u.badge = n
+		u.setBadge(n)
 	}
 }
 
@@ -192,6 +213,7 @@ func (u *Shell) BuildMain() {
 		Content:                ui.View(u.view),
 	})
 	u.setWindowIcon()
+	u.setBadge = mygo.App.SetBadgeCount
 	u.win.OnClose(u.onClose)
 	u.applyFullScreen()
 	u.Init()

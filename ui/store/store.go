@@ -180,6 +180,19 @@ func (s *Store) Game(id string) (services.GameView, bool) {
 	return services.GameView{}, false
 }
 
+// NeedAttention counts the games that are set up but whose saves need a look:
+// a conflict to settle or a sync that failed. A running game is not counted
+// (its session is still in progress), nor one that only needs setup.
+func (s *Store) NeedAttention() int {
+	n := 0
+	for _, g := range s.Games {
+		if g.Ready && !g.Status.Running && (g.Status.Conflict || g.Status.LastError != "") {
+			n++
+		}
+	}
+	return n
+}
+
 // ClearProgress forgets the last transfer event of a sync key, so a new sync
 // starts from an empty bar.
 func (s *Store) ClearProgress(key string) { delete(s.Progress, key) }
