@@ -1,6 +1,7 @@
 package components_test
 
 import (
+	"strings"
 	"testing"
 	"time"
 
@@ -169,7 +170,7 @@ func TestSaveSidesMarkTheNewerAndKeepOne(t *testing.T) {
 	h, p := harness(t)
 	now := time.Now()
 	local := syncer.Summary{Files: 2, Bytes: 2048, Newest: now}
-	cloud := syncer.Summary{Files: 1, Bytes: 10, Newest: now.Add(-time.Hour), DeviceName: "Steam Deck"}
+	cloud := syncer.Summary{Files: 1, Bytes: 4096, StoredBytes: 1024, Newest: now.Add(-time.Hour), DeviceName: "Steam Deck"}
 	var kept []string
 	p.draw = func(c *ui.Context) {
 		components.SaveSides(c, h.Shell.Navigator(), "t", local, cloud, true, func(side string) { kept = append(kept, side) })
@@ -178,8 +179,14 @@ func TestSaveSidesMarkTheNewerAndKeepOne(t *testing.T) {
 	for _, want := range []string{"This device", "Cloud", "Newer", "from Steam Deck", "Keep this device's saves", "Keep cloud saves"} {
 		assert.Contains(t, h.Texts(), want)
 	}
+	assert.Contains(t, h.Texts(), "1.0 KB in the cloud (compressed)")
 	h.Click("Keep cloud saves")
 	assert.Equal(t, []string{"cloud"}, kept)
+
+	// Saves stored as they are take no other size in the cloud.
+	cloud.StoredBytes = cloud.Bytes
+	h.Settle()
+	assert.NotContains(t, strings.Join(h.Texts(), "\n"), "in the cloud (compressed)")
 
 	// The cloud side is the newer one, or there is no cloud side yet, or no
 	// way to keep one.

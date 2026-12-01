@@ -279,6 +279,7 @@
     "many": "encontrado · {{.Count}} archivos · {{.Size}} · {{.Age}}",
     "other": "encontrado · {{.Count}} archivos · {{.Size}} · {{.Age}}"
   },
+  "{{.Size}} in the cloud (compressed)": "{{.Size}} en la nube (comprimido)",
   "{{.Count}} file · {{.Size}}\nLast modified {{.Date}}": {
     "one": "{{.Count}} archivo · {{.Size}}\nÚltima modificación: {{.Date}}",
     "many": "{{.Count}} archivos · {{.Size}}\nÚltima modificación: {{.Date}}",

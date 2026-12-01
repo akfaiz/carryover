@@ -349,6 +349,8 @@ fun GameView.needsAttention(emulators: List<EmulatorView>): Boolean {
 data class Summary(
     val files: Int = 0,
     val bytes: Long = 0,
+    /** What the files take in the cloud: less than [bytes] when they are stored compressed. */
+    val storedBytes: Long = 0,
     val newest: String = "",
     val deviceName: String = "",
 )

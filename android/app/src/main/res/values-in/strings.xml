@@ -108,6 +108,7 @@
     <string name="conflict_this_device">Perangkat ini: %1$s</string>
     <string name="conflict_cloud">Cloud: %1$s</string>
     <string name="conflict_from">%1$s, dari %2$s</string>
+    <string name="files_stored">%1$s, %2$s di cloud (terkompresi)</string>
     <plurals name="files_size">
         <item quantity="other">%1$d file, %2$s</item>
     </plurals>

@@ -137,9 +137,12 @@ fun relativeTime(rfc3339: String): String {
     }
 }
 
-/** "12 files, 3.4 MB, from Desk PC". */
+/** "12 files, 3.4 MB, 1.2 MB in the cloud (compressed), from Desk PC". */
 @Composable
 fun describe(s: Summary): String {
-    val files = pluralStringResource(R.plurals.files_size, s.files, s.files, formatBytes(s.bytes))
+    var files = pluralStringResource(R.plurals.files_size, s.files, s.files, formatBytes(s.bytes))
+    if (s.storedBytes > 0 && s.storedBytes != s.bytes) {
+        files = stringResource(R.string.files_stored, files, formatBytes(s.storedBytes))
+    }
     return if (s.deviceName.isNotEmpty()) stringResource(R.string.conflict_from, files, s.deviceName) else files
 }

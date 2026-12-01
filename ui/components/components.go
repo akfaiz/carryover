@@ -118,6 +118,10 @@ func SaveSides(c *ui.Context, nav *kit.Navigator, scope string, local, remote sy
 					map[string]any{"Count": s.Files, "Size": kit.FormatBytes(s.Bytes), "Date": FmtDate(s.Newest)})
 			}
 			ui.Text(c, text).Wrap()
+			// Only the cloud's compressed saves take another size than their files.
+			if has && key == "cloud" && s.StoredBytes > 0 && s.StoredBytes != s.Bytes {
+				kit.Muted(c, i18n.L("{{.Size}} in the cloud (compressed)", map[string]any{"Size": kit.FormatBytes(s.StoredBytes)}))
+			}
 			if onKeep != nil {
 				kit.Btn(c, nav, [3]any{"keep", scope, key}, kit.BtnPrimary, nil, keepLabel, func() { onKeep(key) }, kit.BtnDisabled(!has))
 			}
