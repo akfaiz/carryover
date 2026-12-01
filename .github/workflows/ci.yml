@@ -27,8 +27,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, macos-latest] # macOS lints its own _darwin.go files
-    runs-on: ${{ matrix.os }}
+        # Without cgo, every OS's files are type-checked from one Linux runner:
+        # each GOOS lints its own _windows.go / _darwin.go / _other.go files.
+        goos: [linux, darwin, windows]
+    runs-on: ubuntu-22.04
     env:
       CGO_ENABLED: "0" # the GUI needs no C compiler or GUI libraries to build
     steps:
@@ -37,6 +39,8 @@ jobs:
         with:
           go-version-file: go.mod
       - uses: golangci/golangci-lint-action@v9
+        env:
+          GOOS: ${{ matrix.goos }} # the target to type-check; the action itself runs on Linux
         with:
           version: v2.15.0
 

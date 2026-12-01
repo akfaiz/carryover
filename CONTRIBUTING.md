@@ -174,6 +174,6 @@ macOS half too) over 50 MB fails the build, as a size budget (about 40 MB today)
 
 ### CI
 
-`.github/workflows/ci.yml` runs on every pull request and push to `main`: `golangci-lint` on Linux and macOS,
-`go test ./...` on Linux, Windows and macOS, and the Android build with its Kotlin unit tests and Android lint (the
-debug APKs are kept as the `android-debug-apks` artifact for 14 days).
+`.github/workflows/ci.yml` runs on every pull request and push to `main`: `golangci-lint` for Linux, macOS and Windows (one Linux
+runner, `GOOS` set to each), `go test ./...` on Linux, Windows and macOS, and the Android build with its Kotlin unit
+tests and Android lint (the debug APKs are kept as the `android-debug-apks` artifact for 14 days).
