@@ -26,6 +26,8 @@ All notable changes to Carryover are listed here. The format follows
 
 ### Fixed
 
+- On Windows and macOS, the click that brings Carryover back to the front from behind a game only activates the
+  window, so it no longer also presses **Play** or **Sync** under the pointer.
 - The desktop app now follows your system's larger text size (Windows and Linux) and high contrast setting. Larger
   text grows the whole window's content, as far as the window's size allows: a maximized 1080p window grows up to
   about 170%, one at the smallest size not at all. The session window opened from Steam

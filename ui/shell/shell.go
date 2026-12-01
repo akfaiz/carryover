@@ -185,7 +185,11 @@ func (u *Shell) BuildMain() {
 		// pages to nothing.
 		MinWidth:  mainMinW,
 		MinHeight: mainMinH,
-		Content:   ui.View(u.view),
+		// The click that brings the window back from behind a game only
+		// activates it: it must not also press Play or Sync under the pointer
+		// (Windows, macOS; ignored elsewhere).
+		ConsumeActivationClick: true,
+		Content:                ui.View(u.view),
 	})
 	u.setWindowIcon()
 	u.win.OnClose(u.onClose)
