@@ -256,7 +256,8 @@ so a version that predates the format finds none of the files it would download 
 anything into a save folder (pushing, it rewrites the folder as raw files, which is valid). The manifest always
 describes the files themselves (keys, `size`, `sha256`); `storedSize` is the object's size, which a push checks
 against the cloud listing. A push to a folder in another format uploads all of it in the new one and deletes the
-old objects only after writing the manifest. Pulls decompress into a temporary file and check it before it
+old objects only after writing the manifest. That last step can't fail the push: an error or a cancel leaves the
+rest for the next one. Pulls decompress into a temporary file and check it before it
 replaces a save. Backup archives always hold the files uncompressed. `Engine.WriteFormat` (set in `core.Engine`)
 is what pushes write; every format is read, and a newer one is refused (`ErrNewerSaveFormat`).
 

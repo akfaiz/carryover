@@ -819,6 +819,11 @@
     "many": "Se eliminaron {{.Count}} archivos de la nube",
     "other": "Se eliminaron {{.Count}} archivos de la nube"
   },
+  "Removing {{.Count}} old files from cloud": {
+    "one": "Eliminando {{.Count}} archivo antiguo de la nube",
+    "many": "Eliminando {{.Count}} archivos antiguos de la nube",
+    "other": "Eliminando {{.Count}} archivos antiguos de la nube"
+  },
   "Deleted {{.Count}} files from this device": {
     "one": "Se eliminó {{.Count}} archivo de este dispositivo",
     "many": "Se eliminaron {{.Count}} archivos de este dispositivo",

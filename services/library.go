@@ -53,6 +53,19 @@ type localCheck struct {
 	changed bool
 	at      time.Time        // when the check started
 	scan    *syncer.Manifest // reused by the next check to skip re-hashing
+	state   stateMark        // the sync state the check compared with
+}
+
+// stateMark is what of a sync state a page shows. Another process (carryover
+// run, the session watcher) can change it without this one's bus hearing of it.
+type stateMark struct {
+	lastSync  int64
+	conflict  bool
+	lastError string
+}
+
+func markOf(st syncer.State) stateMark {
+	return stateMark{lastSync: st.LastSyncAt.UnixNano(), conflict: st.Conflict, lastError: st.LastError}
 }
 
 // NewLibraryService creates the service. bus and running may be nil.
@@ -426,8 +439,9 @@ func (s *LibraryService) localChanged(id string, st syncer.State) bool {
 // CheckLocalChanges scans the saves of every game set up on this device,
 // without touching the cloud, and flags the ones changed since their last
 // sync (GameStatus.LocalChanges). Games being played are skipped. Library
-// subscribers are notified when a flag changes. A call while a check is
-// running returns at once.
+// subscribers are notified when a flag changes, or when a sync state has
+// changed since the last check (a sync by another process). A call while a
+// check is running returns at once.
 func (s *LibraryService) CheckLocalChanges() {
 	if !s.checking.CompareAndSwap(false, true) {
 		return
@@ -450,17 +464,17 @@ func (s *LibraryService) CheckLocalChanges() {
 			}
 			before := s.localChanged(key, st)
 			s.checkMu.Lock()
-			prev := s.checks[key].scan
+			prev, checked := s.checks[key]
 			s.checkMu.Unlock()
 			at := time.Now()
-			changed, scan, err := syncer.LocalChanges(context.Background(), job.Slots, st.LastSynced, prev)
+			changed, scan, err := syncer.LocalChanges(context.Background(), job.Slots, st.LastSynced, prev.scan)
 			if err != nil {
 				continue // e.g. an unreadable folder: the next sync reports it
 			}
 			s.checkMu.Lock()
-			s.checks[key] = localCheck{changed: changed, at: at, scan: scan}
+			s.checks[key] = localCheck{changed: changed, at: at, scan: scan, state: markOf(st)}
 			s.checkMu.Unlock()
-			if changed != before {
+			if changed != before || (checked && prev.state != markOf(st)) {
 				notify = true
 			}
 		}

@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -15,6 +16,8 @@ import (
 	"github.com/klauspost/compress/zstd"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/akfaiz/carryover/internal/app/msg"
 )
 
 // cloudObjects lists the objects under games/game1/current, by path relative to it.
@@ -386,4 +389,49 @@ func TestCompressedSAFSaveFolder(t *testing.T) {
 	assert.Equal(t, []string{"saves/dir/a.sav.zst", "saves/slot1.sav.zst"}, cloudObjects(t, cloudDir))
 	mustSync(t, pc, pcJob, ResolveAuto, ActionPull)
 	assert.Equal(t, "phone-1", read(t, pcSaves, "slot1.sav"))
+}
+
+// A change of format ends by deleting every old object, which takes long on
+// some providers. It reports what is left, and cancelling it then doesn't fail
+// the push, which has already succeeded: the next one deletes the rest.
+func TestPushCancelledWhileDeletingOldFormat(t *testing.T) {
+	cloudDir := setupCloud(t)
+	pc, pcJob := newDevice(t, cloudDir, "pc") // writes FormatRaw
+	saves := pcJob.Slots[0].LocalPath
+	for i := range 20 {
+		write(t, saves, fmt.Sprintf("%02d.sav", i), "old")
+	}
+	mustSync(t, pc, pcJob, ResolveAuto, ActionPush)
+
+	pc.WriteFormat = FormatZstd
+	write(t, saves, "00.sav", "new")
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	var counts []any
+	pc.OnEvent = func(ev Event) {
+		if ev.Msg != nil && ev.Msg.Code == msg.SyncRemovingOld.Code {
+			counts = append(counts, ev.Msg.Args[msg.CountArg])
+			cancel()
+		}
+	}
+	plan, err := pc.Plan(ctx, pcJob)
+	require.NoError(t, err)
+	action, err := pc.Apply(ctx, plan, ResolveAuto)
+	require.NoError(t, err, "the push had already succeeded")
+	assert.Equal(t, ActionPush, action)
+	require.NotEmpty(t, counts, "the deletion reports what is left")
+	assert.EqualValues(t, 20, counts[0])
+	assert.Equal(t, FormatZstd, cloudManifest(t, pc).Format)
+	st, err := pc.States.Load(pcJob.StateID())
+	require.NoError(t, err)
+	assert.Equal(t, FormatZstd, st.LastSynced.Format, "recorded as synced")
+	assert.Greater(t, len(cloudObjects(t, cloudDir)), 20, "old objects are left")
+
+	pc.OnEvent = nil
+	write(t, saves, "00.sav", "newer")
+	mustSync(t, pc, pcJob, ResolveAuto, ActionPush)
+	for _, obj := range cloudObjects(t, cloudDir) {
+		assert.Contains(t, obj, zstdExt, "the next push deletes the rest")
+	}
+	assert.Len(t, cloudObjects(t, cloudDir), 20)
 }

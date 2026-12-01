@@ -222,7 +222,10 @@ func (e *Engine) plan(ctx context.Context, job Job) (*Plan, error) {
 func (e *Engine) Apply(ctx context.Context, p *Plan, res Resolution) (Action, error) {
 	start := time.Now()
 	action, summary, err := e.apply(ctx, p, res)
-	logApply(p, res, action, summary, err, ctx.Err() != nil, time.Since(start))
+	// A cancel that came once there was nothing left to cut short (a push
+	// deleting old objects) didn't cancel the sync.
+	cancelled := err != nil && ctx.Err() != nil
+	logApply(p, res, action, summary, err, cancelled, time.Since(start))
 	return action, err
 }
 
@@ -468,17 +471,42 @@ func (e *Engine) push(ctx context.Context, p *Plan) (*Manifest, msg.Message, err
 	}
 	// The push is complete: what is left of another format is only clutter,
 	// and the next push tries again if deleting it fails.
-	for i, s := range p.Job.Slots {
-		if err := e.Client.DeleteFiles(ctx, currentDir(id)+"/"+s.Key, late[i]); err != nil {
-			log.Printf("sync %s: delete files of the previous format: %v", p.Job.StateID(), err)
-		}
-	}
+	e.deleteLate(ctx, p, late)
 	// Only now: a push that keeps failing must not use up the older backups.
 	// Errors are ignored, they are pruned again after the next backup.
 	if backUp {
 		_ = e.prune(ctx, id)
 	}
 	return m, transferSummary(msg.SyncDoneUploaded, msg.SyncDeletedCloud, msg.SyncAndDeletedCloud, copied, deleted), nil
+}
+
+// deleteLate deletes the objects (per slot) a push left until its manifest was
+// written, counting down what is left: after a change of format that is every
+// file, which takes minutes on some providers. The push has already succeeded,
+// so a failure or a cancel only leaves them for the next push.
+func (e *Engine) deleteLate(ctx context.Context, p *Plan, late [][]string) {
+	id := p.Job.GameID
+	left := 0
+	for _, files := range late {
+		left += len(files)
+	}
+	remaining := func(n int) {
+		if n > 0 {
+			e.emit(id, "upload", msg.SyncRemovingOld.Msg(msg.CountArg, n), cloud.Progress{})
+		}
+	}
+	for i, s := range p.Job.Slots {
+		if len(late[i]) == 0 {
+			continue
+		}
+		before := left
+		remaining(before)
+		err := e.Client.DeleteFilesProgress(ctx, currentDir(id)+"/"+s.Key, late[i], func(done int) { remaining(before - done) })
+		if err != nil {
+			log.Printf("sync %s: delete files of the previous format: %v", p.Job.StateID(), err)
+		}
+		left -= len(late[i])
+	}
 }
 
 // compressSlot compresses the slot's files (paths relative to it) into dir as

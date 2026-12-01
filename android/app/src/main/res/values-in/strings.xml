@@ -839,6 +839,10 @@
     <string name="core_sync_no_slots">game belum memiliki lokasi save yang diatur</string>
     <string name="core_sync_not_folder">path save bukan folder: %1$s</string>
     <string name="core_sync_nothing_changed">Save sudah terbaru (tidak ada yang berubah)</string>
+    <plurals name="core_sync_removing_old">
+        <item quantity="one">Menghapus %1$s file lama dari cloud</item>
+        <item quantity="other">Menghapus %1$s file lama dari cloud</item>
+    </plurals>
     <string name="core_sync_restoring">Memulihkan %1$s</string>
     <string name="core_sync_running">sinkronisasi sedang berjalan; coba lagi setelah selesai</string>
     <string name="core_sync_scan_failed">tidak dapat memindai save lokal</string>

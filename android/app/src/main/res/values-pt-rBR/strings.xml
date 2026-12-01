@@ -875,6 +875,11 @@
     <string name="core_sync_no_slots">o jogo não tem locais de save configurados</string>
     <string name="core_sync_not_folder">o caminho de save não é uma pasta: %1$s</string>
     <string name="core_sync_nothing_changed">Os saves estão atualizados (nada mudou)</string>
+    <plurals name="core_sync_removing_old">
+        <item quantity="one">Removendo %1$s arquivo antigo da nuvem</item>
+        <item quantity="many">Removendo %1$s arquivos antigos da nuvem</item>
+        <item quantity="other">Removendo %1$s arquivos antigos da nuvem</item>
+    </plurals>
     <string name="core_sync_restoring">Restaurando %1$s</string>
     <string name="core_sync_running">há uma sincronização em andamento; tente novamente quando terminar</string>
     <string name="core_sync_scan_failed">não foi possível examinar os saves locais</string>

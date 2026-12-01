@@ -40,6 +40,7 @@ var (
 	SyncCompressing     = plural("sync.compressing", "Compressing {{.Count}} file ({{.Slot}})", "Compressing {{.Count}} files ({{.Slot}})")
 	SyncUploading       = plural("sync.uploading", "Uploading {{.Count}} file ({{.Slot}})", "Uploading {{.Count}} files ({{.Slot}})")
 	SyncDownloading     = plural("sync.downloading", "Downloading {{.Count}} file ({{.Slot}})", "Downloading {{.Count}} files ({{.Slot}})")
+	SyncRemovingOld     = plural("sync.removing_old", "Removing {{.Count}} old file from cloud", "Removing {{.Count}} old files from cloud")
 	SyncUploaded        = define("sync.uploaded", "Uploaded saves to cloud")
 	SyncDownloaded      = define("sync.downloaded", "Downloaded saves from cloud")
 	SyncUpToDate        = define("sync.up_to_date", "Saves are up to date")

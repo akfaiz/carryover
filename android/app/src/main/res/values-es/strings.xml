@@ -875,6 +875,11 @@
     <string name="core_sync_no_slots">el juego no tiene ubicaciones de partidas configuradas</string>
     <string name="core_sync_not_folder">la ruta de partidas no es una carpeta: %1$s</string>
     <string name="core_sync_nothing_changed">Las partidas están al día (no cambió nada)</string>
+    <plurals name="core_sync_removing_old">
+        <item quantity="one">Eliminando %1$s archivo antiguo de la nube</item>
+        <item quantity="many">Eliminando %1$s archivos antiguos de la nube</item>
+        <item quantity="other">Eliminando %1$s archivos antiguos de la nube</item>
+    </plurals>
     <string name="core_sync_restoring">Restaurando %1$s</string>
     <string name="core_sync_running">hay una sincronización en curso; inténtalo de nuevo cuando termine</string>
     <string name="core_sync_scan_failed">no se pudieron analizar las partidas locales</string>

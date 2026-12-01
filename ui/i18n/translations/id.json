@@ -804,6 +804,10 @@
     "one": "{{.Count}} file dihapus dari cloud",
     "other": "{{.Count}} file dihapus dari cloud"
   },
+  "Removing {{.Count}} old files from cloud": {
+    "one": "Menghapus {{.Count}} file lama dari cloud",
+    "other": "Menghapus {{.Count}} file lama dari cloud"
+  },
   "Deleted {{.Count}} files from this device": {
     "one": "{{.Count}} file dihapus dari perangkat ini",
     "other": "{{.Count}} file dihapus dari perangkat ini"
