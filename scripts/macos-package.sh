@@ -44,16 +44,12 @@ app="$dist/Carryover.app"
 rm -rf "$work" "$app" "$dist/$name.zip"
 mkdir -p "$work"
 
-# mygo.json holds the app's name, identifier and icon; the version is put in
-# for this build and the file put back as it was.
-cp mygo.json "$work/mygo.json"
-restore() { cp "$work/mygo.json" "$root/mygo.json"; rm -rf "$work"; }
-trap restore EXIT
-sed -E -i.bak "s/\"version\": \"[^\"]*\"/\"version\": \"$numeric\"/" mygo.json && rm -f mygo.json.bak
+trap 'rm -rf "$work"' EXIT
 
 export MACOSX_DEPLOYMENT_TARGET=12.0 # what Go itself supports
 echo "Building Carryover.app"
-go tool mygo build -platform darwin/universal -skip-dmg -skip-notarize -skip-installer -o "$work/out"
+# -version puts the release's number in the Info.plist, in place of mygo.json's.
+go tool mygo build -platform darwin/universal -version "$numeric" -skip-dmg -skip-notarize -skip-installer -o "$work/out"
 mv "$work/out/darwin-universal/Carryover.app" "$app"
 
 # Apple Silicon only runs signed code: sign the whole bundle ad hoc.

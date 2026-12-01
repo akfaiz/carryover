@@ -148,7 +148,7 @@ Each file is named `carryover-<version>-<os>-<arch>.<ext>`, `<version>` being th
 
 - `…-windows-amd64.zip` (portable, `carryover.exe` inside) and `…-windows-amd64-setup.exe` (per-user NSIS installer into
   `%LOCALAPPDATA%\Programs\Carryover`): from `.\scripts\windows-package.ps1 [-Version x.y.z]`, which needs NSIS
-  (`winget install NSIS.NSIS`) and restores `mygo.json`. Not code-signed, so SmartScreen warns on first run.
+  (`winget install NSIS.NSIS`). Not code-signed, so SmartScreen warns on first run.
 - `…-linux-amd64.AppImage` and its `.zsync`: built with the Dockerfile, like `linux-docker appimage`.
 - `…-linux-amd64.tar.gz` (`packaging/linux/tarball.sh`): an install prefix plus `install.sh` (into `~/.local`).
 - `…-macos-universal.zip`: a universal `Carryover.app` from `scripts/macos-package.sh [x.y.z]` on a Mac, zipped with
@@ -168,7 +168,8 @@ delete `internal/app/version/zz_release.go` afterwards.
 The git tag is the only version number. Release jobs run `scripts/stamp-version.sh <tag> <sha>`, which writes the
 git-ignored `internal/app/version/zz_release.go`; local builds report "dev" plus the git commit. It is a generated
 file rather than `-ldflags -X` so `go build` and `mygo build` pick it up the same way. `version` in `mygo.json` is
-only the number in the Windows file properties and the macOS `Info.plist`; the packaging scripts set it from the tag.
+only the number in the Windows file properties and the macOS `Info.plist`; the packaging scripts pass the tag's
+number to `mygo build -version`, so the file is never rewritten.
 
 ### CI
 
