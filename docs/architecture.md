@@ -242,7 +242,7 @@ covers/                                           cover and artwork images used 
 games/<id>/manifest.json                          revision, format + size and SHA-256 of every save file
 games/<id>/current/<slot>/…                       the saves (format 1: each one as <name>.zst)
 games/<id>/lock.json                              "being played on <device>"
-games/<id>/backups/<time>_<device>_<kind>.zip     kind: local, cloud or manual; holds manifest.json + <slot>/…
+games/<id>/backups/<time>_<device>_<kind>.zip     kind: local, cloud, conflict or manual; holds manifest.json + <slot>/…
 games/<id>/pinned.json                            names of pinned backups (never pruned)
 games/<id>.<emulator id>/…                        the same files for one emulator of a game
 ```

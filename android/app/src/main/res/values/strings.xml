@@ -509,7 +509,7 @@
         <item quantity="one">Before a download or an upload replaces saves, a backup is kept in the cloud (the last %1$d per game). Backups you make yourself are pinned, and pinned backups are never deleted automatically.</item>
         <item quantity="other">Before a download or an upload replaces saves, a backup is kept in the cloud (the last %1$d per game). Backups you make yourself are pinned, and pinned backups are never deleted automatically.</item>
     </plurals>
-    <string name="backups_intro_off">Cloud backups are off. Before a download replaces this device\'s saves, a copy is kept on this device. Turn on cloud backups in Settings to keep backups in the cloud. Backups you make yourself are pinned, and pinned backups are never deleted automatically.</string>
+    <string name="backups_intro_off">Cloud backups are off. Before a download replaces this device\'s saves, a copy is kept on this device. If you keep this device\'s saves in a conflict, the cloud saves are still backed up in the cloud. Turn on cloud backups in Settings to back up saves on every upload. Backups you make yourself are pinned, and pinned backups are never deleted automatically.</string>
     <string name="action_backup_now">Back up now</string>
     <string name="backups_making">Backing up…</string>
     <string name="backups_none">No backups yet.</string>

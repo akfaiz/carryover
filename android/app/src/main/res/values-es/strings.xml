@@ -503,7 +503,7 @@
         <item quantity="many">Antes de que una descarga o una subida reemplace partidas, se guarda una copia en la nube (se conservan las últimas %1$d de cada juego). Las copias que haces tú quedan fijadas, y las fijadas nunca se eliminan automáticamente.</item>
         <item quantity="other">Antes de que una descarga o una subida reemplace partidas, se guarda una copia en la nube (se conservan las últimas %1$d de cada juego). Las copias que haces tú quedan fijadas, y las fijadas nunca se eliminan automáticamente.</item>
     </plurals>
-    <string name="backups_intro_off">Las copias en la nube están desactivadas. Antes de que una descarga reemplace las partidas de este dispositivo, se guarda una copia en él. Activa las copias en la nube en Ajustes para conservarlas en la nube. Las copias que haces tú quedan fijadas, y las fijadas nunca se eliminan automáticamente.</string>
+    <string name="backups_intro_off">Las copias en la nube están desactivadas. Antes de que una descarga reemplace las partidas de este dispositivo, se guarda una copia en él. Si en un conflicto conservas las partidas de este dispositivo, las de la nube se siguen copiando en la nube. Activa las copias en la nube en Ajustes para hacer una en cada subida. Las copias que haces tú quedan fijadas, y las fijadas nunca se eliminan automáticamente.</string>
     <string name="action_backup_now">Hacer copia ahora</string>
     <string name="backups_making">Haciendo copia…</string>
     <string name="backups_none">Todavía no hay copias de seguridad.</string>

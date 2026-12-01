@@ -7,6 +7,12 @@ All notable changes to Carryover are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Keeping this device's saves in a conflict now always backs up the cloud saves they replace, also with cloud backups
+  off (the last 5 per game). Before, the conflict dialog said the other version was backed up, but with backups off
+  (the default) it wasn't. That choice takes a little longer, as the cloud saves are downloaded first.
+
 ## [0.8.0] - 2026-12-01
 
 ### Added

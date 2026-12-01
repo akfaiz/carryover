@@ -52,8 +52,9 @@ Cloud storage: Google Drive, Dropbox, OneDrive, WebDAV (Nextcloud, ownCloud, NAS
   Bottles.
 - **Controller support** — add Carryover to Steam and you can use the whole app with a gamepad in Game Mode.
 - **Safe conflicts** — if saves changed on two devices, you choose which to keep. Before a download replaces the
-  saves on your device, Carryover keeps a copy of them there. Turn on cloud backups to also back up saves in the
-  cloud before they're replaced, and restore them from the game's page.
+  saves on your device, Carryover keeps a copy of them there, and if you keep this device's saves in a conflict,
+  it backs up the cloud's first. Turn on cloud backups to back up saves in the cloud before every replacement, and
+  restore them from the game's page.
 - **Emulators** — set up Eden, Ryujinx and others once on each device. A game can use more than one, each with its
   own saves. Choosing a game file suggests the game's name and save folders.
 - **Android** — play emulated games on a phone, handheld or TV with the same saves as on your PC. Press **Play**:
