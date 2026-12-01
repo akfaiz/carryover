@@ -45,7 +45,7 @@ class PlayFlow(
         }
         val out = begin(key, native, title).getOrElse { return PlayOutcome.Failed(it.message.orEmpty()) }
         if (out.cancelled) return PlayOutcome.Cancelled
-        if (out.synced) watch(key, pkg, title)
+        if (out.synced) watchNew(key, pkg, title, out)
         val error = launch()
         if (error != null) {
             if (out.synced) stopWatching(key)
@@ -67,8 +67,14 @@ class PlayFlow(
         }
         val out = begin(key, native, title).getOrElse { return PlayOutcome.Failed(it.message.orEmpty()) }
         if (out.cancelled) return PlayOutcome.Cancelled
-        if (out.synced) watch(key, pkg, title)
+        if (out.synced) watchNew(key, pkg, title, out)
         return PlayOutcome.Started(out.preOffline)
+    }
+
+    /** Watches a session that has just begun, as [out] says it did. */
+    private fun watchNew(key: String, pkg: String, title: String, out: BeginOutcome) {
+        manager.startedOffline(key, out.preOffline)
+        watch(key, pkg, title)
     }
 
     private suspend fun begin(key: String, native: Boolean, title: String): Result<BeginOutcome> = try {

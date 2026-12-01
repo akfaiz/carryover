@@ -91,4 +91,12 @@ class LibraryLogicTest {
         assertEquals(emptyList<String>(), ids(libraryList(listOf(game), listOf(dolphin), "", LibraryFilter.Ready)))
         assertEquals(listOf("g"), ids(libraryList(listOf(game), listOf(installed), "", LibraryFilter.Ready)))
     }
+
+    @Test
+    fun coversWidenWithTheTextUpToAPoint() {
+        assertEquals(104f, tileMinWidth(0.85f), 0.01f)
+        assertEquals(104f, tileMinWidth(1f), 0.01f)
+        assertEquals(135.2f, tileMinWidth(1.3f), 0.01f)
+        assertEquals(156f, tileMinWidth(2f), 0.01f)
+    }
 }

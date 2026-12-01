@@ -57,7 +57,6 @@ fun UpdateSection(state: SettingsState, vm: SettingsViewModel) {
                     R.string.setting_update_channel_prerelease
                 },
             ),
-            detailLines = Int.MAX_VALUE,
             trailing = null,
         )
         SegmentedChoice(
@@ -69,7 +68,6 @@ fun UpdateSection(state: SettingsState, vm: SettingsViewModel) {
             Icons.Outlined.Autorenew,
             stringResource(R.string.setting_update_auto),
             stringResource(R.string.setting_update_auto_hint),
-            detailLines = Int.MAX_VALUE,
             onClick = { vm.setCheckUpdates(!state.checksUpdates) },
             trailing = { Switch(checked = state.checksUpdates, onCheckedChange = vm::setCheckUpdates) },
         )

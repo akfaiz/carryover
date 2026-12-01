@@ -31,6 +31,9 @@ class SessionNotifier(private val ctx: Context) : SessionNotices {
             s.playing.isEmpty() && s.uploading -> ctx.getString(R.string.notif_uploading)
             s.playing.isEmpty() && s.waiting.isNotEmpty() -> ctx.getString(R.string.notif_waiting, s.waiting.joinToString(", "))
             s.playing.isEmpty() -> ctx.getString(R.string.notif_checking)
+            // The message at the start is behind the game by now: this one stays.
+            s.offline && usageAccess -> ctx.getString(R.string.notif_offline_auto)
+            s.offline -> ctx.getString(R.string.notif_offline_manual)
             usageAccess -> ctx.getString(R.string.notif_auto)
             else -> ctx.getString(R.string.notif_manual)
         }
@@ -44,6 +47,7 @@ class SessionNotifier(private val ctx: Context) : SessionNotices {
                 },
             )
             .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)

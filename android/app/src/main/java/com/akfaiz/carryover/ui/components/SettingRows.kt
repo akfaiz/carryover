@@ -16,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.akfaiz.carryover.ui.kit.focusRing
 
@@ -31,7 +30,10 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** A row of a settings list: icon, title, a line of detail and something on the right. */
+/**
+ * A row of a settings list: icon, title, its detail and something on the right. The detail is never cut: it says what
+ * the setting does, and with large system text a few lines hold only part of it.
+ */
 @Composable
 fun SettingRow(
     icon: ImageVector?,
@@ -39,7 +41,6 @@ fun SettingRow(
     detail: String? = null,
     onClick: (() -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
-    detailLines: Int = 3,
     trailing: (@Composable () -> Unit)? = if (onClick != null) {
         { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
     } else {
@@ -66,8 +67,6 @@ fun SettingRow(
                     it,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = detailLines,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }

@@ -28,6 +28,9 @@ All notable changes to Carryover are listed here. The format follows
   text grows the whole window's content, as far as the window's size allows: a maximized 1080p window grows up to
   about 170%, one at the smallest size not at all. The session window opened from Steam
   follows only in full screen.
+- On Android, settings explanations are no longer cut off with large system text.
+- On Android, the library shows fewer, wider covers with large system text, so game names and statuses are no
+  longer cut to a few letters.
 - An expired or revoked cloud sign-in now says what to do, instead of showing an error that asks you to run rclone.
 - A wrong user name or password for WebDAV, SFTP or SMB now says what to do, instead of "401 Unauthorized" or the
   server's own words. Errors from reading cloud saves no longer mention a "manifest".
@@ -35,6 +38,15 @@ All notable changes to Carryover are listed here. The format follows
 - In a small window, long dialogs such as the game import lists no longer push their buttons out of the window. The
   list scrolls in the room that is left. The game editor's list of path tokens now scrolls too, so its last entries can
   be reached.
+- On Android, the save conflict now shows when each side last changed and marks the newer one, as on desktop. The two
+  **Keep** buttons look alike, and the text says that a backup of the replaced saves is kept.
+- On Android, when a game starts without a network, the notification shown while you play now says that nothing was
+  synced first. It used to say only that your saves upload when you leave, and the offline message was hidden behind
+  the game.
+- On Android, backups are listed with their date and time. Several could all read "just now".
+- On Android with a D-pad or controller, every button now shows a clear focus ring. In dialogs that replace or delete
+  something, the selection starts on **Cancel** or **Decide later**. Before, one press down and confirm in a save
+  conflict could replace the cloud saves, with almost nothing showing which button was selected.
 - With a controller, you can now see which button is selected when it is a blue one, such as **Keep cloud saves** in
   a save conflict. The selection ring was the same blue as the button; it is now white, or near black in the light
   theme.

@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -34,7 +35,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.akfaiz.carryover.R
 import com.akfaiz.carryover.core.Backup
 import com.akfaiz.carryover.core.BackupKind
-import com.akfaiz.carryover.ui.components.relativeTime
+import com.akfaiz.carryover.ui.components.dateTime
 import com.akfaiz.carryover.ui.kit.AppButton
 import com.akfaiz.carryover.ui.kit.BtnKind
 import com.akfaiz.carryover.ui.kit.Callout
@@ -48,6 +49,7 @@ import com.akfaiz.carryover.ui.kit.PageTopBar
 import com.akfaiz.carryover.ui.kit.SectionCard
 import com.akfaiz.carryover.ui.kit.Spinner
 import com.akfaiz.carryover.ui.kit.Tone
+import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.state.UiState
 
@@ -135,7 +137,7 @@ fun BackupsScreen(key: String, state: UiState, nav: Nav, vm: BackupsViewModel = 
         AlertDialog(
             onDismissRequest = { restoring = null },
             title = { Text(stringResource(R.string.dialog_restore_backup_title)) },
-            text = { Text(stringResource(R.string.dialog_restore_backup_text, relativeTime(b.time))) },
+            text = { Text(stringResource(R.string.dialog_restore_backup_text, dateTime(b.time))) },
             confirmButton = {
                 AppButton(
                     onClick = {
@@ -144,7 +146,7 @@ fun BackupsScreen(key: String, state: UiState, nav: Nav, vm: BackupsViewModel = 
                     },
                 ) { Text(stringResource(R.string.action_restore)) }
             },
-            dismissButton = { AppButton(onClick = { restoring = null }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { AppButton(onClick = { restoring = null }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
     deleting?.let { b ->
@@ -152,7 +154,7 @@ fun BackupsScreen(key: String, state: UiState, nav: Nav, vm: BackupsViewModel = 
             onDismissRequest = { deleting = null },
             title = { Text(stringResource(R.string.dialog_delete_backup_title)) },
             text = {
-                val date = relativeTime(b.time)
+                val date = dateTime(b.time)
                 Text(
                     stringResource(
                         when {
@@ -173,7 +175,7 @@ fun BackupsScreen(key: String, state: UiState, nav: Nav, vm: BackupsViewModel = 
                     kind = BtnKind.Danger,
                 ) { Text(stringResource(R.string.action_delete)) }
             },
-            dismissButton = { AppButton(onClick = { deleting = null }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = { AppButton(onClick = { deleting = null }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }
@@ -182,7 +184,7 @@ fun BackupsScreen(key: String, state: UiState, nav: Nav, vm: BackupsViewModel = 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ColumnScope.BackupItem(b: Backup, busy: Boolean, enabled: Boolean, onRestore: () -> Unit, onPin: () -> Unit, onDelete: () -> Unit) {
-    Text(relativeTime(b.time), style = MaterialTheme.typography.bodyLarge)
+    Text(dateTime(b.time), style = MaterialTheme.typography.bodyLarge)
     Hint(backupDescription(b))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (busy) {

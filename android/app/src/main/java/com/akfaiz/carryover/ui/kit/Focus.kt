@@ -7,37 +7,65 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 
 /**
  * A visible ring while focused (D-pad, gamepad, keyboard): Material's own
  * focus highlight is too faint to follow from a sofa. It fades from the control
- * the focus leaves to the one it reaches.
+ * the focus leaves to the one it reaches. It is in the text color, not the
+ * accent, which can't be told apart around a filled button. A page behind a
+ * dialog keeps its focus, but shows no ring: the D-pad is not there.
  */
 fun Modifier.focusRing(shape: Shape? = null): Modifier = composed {
     val shape = shape ?: MaterialTheme.shapes.medium
     var focused by remember { mutableStateOf(false) }
-    val primary = MaterialTheme.colorScheme.primary
-    val ring by animateColorAsState(if (focused) primary else primary.copy(alpha = 0f), tween(MotionFast), label = "focusRing")
+    val shown = focused && LocalWindowInfo.current.isWindowFocused
+    val color = MaterialTheme.colorScheme.onSurface
+    val ring by animateColorAsState(if (shown) color else color.copy(alpha = 0f), tween(MotionFast), label = "focusRing")
     this
         .onFocusChanged { focused = it.hasFocus }
         .then(if (ring.alpha > 0f) Modifier.border(3.dp, ring, shape) else Modifier)
+}
+
+/**
+ * Where the D-pad starts in a dialog: put it on the button that changes
+ * nothing (Cancel, Decide later), so that a press too many never overwrites or
+ * deletes anything. Left alone, the first key goes to the first button. A touch
+ * focuses nothing, so it does nothing then.
+ */
+fun Modifier.dpadStart(): Modifier = composed {
+    val requester = remember { FocusRequester() }
+    val mode = LocalInputModeManager.current.inputMode
+    LaunchedEffect(mode) {
+        if (mode == InputMode.Keyboard) {
+            withFrameNanos { } // after the platform has given the first button the focus
+            runCatching { requester.requestFocus() }
+        }
+    }
+    focusRequester(requester)
 }
 
 /** How much the focused tile of a grid grows: little enough to stay within the room around it. */

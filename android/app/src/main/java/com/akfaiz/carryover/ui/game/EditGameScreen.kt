@@ -50,6 +50,7 @@ import com.akfaiz.carryover.ui.kit.PageColumn
 import com.akfaiz.carryover.ui.kit.PageTopBar
 import com.akfaiz.carryover.ui.kit.SectionCard
 import com.akfaiz.carryover.ui.kit.dpadExit
+import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.state.AppViewModel
 import com.akfaiz.carryover.ui.state.UiState
@@ -177,7 +178,7 @@ private fun EmulatorsCard(g: GameView, state: UiState, vm: AppViewModel) {
             dismissButton = if (blocked != null) {
                 null
             } else {
-                { AppButton(onClick = { removing = null }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } }
+                { AppButton(onClick = { removing = null }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } }
             },
         )
     }

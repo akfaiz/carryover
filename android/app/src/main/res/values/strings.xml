@@ -112,10 +112,12 @@
     <string name="game_play_with">Play with</string>
     <string name="game_choose_app_title">Choose %1$s\'s app</string>
     <string name="game_conflict_title">Saves changed on both sides</string>
-    <string name="game_conflict_text">Choose which saves to keep. The other side\'s are replaced.</string>
+    <string name="game_conflict_text">Choose which saves to keep. The other side\'s are replaced, and a backup of them is kept.</string>
     <string name="conflict_this_device">This device: %1$s</string>
     <string name="conflict_cloud">Cloud: %1$s</string>
     <string name="conflict_from">%1$s, from %2$s</string>
+    <string name="conflict_changed">Last changed %1$s</string>
+    <string name="conflict_newer">Newer</string>
     <string name="files_stored">%1$s, %2$s in the cloud (compressed)</string>
     <plurals name="files_size">
         <item quantity="one">%1$d file, %2$s</item>
@@ -127,8 +129,8 @@
 
     <!-- Questions while starting or ending a game -->
     <string name="prompt_conflict_title">%1$s: saves changed on both sides</string>
-    <string name="prompt_conflict_play">Choose which saves to play with. The other side\'s are replaced.</string>
-    <string name="prompt_conflict_keep">Choose which saves to keep. The other side\'s are replaced.</string>
+    <string name="prompt_conflict_play">Choose which saves to play with. The other side\'s are replaced, and a backup of them is kept.</string>
+    <string name="prompt_conflict_keep">Choose which saves to keep. The other side\'s are replaced, and a backup of them is kept.</string>
     <string name="prompt_lock_title">%1$s is being played on %2$s</string>
     <string name="prompt_lock_another">another device</string>
     <string name="prompt_lock_text">Playing here too can leave two sets of saves that can\'t be merged. Play anyway?</string>
@@ -401,6 +403,8 @@
     <string name="notif_checking">Checking play sessions…</string>
     <string name="notif_auto">Your saves upload when you leave the game.</string>
     <string name="notif_manual">Tap Done playing when you finish, so your saves upload.</string>
+    <string name="notif_offline_auto">Offline: nothing was synced before playing. Your saves upload after you leave the game, once you\'re online.</string>
+    <string name="notif_offline_manual">Offline: nothing was synced before playing. Tap Done playing when you finish; your saves upload once you\'re online.</string>
     <string name="notif_playing">Playing %1$s</string>
     <string name="result_failed">%1$s: upload failed</string>
     <string name="result_offline">%1$s: offline</string>

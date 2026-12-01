@@ -11,6 +11,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -24,6 +25,8 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SportsEsports
@@ -61,8 +64,8 @@ import com.akfaiz.carryover.ui.art.FindArtScreen
 import com.akfaiz.carryover.ui.backups.BackupsScreen
 import com.akfaiz.carryover.ui.cloud.AddRemoteScreen
 import com.akfaiz.carryover.ui.cloud.CloudScreen
+import com.akfaiz.carryover.ui.components.ConflictSide
 import com.akfaiz.carryover.ui.components.PromptDialog
-import com.akfaiz.carryover.ui.components.describe
 import com.akfaiz.carryover.ui.emulators.EmulatorScreen
 import com.akfaiz.carryover.ui.emulators.EmulatorsScreen
 import com.akfaiz.carryover.ui.emulators.FrontendsScreen
@@ -74,6 +77,7 @@ import com.akfaiz.carryover.ui.kit.BtnKind
 import com.akfaiz.carryover.ui.kit.LocalPageInsets
 import com.akfaiz.carryover.ui.kit.LocalPageScope
 import com.akfaiz.carryover.ui.kit.LocalSharedTransition
+import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.library.LibraryScreen
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.nav.PageMove
@@ -82,7 +86,9 @@ import com.akfaiz.carryover.ui.nav.Screen
 import com.akfaiz.carryover.ui.nav.pageMove
 import com.akfaiz.carryover.ui.settings.SettingsScreen
 import com.akfaiz.carryover.ui.state.AppViewModel
+import com.akfaiz.carryover.ui.state.NewerSide
 import com.akfaiz.carryover.ui.state.UiState
+import com.akfaiz.carryover.ui.state.newerSide
 import com.akfaiz.carryover.ui.trash.TrashScreen
 
 private data class Tab(val screen: Screen, val label: Int, val icon: ImageVector, val selectedIcon: ImageVector)
@@ -173,19 +179,22 @@ fun CarryoverApp(vm: AppViewModel) {
             onDismissRequest = { vm.resolveConflict(null) },
             title = { Text(stringResource(R.string.prompt_conflict_title, c.name)) },
             text = {
-                Column {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(stringResource(R.string.prompt_conflict_keep))
-                    Text(stringResource(R.string.conflict_this_device, describe(c.plan.local)), Modifier.padding(top = 12.dp))
-                    Text(stringResource(R.string.conflict_cloud, describe(c.plan.remote)), Modifier.padding(top = 4.dp))
+                    val newer = newerSide(c.plan.local, c.plan.remote)
+                    ConflictSide(R.string.conflict_this_device, c.plan.local, newer == NewerSide.Local, Modifier.padding(top = 12.dp))
+                    ConflictSide(R.string.conflict_cloud, c.plan.remote, newer == NewerSide.Cloud, Modifier.padding(top = 8.dp))
                 }
             },
             // One column in the confirm slot: split over the two slots, the dialog spaces the buttons apart and
             // can cut the last one off.
             confirmButton = {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.End) {
                     AppButton(onClick = { vm.resolveConflict(Resolution.Local) }) { Text(stringResource(R.string.action_keep_local)) }
-                    AppButton(onClick = { vm.resolveConflict(Resolution.Cloud) }, kind = BtnKind.Secondary) { Text(stringResource(R.string.action_keep_cloud)) }
-                    AppButton(onClick = { vm.resolveConflict(null) }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_decide_later)) }
+                    AppButton(onClick = { vm.resolveConflict(Resolution.Cloud) }) { Text(stringResource(R.string.action_keep_cloud)) }
+                    AppButton(onClick = { vm.resolveConflict(null) }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) {
+                        Text(stringResource(R.string.action_decide_later))
+                    }
                 }
             },
         )

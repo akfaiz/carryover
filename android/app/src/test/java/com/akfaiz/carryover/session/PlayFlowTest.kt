@@ -58,6 +58,21 @@ class PlayFlowTest {
     }
 
     @Test
+    fun theNoticeSaysThatASessionStartedOffline() = runBlocking {
+        core.begin = BeginOutcome(synced = true, preOffline = true)
+        val watching = PlayFlow(core, manager, { key, pkg, title -> manager.watch(key, pkg, title) }, manager::done) { _, _ -> "" }
+        watching.play("k", true, "Game", "pkg.game") { null }
+        assertTrue(manager.snapshot().offline)
+
+        manager.done("k")
+        assertFalse("over with the session", manager.snapshot().offline)
+
+        core.begin = BeginOutcome(synced = true)
+        watching.play("k", true, "Game", "pkg.game") { null }
+        assertFalse("this one synced first", manager.snapshot().offline)
+    }
+
+    @Test
     fun aCancelledSyncStartsNothing() = runBlocking {
         core.begin = BeginOutcome(cancelled = true)
         var launched = false
