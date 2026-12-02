@@ -209,13 +209,25 @@ func BackButton(c *ui.Context, nav *Navigator, key any, label string, action fun
 	return Btn(c, nav, key, BtnGhost, IconArrowLeft, label, action)
 }
 
-// PathButton shows a folder path on one line, cut at the end, in a button with
-// a folder icon; action opens it. It takes the width left in its row.
+// PathButton shows a folder path on one line in a button with a folder icon;
+// action opens it. It takes the width left in its row: a path too long for it
+// is cut in the middle, which keeps the folder's name, and shows whole as a
+// tooltip.
 func PathButton(c *ui.Context, nav *Navigator, key any, path string, action func()) ui.Element {
 	return button(c, nav, key, BtnSecondary, path, btnConfig{}, action, func(ui.Color) {
 		ui.Icon(c, IconFolderOpen).FontSize(IconSM)
-		ui.Text(c, path).SingleLine().Ellipsis("…").Font("monospace").FontSize(TextSM).Grow(1)
+		PathText(c, path).Font("monospace").FontSize(TextSM).Grow(1)
 	}).Grow(1).Justify(ui.Start)
+}
+
+// PathText is a path on one line, cut in the middle when it is too long, with
+// the whole of it as a tooltip then.
+func PathText(c *ui.Context, path string) ui.Element {
+	t := ui.Text(c, path).SingleLine().Ellipsis("…").TruncateMiddle()
+	if t.Truncated() {
+		t.Tooltip(path)
+	}
+	return t
 }
 
 // Toggle is a switch with its label beside it: the way a page turns a setting

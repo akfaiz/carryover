@@ -3,6 +3,7 @@ package com.akfaiz.carryover.ui.state
 import com.akfaiz.carryover.core.GameView
 import com.akfaiz.carryover.core.Profile
 import com.akfaiz.carryover.core.Summary
+import com.akfaiz.carryover.core.ready
 import com.akfaiz.carryover.data.MAX_BACKUPS
 import java.time.Instant
 import java.time.OffsetDateTime
@@ -25,9 +26,17 @@ fun badgeOf(p: Profile, state: UiState, ending: Set<String>): Badge = when {
     else -> Badge.Never
 }
 
-/** A game's state: that of its most urgent profile. */
-fun badgeOf(g: GameView, state: UiState, ending: Set<String>): Badge =
-    g.profiles.minOfOrNull { badgeOf(it, state, ending) } ?: Badge.NotSetUp
+/**
+ * A game's state: that of its most urgent profile. A game that can't be played here yet needs setup, as on the
+ * desktop, unless one of its saves needs a look first.
+ */
+fun badgeOf(g: GameView, state: UiState, ending: Set<String>): Badge {
+    val badge = g.profiles.minOfOrNull { badgeOf(it, state, ending) } ?: Badge.NotSetUp
+    return if (badge >= Badge.Synced && !g.ready(state.emulators)) Badge.NotSetUp else badge
+}
+
+/** Keeping this device's saves would delete the cloud's: there are none here, but there are in the cloud. */
+fun deletesCloud(local: Summary, remote: Summary): Boolean = local.files == 0 && remote.files > 0
 
 /** What the user calls a profile: the game's name, with its emulator in brackets. */
 fun profileTitle(g: GameView, p: Profile): String = if (p.emulator == null) g.name else "${g.name} (${p.emulator})"

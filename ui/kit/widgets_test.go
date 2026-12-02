@@ -3,6 +3,7 @@ package kit
 import (
 	"bytes"
 	"image"
+	"image/color"
 	"image/png"
 	"os"
 	"path/filepath"
@@ -151,7 +152,7 @@ func TestFormControls(t *testing.T) {
 	assert.Contains(t, texts, "Toggle one")
 	assert.Contains(t, texts, "Row title")
 	assert.Contains(t, texts, "Row description")
-	assert.Contains(t, texts, "Z", "a cover with no image shows the initial")
+	assert.Contains(t, texts, "ZE", "a cover with no image shows the initials")
 	assert.Contains(t, texts, "Alpha")
 
 	require.NoError(t, tt.Click("Warn"))
@@ -357,9 +358,20 @@ func TestFormatHelpers(t *testing.T) {
 	assert.Equal(t, "3.0 GB", FormatBytes(3<<30))
 	assert.Equal(t, "5120.0 GB", FormatBytes(5<<40), "GB is the largest unit")
 
-	assert.Equal(t, "Z", initial("zelda"))
-	assert.Equal(t, "É", initial("été"))
-	assert.Equal(t, "?", initial(""))
+	assert.Equal(t, "ZE", initials("zelda"))
+	assert.Equal(t, "ÉT", initials("été"))
+	assert.Equal(t, "X", initials("x"))
+	assert.Equal(t, "HK", initials("Hollow Knight: Silksong"))
+	assert.Equal(t, "PP", initials("Portal - (Prelude) - Prime"))
+	assert.Equal(t, "?", initials(""))
+	assert.Equal(t, "?", initials("-"))
+	// The hues the Android app gives these names (String.hashCode).
+	assert.InDelta(t, 97, nameHue("a"), 0)
+	assert.InDelta(t, 318, nameHue("Hollow Knight"), 0, "a hash that overflows")
+	assert.Equal(t, color.NRGBA{255, 0, 0, 255}, hsv(0, 1, 1))
+	assert.Equal(t, color.NRGBA{0, 255, 0, 255}, hsv(120, 1, 1))
+	assert.Equal(t, color.NRGBA{0, 0, 255, 255}, hsv(240, 1, 1))
+	assert.Equal(t, color.NRGBA{128, 128, 128, 255}, hsv(77, 0, 0.5))
 
 	assert.InDelta(t, 0, pct(5, 0), 0.001)
 	assert.InDelta(t, 0.5, pct(1, 2), 0.001)

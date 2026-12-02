@@ -1,6 +1,8 @@
 package com.akfaiz.carryover.ui.state
 
 import androidx.compose.runtime.saveable.SaverScope
+import com.akfaiz.carryover.core.EmulatorDevice
+import com.akfaiz.carryover.core.EmulatorView
 import com.akfaiz.carryover.core.GameStatus
 import com.akfaiz.carryover.core.GameView
 import com.akfaiz.carryover.core.Profile
@@ -77,6 +79,29 @@ class DisplayLogicTest {
         )
         assertEquals(Badge.Conflict, badgeOf(g, idle, emptySet()))
         assertEquals(Badge.NotSetUp, badgeOf(GameView(id = "e", name = "Empty"), idle, emptySet()))
+    }
+
+    /** As the library's filter and the desktop: no app to start it with is a game to set up, synced or not. */
+    @Test
+    fun aGameThatCantBePlayedHereNeedsSetUpUnlessItsSavesNeedALookFirst() {
+        fun game(status: GameStatus) = GameView(
+            id = "g",
+            name = "Zelda",
+            emulators = listOf(ProfileView(emulatorId = "a", name = "A", key = "g.a", slots = listOf(SaveSlot("s")), resolvedPaths = mapOf("s" to "/x"), status = status)),
+        )
+        assertEquals(Badge.NotSetUp, badgeOf(game(GameStatus()), idle, emptySet()))
+        assertEquals(Badge.NotSetUp, badgeOf(game(GameStatus(lastSyncAt = "t")), idle, emptySet()))
+        assertEquals(Badge.Error, badgeOf(game(GameStatus(lastError = "x")), idle, emptySet()))
+        assertEquals(Badge.Playing, badgeOf(game(GameStatus(running = true)), idle, emptySet()))
+        val here = UiState(emulators = listOf(EmulatorView(id = "a", device = EmulatorDevice(exe = "app"))))
+        assertEquals(Badge.Synced, badgeOf(game(GameStatus(lastSyncAt = "t")), here, emptySet()))
+    }
+
+    @Test
+    fun keepingNoSavesDeletesTheClouds() {
+        assertEquals(true, deletesCloud(Summary(), Summary(files = 1)))
+        assertEquals(false, deletesCloud(Summary(files = 1), Summary(files = 1)))
+        assertEquals(false, deletesCloud(Summary(), Summary()))
     }
 
     @Test

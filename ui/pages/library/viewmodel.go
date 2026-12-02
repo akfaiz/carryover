@@ -208,6 +208,18 @@ func (vm *ViewModel) Counts() Counts {
 	return c
 }
 
+// NeverSynced is how many games that can be played here have never been synced:
+// nothing is wrong with them, but their saves are only on this device.
+func (vm *ViewModel) NeverSynced() int {
+	n := 0
+	for _, g := range vm.src.Games() {
+		if g.Ready && g.Overall.LastSyncAt == "" {
+			n++
+		}
+	}
+	return n
+}
+
 // HasGames reports whether the library has any game at all.
 func (vm *ViewModel) HasGames() bool { return len(vm.src.Games()) > 0 }
 

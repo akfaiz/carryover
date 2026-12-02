@@ -1,6 +1,10 @@
 package kit
 
-import "github.com/egoist/mygo/ui"
+import (
+	"math"
+
+	"github.com/egoist/mygo/ui"
+)
 
 // coverFillSide is the longest side, in pixels, a CoverFill's image is decoded
 // at: one size for every width the cover gets, so resizing a window never asks
@@ -24,7 +28,7 @@ func CoverFill(c *ui.Context, src CoverSource, ratio float32) ui.Element {
 	return box.Children(func() {
 		if bm == nil {
 			if src.Name != "" {
-				coverInitial(c, src.Name, TextHero)
+				coverInitials(c, src.Name, TextHero)
 			}
 			return
 		}
@@ -32,12 +36,16 @@ func CoverFill(c *ui.Context, src CoverSource, ratio float32) ui.Element {
 	})
 }
 
-// coverInitial stands in for a cover: the first letter of the name, size tall.
-// It is keyed apart from the picture, which then fades in as it arrives.
-func coverInitial(c *ui.Context, name string, size float32) {
-	ui.Column(c.Key("cover-initial")).Absolute().Top(0).Bottom(0).Left(0).Right(0).Center().
-		Transition(placeholderMotion).Children(func() {
-		ui.Text(c, initial(name)).FontSize(size).Bold().TextColor(c.Theme().TextMuted)
+// coverInitials stands in for a cover: the name's initials, size tall, on a
+// color of the name's own, as on Android. The colors are the game's and not the
+// theme's, so they are the same in the dark and the light one. It is keyed
+// apart from the picture, which then fades in as it arrives.
+func coverInitials(c *ui.Context, name string, size float32) {
+	hue := nameHue(name)
+	top, bottom := hsv(hue, 0.45, 0.55), hsv(math.Mod(hue+40, 360), 0.55, 0.30)
+	ui.Column(c.Key("cover-initials")).Absolute().Top(0).Bottom(0).Left(0).Right(0).Center().
+		Gradient(col(top), col(bottom), 180).Transition(placeholderMotion).Children(func() {
+		ui.Text(c, initials(name)).FontSize(size).Bold().TextColor(ui.RGBA(255, 255, 255, 0.92))
 	})
 }
 

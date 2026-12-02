@@ -105,7 +105,10 @@ func (p *Page) head(c *ui.Context) {
 	u, nav := p.u, p.u.Navigator()
 	kit.PageHead(c, nav, nil, "", i18n.L("Library"), func() {
 		p.syncButton(c)
-		kit.Btn(c, nav, "add", kit.BtnPrimary, kit.IconPlus, i18n.L("Add game"), u.AddGame)
+		// With no games the empty page has the button already.
+		if p.vm.Empty() != EmptyNoGames {
+			kit.Btn(c, nav, "add", kit.BtnPrimary, kit.IconPlus, i18n.L("Add game"), u.AddGame)
+		}
 	})
 	p.progress(c)
 	if p.vm.HasGames() {
@@ -196,7 +199,10 @@ func (p *Page) empty(c *ui.Context) {
 		})
 	case EmptyNoAttention:
 		kit.Card(c, "", func() {
-			kit.Muted(c, i18n.L("Nothing needs attention: every game is set up and synced."))
+			kit.Muted(c, i18n.L("Nothing needs attention."))
+			if n := p.vm.NeverSynced(); n > 0 {
+				kit.Muted(c, i18n.N("{{.Count}} game has not been synced yet.", n, map[string]any{"Count": n}))
+			}
 			p.showAll(c)
 		})
 	}
@@ -310,7 +316,7 @@ func (p *Page) play(c *ui.Context, g services.GameView) {
 		label, kind, enabled = i18n.L("Play in Steam"), kit.BtnSecondary, services.SteamRunURL(g) != ""
 	}
 	kit.Btn(c, nav, [2]any{"play", g.ID}, kind, icon, label, func() { p.playTapped(g) }, kit.BtnDisabled(!enabled)).
-		AlignSelf(ui.Stretch).Margin(0, kit.S2, kit.S2, kit.S2)
+		AlignSelf(ui.Stretch).Margin(0, tileSide, kit.S2, tileSide)
 }
 
 func (p *Page) playTapped(g services.GameView) {

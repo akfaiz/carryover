@@ -6,6 +6,9 @@ import "github.com/egoist/mygo/ui"
 // a kind of game to add, a storage provider).
 const ChoiceTileSize = 124
 
+// ChoiceGridWidth is how wide n choice tiles are in one row.
+func ChoiceGridWidth(n int) float32 { return float32(n)*(ChoiceTileSize+S2) - S2 }
+
 // ChoiceGrid lays out n choice tiles, draw(i) drawing the i-th, in rows of as
 // many as fit in width (a dialog's ContentWidth). The rows are laid out by
 // hand: a wrapping row works out its height from the width it had when it was

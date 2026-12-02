@@ -37,7 +37,12 @@
     <string name="library_empty_text">Os jogos adicionados nos seus outros dispositivos aparecem aqui quando a nuvem está conectada. Você também pode adicionar um aqui.</string>
     <string name="library_no_match">Nenhum jogo corresponde.</string>
     <string name="library_none_ready">Ainda não dá para jogar nenhum jogo neste dispositivo. Configure um para jogá-lo aqui.</string>
-    <string name="library_none_attention">Nada precisa de atenção: todos os jogos estão configurados e sincronizados.</string>
+    <string name="library_none_attention">Nada precisa de atenção.</string>
+    <plurals name="library_never_synced">
+        <item quantity="one">%1$d jogo ainda não foi sincronizado.</item>
+        <item quantity="many">%1$d jogos ainda não foram sincronizados.</item>
+        <item quantity="other">%1$d jogos ainda não foram sincronizados.</item>
+    </plurals>
     <string name="library_add_game">Adicionar jogo</string>
     <string name="library_show_all">Mostrar todos os jogos</string>
     <string name="library_add_first">Adicione seu primeiro jogo</string>
@@ -89,6 +94,7 @@
     <string name="game_profile_own">Saves do jogo</string>
     <string name="game_save_folders">Pastas de saves</string>
     <string name="play_wait_sync_all">Você poderá jogar quando Sincronizar tudo terminar.</string>
+    <string name="sync_needs_cloud">Para sincronizar os saves, conecte primeiro uma conta na nuvem.</string>
     <string name="game_launch">Inicialização</string>
     <string name="game_app_none">Nenhum app Android escolhido</string>
     <string name="game_app">App Android: %1$s</string>
@@ -108,6 +114,7 @@
     <string name="game_choose_app_title">Escolha o app de %1$s</string>
     <string name="game_conflict_title">Os saves mudaram nos dois lados</string>
     <string name="game_conflict_text">Escolha quais saves manter. Os do outro lado são substituídos, e um backup deles é guardado.</string>
+    <string name="conflict_none_here">Não há mais saves neste dispositivo, mas a nuvem ainda os tem. Se a pasta de saves está faltando ou o caminho dela mudou, mantenha os saves da nuvem para restaurá-los. Se você excluir os saves da nuvem, um backup deles é guardado.</string>
     <string name="conflict_this_device">Este dispositivo: %1$s</string>
     <string name="conflict_cloud">Nuvem: %1$s</string>
     <string name="conflict_from">%1$s, de %2$s</string>
@@ -120,6 +127,7 @@
         <item quantity="other">%1$d arquivos, %2$s</item>
     </plurals>
     <string name="action_keep_local">Manter os saves deste dispositivo</string>
+    <string name="action_delete_cloud_saves">Excluir os saves da nuvem</string>
     <string name="action_keep_cloud">Manter os saves da nuvem</string>
     <string name="action_decide_later">Decidir depois</string>
 

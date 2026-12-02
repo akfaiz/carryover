@@ -21,6 +21,8 @@ internal data class LibraryList(
     val counts: Map<LibraryFilter, Int>,
     /** As on the desktop: the filter chips only when there is something to filter for, or one is on. */
     val showFilters: Boolean,
+    /** Games ready to play here that were never synced: nothing is wrong, but their saves are only on this device. */
+    val neverSynced: Int,
 )
 
 internal fun libraryList(games: List<GameView>, emulators: List<EmulatorView>, query: String, filter: LibraryFilter): LibraryList {
@@ -39,6 +41,7 @@ internal fun libraryList(games: List<GameView>, emulators: List<EmulatorView>, q
         shown = shown,
         counts = mapOf(LibraryFilter.All to games.size, LibraryFilter.Ready to ready.size, LibraryFilter.Attention to attention.size),
         showFilters = attention.isNotEmpty() || ready.size < games.size || filter != LibraryFilter.All,
+        neverSynced = games.count { g -> g.id in ready && g.profiles.any { it.canSync && it.status.lastSyncAt.isEmpty() } },
     )
 }
 

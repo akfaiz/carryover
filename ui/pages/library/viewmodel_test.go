@@ -139,7 +139,7 @@ func TestEmptyStates(t *testing.T) {
 	vm.SetQuery("")
 
 	vm.SetFilter(FilterAttention)
-	assert.Equal(t, EmptyNoAttention, vm.Empty(), "every game is set up and synced")
+	assert.Equal(t, EmptyNoAttention, vm.Empty())
 
 	src.games = []services.GameView{{Name: "Not set up"}}
 	vm.SetFilter(FilterReady)
@@ -147,6 +147,11 @@ func TestEmptyStates(t *testing.T) {
 
 	vm.SetQuery("zelda")
 	assert.Equal(t, EmptyNoMatch, vm.Empty(), "a search explains itself first")
+}
+
+func TestNeverSyncedCountsTheReadyGamesWithNoSync(t *testing.T) {
+	vm, _, _ := newVM(game("Never", ""), game("Synced", "2026-01-01T10:00:00Z"), services.GameView{Name: "Not set up"})
+	assert.Equal(t, 1, vm.NeverSynced())
 }
 
 func TestSyncButton(t *testing.T) {

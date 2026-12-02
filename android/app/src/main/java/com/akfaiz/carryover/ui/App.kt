@@ -65,6 +65,7 @@ import com.akfaiz.carryover.ui.backups.BackupsScreen
 import com.akfaiz.carryover.ui.cloud.AddRemoteScreen
 import com.akfaiz.carryover.ui.cloud.CloudScreen
 import com.akfaiz.carryover.ui.components.ConflictSide
+import com.akfaiz.carryover.ui.components.KeepLocalButton
 import com.akfaiz.carryover.ui.components.PromptDialog
 import com.akfaiz.carryover.ui.emulators.EmulatorScreen
 import com.akfaiz.carryover.ui.emulators.EmulatorsScreen
@@ -88,6 +89,7 @@ import com.akfaiz.carryover.ui.settings.SettingsScreen
 import com.akfaiz.carryover.ui.state.AppViewModel
 import com.akfaiz.carryover.ui.state.NewerSide
 import com.akfaiz.carryover.ui.state.UiState
+import com.akfaiz.carryover.ui.state.deletesCloud
 import com.akfaiz.carryover.ui.state.newerSide
 import com.akfaiz.carryover.ui.trash.TrashScreen
 
@@ -175,12 +177,13 @@ fun CarryoverApp(vm: AppViewModel) {
     state.prompts.firstOrNull()?.let { p -> PromptDialog(p) { vm.answer(p, it) } }
 
     state.conflict?.let { c ->
+        val noneHere = deletesCloud(c.plan.local, c.plan.remote)
         AlertDialog(
             onDismissRequest = { vm.resolveConflict(null) },
             title = { Text(stringResource(R.string.prompt_conflict_title, c.name)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text(stringResource(R.string.prompt_conflict_keep))
+                    Text(stringResource(if (noneHere) R.string.conflict_none_here else R.string.prompt_conflict_keep))
                     val newer = newerSide(c.plan.local, c.plan.remote)
                     ConflictSide(R.string.conflict_this_device, c.plan.local, newer == NewerSide.Local, Modifier.padding(top = 12.dp))
                     ConflictSide(R.string.conflict_cloud, c.plan.remote, newer == NewerSide.Cloud, Modifier.padding(top = 8.dp))
@@ -190,7 +193,7 @@ fun CarryoverApp(vm: AppViewModel) {
             // can cut the last one off.
             confirmButton = {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.End) {
-                    AppButton(onClick = { vm.resolveConflict(Resolution.Local) }) { Text(stringResource(R.string.action_keep_local)) }
+                    KeepLocalButton(noneHere) { vm.resolveConflict(Resolution.Local) }
                     AppButton(onClick = { vm.resolveConflict(Resolution.Cloud) }) { Text(stringResource(R.string.action_keep_cloud)) }
                     AppButton(onClick = { vm.resolveConflict(null) }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) {
                         Text(stringResource(R.string.action_decide_later))

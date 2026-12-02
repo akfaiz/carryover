@@ -274,3 +274,15 @@ func TestTileShowsTheWholeNameOfATruncatedTitle(t *testing.T) {
 	assert.True(t, tipShows(long), "the tooltip adds the whole name")
 	assert.False(t, tipShows("Short"), "a name that fits has no tooltip")
 }
+
+// The filter with nothing to show does not claim that games which never synced
+// are synced.
+func TestNothingNeedsAttentionSaysWhatWasNeverSynced(t *testing.T) {
+	h := newHarness(t)
+	addGame(t, h, "Hades")
+	addGame(t, h, "Celeste")
+	page.ShowAttention(h.Shell)
+	h.Open("/")
+	assert.Contains(t, h.Texts(), "Nothing needs attention.")
+	assert.Contains(t, h.Texts(), "2 games have not been synced yet.")
+}

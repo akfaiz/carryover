@@ -36,7 +36,11 @@
     <string name="library_empty_text">Game yang ditambahkan di perangkat Anda yang lain muncul di sini setelah cloud terhubung. Anda juga bisa menambahkannya di sini.</string>
     <string name="library_no_match">Tidak ada game yang cocok.</string>
     <string name="library_none_ready">Belum ada game yang bisa dimainkan di perangkat ini. Atur salah satunya untuk memainkannya di sini.</string>
-    <string name="library_none_attention">Tidak ada yang perlu perhatian: semua game sudah diatur dan disinkronkan.</string>
+    <string name="library_none_attention">Tidak ada yang perlu perhatian.</string>
+    <plurals name="library_never_synced">
+        <item quantity="one">%1$d game belum disinkronkan.</item>
+        <item quantity="other">%1$d game belum disinkronkan.</item>
+    </plurals>
     <string name="library_add_game">Tambah game</string>
     <string name="library_show_all">Tampilkan semua game</string>
     <string name="library_add_first">Tambah game pertama Anda</string>
@@ -86,6 +90,7 @@
     <string name="game_profile_own">Save game</string>
     <string name="game_save_folders">Folder save</string>
     <string name="play_wait_sync_all">Anda bisa bermain setelah Sinkronkan semua selesai.</string>
+    <string name="sync_needs_cloud">Untuk menyinkronkan save, hubungkan akun cloud dulu.</string>
     <string name="game_launch">Peluncuran</string>
     <string name="game_app_none">Belum ada aplikasi Android yang dipilih</string>
     <string name="game_app">Aplikasi Android: %1$s</string>
@@ -105,6 +110,7 @@
     <string name="game_choose_app_title">Pilih aplikasi %1$s</string>
     <string name="game_conflict_title">Save berubah di kedua sisi</string>
     <string name="game_conflict_text">Pilih save mana yang dipertahankan. Save di sisi lain akan diganti, dan cadangannya disimpan.</string>
+    <string name="conflict_none_here">Perangkat ini tidak punya save lagi, tetapi cloud masih menyimpannya. Jika folder save hilang atau path-nya berubah, pilih save cloud untuk memulihkannya. Jika Anda menghapus save di cloud, cadangannya disimpan.</string>
     <string name="conflict_this_device">Perangkat ini: %1$s</string>
     <string name="conflict_cloud">Cloud: %1$s</string>
     <string name="conflict_from">%1$s, dari %2$s</string>
@@ -115,6 +121,7 @@
         <item quantity="other">%1$d file, %2$s</item>
     </plurals>
     <string name="action_keep_local">Pertahankan save di perangkat ini</string>
+    <string name="action_delete_cloud_saves">Hapus save di cloud</string>
     <string name="action_keep_cloud">Pertahankan save di cloud</string>
     <string name="action_decide_later">Putuskan nanti</string>
 

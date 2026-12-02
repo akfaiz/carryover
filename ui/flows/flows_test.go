@@ -123,11 +123,11 @@ func TestAddGameExplainsOnlyThePointedOrFocusedKind(t *testing.T) {
 	h.Settle()
 	assert.False(t, shown(pc))
 
-	// Cancel has the focus as the dialog opens: the D-pad reaches the tiles.
+	// Cancel has the focus as the dialog opens: up from it are the tiles.
 	for _, step := range []struct {
 		press       kit.PadAction
 		shown, gone string
-	}{{kit.PadLeft, emulated, pc}, {kit.PadLeft, pc, emulated}} {
+	}{{kit.PadUp, emulated, pc}, {kit.PadLeft, pc, emulated}} {
 		h.Shell.Navigator().Press(step.press)
 		h.Tester.Frame()
 		h.Settle()
