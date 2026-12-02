@@ -78,7 +78,8 @@ All notable changes to Carryover are listed here. The format follows
 - **Needs attention** no longer says every game is synced when some have never been synced. It now says how many, on
   desktop and Android.
 - In a save conflict where this device has no saves left, the button that would delete the cloud saves now says so and
-  is red. It used to say **Keep this device's saves**. Android now explains this case too, as the desktop did.
+  is red. It used to say **Keep this device's saves**. The warning, now on Android too, says that your other devices
+  also delete their saves the next time they sync. Android no longer says that saves changed on both sides then.
 - On Android, a game that needs an app chosen says **Needs setup** in the library instead of **Not synced**.
 - On Android, the **Add game** button shrinks while you scroll, so it covers less of the game names.
 

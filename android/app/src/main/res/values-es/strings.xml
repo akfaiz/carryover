@@ -80,7 +80,7 @@
     <string name="status_uploading">Subiendo partidas…</string>
     <string name="status_checking">Comprobando las partidas de la nube…</string>
     <string name="status_syncing">Sincronizando…</string>
-    <string name="status_line_conflict">Conflicto: las partidas cambiaron aquí y en la nube</string>
+    <string name="status_line_conflict">Conflicto: elige qué partidas conservar</string>
     <string name="status_line_error">Error de sincronización: %1$s</string>
     <string name="status_line_changed">Sin subir: cambió en este dispositivo desde la última sincronización</string>
     <string name="status_line_synced">Sincronizado %1$s</string>
@@ -114,7 +114,9 @@
     <string name="game_choose_app_title">Elegir la app de %1$s</string>
     <string name="game_conflict_title">Las partidas cambiaron en ambos lados</string>
     <string name="game_conflict_text">Elige qué partidas conservar. Las del otro lado se reemplazan, y se guarda una copia de ellas.</string>
-    <string name="conflict_none_here">Ya no hay partidas en este dispositivo, pero la nube aún las tiene. Si falta la carpeta de partidas o cambió su ruta, conserva las partidas de la nube para restaurarlas. Si eliminas las partidas de la nube, se guarda una copia de ellas.</string>
+    <string name="game_conflict_none_title">No hay partidas en este dispositivo</string>
+    <string name="prompt_conflict_none_title">%1$s: no hay partidas en este dispositivo</string>
+    <string name="conflict_none_here">Ya no hay partidas en este dispositivo, pero la nube aún las tiene. Si falta la carpeta de partidas o cambió su ruta, conserva las partidas de la nube para restaurarlas. Si eliminas las partidas de la nube, tus otros dispositivos también eliminarán las suyas la próxima vez que sincronicen. Se guarda una copia de las partidas de la nube.</string>
     <string name="conflict_this_device">Este dispositivo: %1$s</string>
     <string name="conflict_cloud">Nube: %1$s</string>
     <string name="conflict_from">%1$s, de %2$s</string>

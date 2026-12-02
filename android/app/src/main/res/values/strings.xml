@@ -84,7 +84,7 @@
     <string name="status_uploading">Uploading saves…</string>
     <string name="status_checking">Checking cloud saves…</string>
     <string name="status_syncing">Syncing…</string>
-    <string name="status_line_conflict">Conflict: saves changed here and in the cloud</string>
+    <string name="status_line_conflict">Conflict: choose which saves to keep</string>
     <string name="status_line_error">Sync error: %1$s</string>
     <string name="status_line_changed">Not uploaded: changed on this device since the last sync</string>
     <string name="status_line_synced">Synced %1$s</string>
@@ -118,7 +118,9 @@
     <string name="game_choose_app_title">Choose %1$s\'s app</string>
     <string name="game_conflict_title">Saves changed on both sides</string>
     <string name="game_conflict_text">Choose which saves to keep. The other side\'s are replaced, and a backup of them is kept.</string>
-    <string name="conflict_none_here">There are no saves on this device any more, but the cloud still has them. If the save folder is missing or its path changed, keep the cloud saves to restore them. Deleting the cloud saves keeps a backup of them.</string>
+    <string name="game_conflict_none_title">No saves on this device</string>
+    <string name="prompt_conflict_none_title">%1$s: no saves on this device</string>
+    <string name="conflict_none_here">There are no saves on this device any more, but the cloud still has them. If the save folder is missing or its path changed, keep the cloud saves to restore them. If you delete the cloud saves, your other devices also delete theirs the next time they sync. A backup of the cloud saves is kept.</string>
     <string name="conflict_this_device">This device: %1$s</string>
     <string name="conflict_cloud">Cloud: %1$s</string>
     <string name="conflict_from">%1$s, from %2$s</string>
