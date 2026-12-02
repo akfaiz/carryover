@@ -7,26 +7,25 @@ All notable changes to Carryover are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-02
+
 ### Added
 
-- The desktop app shows how many games have a save conflict or a failed sync as a number on its taskbar button
-  (Windows), Dock icon (macOS) or launcher entry (Linux, where the dock supports it), so you see it while a game is
-  in front.
+- The desktop app shows how many games have a save conflict or a failed sync as a number on its taskbar button,
+  Dock icon or launcher entry, so you see it while a game is in front.
 - On the desktop library, hovering a game's name shows it in full when it is too long for the tile.
 
 ### Changed
 
-- The desktop app moved to MyGo 0.11. A crash of the desktop app is still written to the log file
-  (`carryover.log`) that you attach to bug reports.
+- The desktop app moved to MyGo 0.11.
 - The desktop app now calls a connection to your cloud a **cloud account**, as the Android app does, instead of a
   "remote".
 - On the desktop Cloud page, deleting an account moved into its row's **⋯** menu, so a red button no longer sits on
   every row.
 - Adding a cloud account on desktop shows readable field names, such as **Host**, with the explanation under them,
   instead of "host * — SSH host to connect to.".
-- In the desktop's dark theme, text on blue buttons is now dark, as on Android, so it is easier to read. In the light
-  theme, on desktop and Android, the green, orange and red status colors and the gray text are darker, and on desktop
-  so is blue text.
+- Text is easier to read: on desktop, text on blue buttons is dark in the dark theme, as on Android, and in the light
+  theme the status colors and gray text (and on desktop blue text) are darker.
 - On the desktop, a game without a cover now shows its initials on a color of its own, the same as on Android, instead
   of a gray box with one letter.
 - On the desktop, long folder paths are cut in the middle, so you still see the folder's name, and hovering one shows
@@ -43,10 +42,8 @@ All notable changes to Carryover are listed here. The format follows
 
 - On Windows and macOS, the click that brings Carryover back to the front from behind a game only activates the
   window, so it no longer also presses **Play** or **Sync** under the pointer.
-- The desktop app now follows your system's larger text size (Windows and Linux) and high contrast setting. Larger
-  text grows the whole window's content, as far as the window's size allows: a maximized 1080p window grows up to
-  about 170%, one at the smallest size not at all. The session window opened from Steam
-  follows only in full screen.
+- The desktop app now follows your system's larger text size (Windows and Linux) and high contrast setting, as far as
+  the window's size allows. The session window opened from Steam follows only in full screen.
 - On Android, settings explanations are no longer cut off with large system text.
 - On Android, the library shows fewer, wider covers with large system text, so game names and statuses are no
   longer cut to a few letters.
@@ -63,23 +60,20 @@ All notable changes to Carryover are listed here. The format follows
   synced first. It used to say only that your saves upload when you leave, and the offline message was hidden behind
   the game.
 - On Android, backups are listed with their date and time. Several could all read "just now".
-- On Android with a D-pad or controller, every button now shows a clear focus ring. In dialogs that replace or delete
-  something, the selection starts on **Cancel** or **Decide later**. Before, one press down and confirm in a save
-  conflict could replace the cloud saves, with almost nothing showing which button was selected.
-- With a controller, you can now see which button is selected when it is a blue one, such as **Keep cloud saves** in
-  a save conflict. The selection ring was the same blue as the button; it is now white, or near black in the light
-  theme.
+- With a D-pad or controller, you can now see which button is selected. On Android every button shows a clear focus
+  ring, and on desktop the ring on a blue button, such as **Keep cloud saves**, is white (near black in the light
+  theme) instead of the same blue. On Android, dialogs that replace or delete something start on **Cancel** or
+  **Decide later**; before, one press down and confirm in a save conflict could replace the cloud saves.
 - The window Steam opens no longer shows **Upload saves** as done when your saves weren't uploaded (you were offline,
   cancelled the upload or left a conflict open). It marks that step with a warning and stays open long enough to read
-  why. A session cancelled before the game started no longer ends with a success tick.
+  why.
 - Keeping this device's saves in a conflict now always backs up the cloud saves they replace, also with cloud backups
-  off (the last 5 per game). Before, the conflict dialog said the other version was backed up, but with backups off
-  (the default) it wasn't. That choice takes a little longer, as the cloud saves are downloaded first.
-- **Needs attention** no longer says every game is synced when some have never been synced. It now says how many, on
-  desktop and Android.
+  off (the last 5 per game). Before, the dialog said the other version was backed up, but with backups off (the
+  default) it wasn't. This takes a little longer, as the cloud saves are downloaded first.
+- **Needs attention** no longer says every game is synced when some have never been synced. It now says how many.
 - In a save conflict where this device has no saves left, the button that would delete the cloud saves now says so and
-  is red. It used to say **Keep this device's saves**. The warning, now on Android too, says that your other devices
-  also delete their saves the next time they sync. Android no longer says that saves changed on both sides then.
+  is red, instead of **Keep this device's saves**. The warning, now on Android too, says that your other devices also
+  delete their saves the next time they sync.
 - On Android, a game that needs an app chosen says **Needs setup** in the library instead of **Not synced**.
 - On Android, the **Add game** button shrinks while you scroll, so it covers less of the game names.
 
@@ -87,24 +81,21 @@ All notable changes to Carryover are listed here. The format follows
 
 ### Added
 
-- Animations on the desktop. Pages, covers, dialogs, lists and notifications fade or slide in, the sidebar's marker
-  moves to the page you open, and rows slide into place when you delete or restore something. With a controller, the
-  focus ring fades from one button to the next and the game you're on in the library grows slightly. If your system
-  asks apps for less motion, Carryover only fades.
+- Animations on the desktop. Pages, covers, dialogs, lists and notifications fade or slide in, and the sidebar's
+  marker moves to the page you open. With a controller, the focus ring fades from one button to the next. If your
+  system asks apps for less motion, Carryover only fades.
 - Comparing a game's saves with the cloud, and the save conflict dialog, now also show how much space the compressed
   saves take in the cloud.
 - Animations on Android. A game's cover flies from the library to the game's page and back, pages slide forward and
-  back, library tiles move into place when you search or filter, and the play button, status badges, folding cards,
-  deleted rows and progress bars change smoothly. With a controller, the focus ring fades and the focused game grows
-  slightly. Turning animations off in Android turns these off too.
+  back, and library tiles, badges, cards and progress bars change smoothly. Turning animations off in Android turns
+  these off too.
 
 ### Changed
 
 - Cloud saves are stored compressed, each save file on its own, so they take less space and upload faster: on real
   saves from 6% (already compressed by the game) to over 99%. A sync still uploads only the files that changed.
-  Each game's cloud folder is uploaded once in full the next time its saves change. That upload ends by removing
-  the old cloud files, which can take a few minutes for a game with many files. Carryover counts them down, and if
-  you cancel then, your saves are already uploaded and the next upload removes the rest.
+  Each game's cloud folder is uploaded once in full the next time its saves change, and the old cloud files are
+  then removed, which can take a few minutes for a game with many files.
   **Update all your devices to 0.7.0 or later.** Version 0.6.0 and older can't download compressed saves and show a
   sync error; the save files on that device are not changed. Don't keep retrying there: each try, including starting
   the game, makes another backup and deletes the oldest ones (cloud backups if they are on, otherwise the copies
@@ -124,9 +115,8 @@ All notable changes to Carryover are listed here. The format follows
 - On the desktop, short button labels could be cut off for no reason, such as "Dark" showing as "Da…" under
   Settings → Appearance.
 - On Android, a game's cover or background changed while its page was open now shows right away.
-- In the "how to play" prompt, the last played choice no longer looks focused after you move to another one: it now
-  has a tinted background, and only the focused choice has a blue outline. Once the countdown stops, the text no
-  longer says that choice will start by itself.
+- In the "how to play" prompt, the last played choice no longer looks focused after you move to another one, and the
+  text no longer says it will start by itself once the countdown stops.
 - The window that opens when you start a game from Steam hides the game's name and sync steps while a question is
   on screen, instead of showing them half covered by it.
 - A sync that kept failing could delete your older backups, or the copies of your saves kept on this device: each
@@ -168,9 +158,8 @@ All notable changes to Carryover are listed here. The format follows
 - A save suggestion no longer goes into a save location another device uses for other files, and no longer changes
   that location's file filters (on the desktop and Android). Before, one kind of save could be synced into the folder
   of another, for example a PSP game's save states into its in-game saves. A suggestion now fills the location whose
-  folder has the same name on your other devices; if none matches, you choose. Filling in by itself no longer adds
-  locations to a game another device has set up. If you set a game up with suggestions on a second device, check each
-  location's folder and filters.
+  folder has the same name on your other devices; if none matches, you choose. If you set a game up with suggestions
+  on a second device, check each location's folder and filters.
 
 ## [0.6.0] - 2026-11-27
 
@@ -193,19 +182,15 @@ All notable changes to Carryover are listed here. The format follows
   the macOS zip, 38 MB for the Windows exe), and building needs no C compiler or GUI libraries. Linux needs GTK 3,
   which the Steam Deck has. Full screen and the library's filter and sort order reset to their defaults once.
 - Every page has a new look: an icon sidebar, flat buttons with icons, consistent cards, lists and text sizes, and a
-  Back button above the page title. Drop-downs work the same with a mouse, keyboard or controller (A opens, the
-  D-pad moves, A picks, B closes).
+  Back button above the page title. Drop-downs work the same with a mouse, keyboard or controller.
 - The Android app matches the desktop's new look and status names (Conflict is now red). Problems are highlighted,
-  empty pages have a button to add what's missing, and the app's background follows your theme from the start.
+  and empty pages have a button to add what's missing.
 - The game page has artwork behind its header and a bigger Play button. Problems (missing setup, an error, saves
   changed outside Carryover) appear once, in a highlighted box.
 - On the game page, a game not set up on this device shows **Set up saves for this device** instead of buttons you
   can't use yet. Save locations show their include and exclude filters, and an **Other devices** card lists the save
   paths on your other devices (for emulated games, those of the selected emulator).
-- The library's search box has a search icon and a clear button, **Needs attention** is highlighted when a game
-  needs it, and Play buttons stay aligned when a game name takes two lines.
-- The library grid fills the window: covers grow with it (never smaller than before), and a column is added when it
-  fits.
+- The library's search box has a search icon and a clear button, and the library grid fills the window.
 - Settings has new **Backups** and **Library sharing** cards. Each switch has a short description, with longer
   explanations under **More**.
 - An emulator's **Remove from this device** and **Delete** are in its **⋯** menu. An empty library, emulator list,
@@ -219,8 +204,7 @@ All notable changes to Carryover are listed here. The format follows
 - The main window remembers its position, size and maximized state. Full screen still depends on how Carryover was
   started.
 - On the desktop, emulators that exist only on Android, such as Lemon, are marked **Android only**. They can't be
-  set up or added to a game there, and don't make a game need setup. The Android app records which platforms Lemon
-  runs on; a Lemon set up before this version is recognized by its name.
+  set up or added to a game there, and don't make a game need setup.
 - Icon-only buttons show a tooltip with their name on hover or keyboard focus.
 - Game covers use less memory.
 - The macOS program inside the app bundle is now named `Carryover`.
@@ -298,17 +282,16 @@ All notable changes to Carryover are listed here. The format follows
     report.
 - Lutris games on Linux (native and Flatpak Lutris). "Add a game → From Lutris" lists the games Lutris has
   installed and opens the editor pre-filled; a new "Lutris" launch mode starts the game through Lutris, so it keeps
-  Lutris's runner and Wine prefix, waits for the game to exit, then syncs. Picking a game's executable that Lutris
-  knows switches to it automatically, and a Steam shortcut for such a game keeps running it through Lutris.
+  Lutris's runner and Wine prefix, waits for the game to exit, then syncs. A Steam shortcut for such a game keeps
+  running it through Lutris.
 - "Add a game → From Heroic" (Linux and Windows) lists the GOG, Epic, Amazon and hand-added games Heroic has
   installed and opens the editor pre-filled with the Heroic launch mode and, where the store says which one it is,
   the game's executable.
 - Save suggestions for a Lutris game cover the Wine prefix Lutris actually runs it in (the one set in the game's
   options, or else the one Lutris finds above its executable), even when Lutris names the game differently.
 - Emulators installed with Flatpak (Linux): the emulator form offers the ones installed on the device. Choosing one
-  sets the executable to its Flatpak launcher and fills in the name, type, usual arguments and its data folder,
-  which a Flatpak keeps in `~/.var/app/<id>` rather than the usual place. A Flatpak launcher picked with "Browse…",
-  or `flatpak run <id>` as the command, is recognised too.
+  fills in its Flatpak launcher, name, type, usual arguments and its data folder in `~/.var/app/<id>`. A Flatpak
+  launcher picked with "Browse…", or `flatpak run <id>` as the command, is recognised too.
 
 ### Changed
 
@@ -381,13 +364,13 @@ All notable changes to Carryover are listed here. The format follows
   current user without admin rights, adds a Start menu entry (and optionally a desktop shortcut) and an uninstaller,
   and upgrades in place so Steam shortcuts keep working. Settings and saves are kept on uninstall.
 - The whole app works with a gamepad, for Carryover added to Steam as a non-Steam game and used in Steam Deck Game
-  Mode or Big Picture (started by hand on a desktop, Steam's Desktop Layout keeps the controller). The D-pad or left stick moves to the control on screen in that direction (scrolling it into
-  view) and rings it, A presses it, B closes the dialog or goes back, LB/RB switch sections (or a dialog's tabs), X searches, Y
-  syncs and the right stick scrolls. On the Deck, text fields open Steam's on-screen keyboard; on Windows, Steam's
-  own Steam/Xbox button + X does. The file and folder pickers can be used too, and a bar shows the buttons while a
-  controller is connected. Dialogs start on the answer that changes nothing, and a game's page on Back. Started from Big Picture, Carryover
-  opens full screen; the View button (or F11) switches it, and Carryover remembers the choice. Exit in the sidebar
-  quits where the window's close button can't be reached.
+  Mode or Big Picture (started by hand on a desktop, Steam's Desktop Layout keeps the controller). The D-pad or left
+  stick moves to the control in that direction, A presses it, B closes the dialog or goes back, LB/RB switch sections
+  (or a dialog's tabs), X searches, Y syncs and the right stick scrolls. On the Deck, text fields open Steam's
+  on-screen keyboard; on Windows, Steam's own Steam/Xbox button + X does. The file and folder pickers can be used too,
+  and a bar shows the buttons while a controller is connected. Dialogs start on the answer that changes nothing, and
+  a game's page on Back. Started from Big Picture, Carryover opens full screen; the View button (or F11) switches it,
+  and Carryover remembers the choice. Exit in the sidebar quits where the window's close button can't be reached.
 - "Add Carryover to Steam" in Settings adds Carryover itself to Steam as a non-Steam game, with its own icon,
   cover, wide cover, background and logo, so it can be opened from Steam Deck Game Mode.
 
@@ -396,19 +379,13 @@ All notable changes to Carryover are listed here. The format follows
 - A tidier library: the sort menu sits next to the search field, the games are spaced further apart, and long
   names get a second line instead of being cut off. Play on each game is tinted rather than solid blue.
 - A game's page fits more on screen: a smaller cover, Back on its own row, and the emulator switch above both
-  columns, so they start level. Save folders show on one line, shortened in the middle when they don't fit, in
-  plain text instead of three blue lines. The sync state of the chosen emulator is only repeated when it differs
-  from the game's, and other devices without save folders to list are named in one line instead of a card.
+  columns. Save folders show on one line, shortened in the middle when they don't fit.
 - A clearer game editor: each emulator is set up in a panel of its own, with its save locations under a heading
-  with Suggest and Add. Steam artwork previews keep the image's proportions instead of showing a cropped strip,
-  and on a wide window the page stops growing, with Save under the form. Removing an emulator ("Remove") and a
-  save location (trash button) are tinted red rather than solid, the "{ }" button is now "Tokens", the grey key
-  next to each save location's name is gone, the expanded path under a field fits on one line, and "How do you
-  play it?" is a row of evenly spaced buttons. An emulator with no other emulator to share saves with no longer
-  leaves an empty line.
-- Every drop-down menu has a border like the text fields; badges start with a capital letter ("Synced"); times
-  read "5m ago" and "5h ago"; Remove in the Steam card is tinted red; "More" under an explanation sits below the
-  text; and page titles line up with the content under them.
+  with Suggest and Add. Steam artwork previews keep the image's proportions, and on a wide window the page stops
+  growing, with Save under the form. The "{ }" button is now "Tokens", and "How do you play it?" is a row of evenly
+  spaced buttons.
+- Smaller polish: drop-down menus have a border like the text fields, badges start with a capital letter
+  ("Synced"), times read "5m ago", and page titles line up with the content under them.
 
 ## [0.2.1] - 2026-11-15
 
@@ -472,9 +449,9 @@ All notable changes to Carryover are listed here. The format follows
 - A Language setting (Settings → Appearance) with English and Bahasa Indonesia; "System" follows the system
   language as before. A change applies after a restart.
 - The log explains more when you report a bug: a crash writes its cause, every sync records what it decided and
-  why, every play session records its launch, exit code and play time, errors you saw are logged, and each line
-  names the process that wrote it. A large log is kept as `carryover.1.log` at the next start instead of being
-  emptied. Settings → About has an "Open logs folder" button, and `CARRYOVER_DEBUG=1` adds every cloud transfer.
+  why, every play session records its launch, exit code and play time, and errors you saw are logged. A large log is
+  kept as `carryover.1.log` instead of being emptied. Settings → About has an "Open logs folder" button, and
+  `CARRYOVER_DEBUG=1` adds every cloud transfer.
 - On Windows, a startup error (for example, an unreadable settings file) is shown in a message box instead of
   Carryover silently not opening.
 - The AppImage and the tarball carry AppStream metadata, so software centers and AppImage tools show a
@@ -493,8 +470,7 @@ All notable changes to Carryover are listed here. The format follows
   note; the Save button is gone, except the SteamGridDB API key's. Settings moved to the bottom of the sidebar, next
   to Trash.
 - Every deletion (game, emulator, backup, remote, trash item) uses the same confirmation dialog, and restoring a
-  backup asks first. Error messages stay until you click them away. Backups of a game load by themselves, and busy
-  actions show a progress bar in the card they belong to.
+  backup asks first. Error messages stay until you click them away.
 - The Linux menu entry is now `com.akfaiz.carryover.desktop`, named after the app ID (see "Upgrading from 0.1.0").
 
 ### Fixed
@@ -566,7 +542,8 @@ First stable release.
   `carryover-0.1.0-windows-amd64.exe`). Rename the AppImage to `carryover.AppImage` so Steam shortcuts survive
   updates. The README explains how to download, install, verify and update each release file.
 
-[Unreleased]: https://github.com/akfaiz/carryover/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/akfaiz/carryover/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/akfaiz/carryover/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/akfaiz/carryover/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/akfaiz/carryover/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/akfaiz/carryover/compare/v0.5.1...v0.6.0
