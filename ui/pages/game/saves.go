@@ -154,7 +154,11 @@ func (p *Page) plan(c *ui.Context, prof string, pl *services.PlanView, resolvabl
 		onKeep = func(resolution string) { p.doSync(prof, resolution) }
 	}
 	ui.Column(c).Gap(8).Children(func() {
-		ui.Text(c, planText(pl.Action)).Bold()
+		if resolvable && components.DeletesCloud(pl.Local, pl.Remote) {
+			ui.Text(c, components.NoSavesHere()).Wrap()
+		} else {
+			ui.Text(c, planText(pl.Action)).Bold()
+		}
 		components.SaveSides(c, p.u.Navigator(), "plan:"+prof, pl.Local, pl.Remote, pl.HasRemote, onKeep)
 	})
 }

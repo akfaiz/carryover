@@ -37,7 +37,12 @@
     <string name="library_empty_text">Los juegos añadidos en tus otros dispositivos aparecen aquí cuando la nube está conectada. También puedes añadir uno aquí.</string>
     <string name="library_no_match">Ningún juego coincide.</string>
     <string name="library_none_ready">Todavía no se puede jugar a ningún juego en este dispositivo. Configura uno para jugarlo aquí.</string>
-    <string name="library_none_attention">Nada requiere atención: todos los juegos están configurados y sincronizados.</string>
+    <string name="library_none_attention">Nada requiere atención.</string>
+    <plurals name="library_never_synced">
+        <item quantity="one">%1$d juego aún no se ha sincronizado.</item>
+        <item quantity="many">%1$d juegos aún no se han sincronizado.</item>
+        <item quantity="other">%1$d juegos aún no se han sincronizado.</item>
+    </plurals>
     <string name="library_add_game">Añadir juego</string>
     <string name="library_show_all">Mostrar todos los juegos</string>
     <string name="library_add_first">Añade tu primer juego</string>
@@ -89,6 +94,7 @@
     <string name="game_profile_own">Partidas del juego</string>
     <string name="game_save_folders">Carpetas de partidas</string>
     <string name="play_wait_sync_all">Podrás jugar cuando termine Sincronizar todo.</string>
+    <string name="sync_needs_cloud">Para sincronizar las partidas, conecta primero una cuenta en la nube.</string>
     <string name="game_launch">Inicio</string>
     <string name="game_app_none">No se ha elegido ninguna app de Android</string>
     <string name="game_app">App de Android: %1$s</string>
@@ -108,6 +114,7 @@
     <string name="game_choose_app_title">Elegir la app de %1$s</string>
     <string name="game_conflict_title">Las partidas cambiaron en ambos lados</string>
     <string name="game_conflict_text">Elige qué partidas conservar. Las del otro lado se reemplazan, y se guarda una copia de ellas.</string>
+    <string name="conflict_none_here">Ya no hay partidas en este dispositivo, pero la nube aún las tiene. Si falta la carpeta de partidas o cambió su ruta, conserva las partidas de la nube para restaurarlas. Si eliminas las partidas de la nube, se guarda una copia de ellas.</string>
     <string name="conflict_this_device">Este dispositivo: %1$s</string>
     <string name="conflict_cloud">Nube: %1$s</string>
     <string name="conflict_from">%1$s, de %2$s</string>
@@ -120,6 +127,7 @@
         <item quantity="other">%1$d archivos, %2$s</item>
     </plurals>
     <string name="action_keep_local">Conservar las partidas de este dispositivo</string>
+    <string name="action_delete_cloud_saves">Eliminar las partidas de la nube</string>
     <string name="action_keep_cloud">Conservar las partidas de la nube</string>
     <string name="action_decide_later">Decidir más tarde</string>
 

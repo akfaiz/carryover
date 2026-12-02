@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -48,8 +49,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -105,6 +108,8 @@ fun LibraryScreen(state: UiState, vm: AppViewModel, nav: Nav) {
     val ending = state.ending
     val badges = state.games.associate { it.id to badgeOf(it, state, ending) }
     val list = libraryList(state.games, state.emulators, query, filter)
+    val grid = rememberLazyGridState()
+    val atTop by remember { derivedStateOf { !grid.canScrollBackward } }
 
     Scaffold(
         contentWindowInsets = LocalPageInsets.current,
@@ -127,8 +132,10 @@ fun LibraryScreen(state: UiState, vm: AppViewModel, nav: Nav) {
             // With no games the empty page has the button already.
             if (!state.loaded || state.games.isNotEmpty()) ExtendedFloatingActionButton(
                 onClick = { nav.go(Screen.AddGame) },
-                icon = { Icon(Icons.Outlined.Add, contentDescription = null) },
+                icon = { Icon(Icons.Outlined.Add, contentDescription = if (atTop) null else stringResource(R.string.library_add_game)) },
                 text = { Text(stringResource(R.string.library_add_game)) },
+                // Only its icon while the list is scrolled down: the label would hide a game's name.
+                expanded = atTop,
             )
         },
     ) { padding ->
@@ -141,6 +148,7 @@ fun LibraryScreen(state: UiState, vm: AppViewModel, nav: Nav) {
             LazyVerticalGrid(
                 // Three covers across a phone, more on wider screens, fewer with large text.
                 columns = GridCells.Adaptive(minSize = tileMinWidth(LocalDensity.current.fontScale).dp),
+                state = grid,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -209,6 +217,9 @@ fun LibraryScreen(state: UiState, vm: AppViewModel, nav: Nav) {
                                     },
                                 ),
                             )
+                            if (query.isBlank() && filter == LibraryFilter.Attention && list.neverSynced > 0) {
+                                Hint(pluralStringResource(R.plurals.library_never_synced, list.neverSynced, list.neverSynced))
+                            }
                             if (query.isNotBlank()) {
                                 AppButton(onClick = { query = "" }, kind = BtnKind.Secondary) { Text(stringResource(R.string.library_clear_search)) }
                             } else {

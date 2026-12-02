@@ -202,6 +202,30 @@ func TestSaveSidesMarkTheNewerAndKeepOne(t *testing.T) {
 	assert.NotContains(t, h.Texts(), "Keep cloud saves")
 }
 
+// Keeping a side with no saves deletes the other's: the button says so. The two
+// buttons stay on one line whatever is above them.
+func TestSaveSidesSayThatKeepingNoSavesDeletesTheCloud(t *testing.T) {
+	h, p := harness(t)
+	var kept []string
+	local := syncer.Summary{Files: 2, Bytes: 10, Newest: time.Now()}
+	cloud := syncer.Summary{Files: 2, Bytes: 10, Newest: time.Now(), DeviceName: "Deck"}
+	p.draw = func(c *ui.Context) {
+		components.SaveSides(c, h.Shell.Navigator(), "t", local, cloud, true, func(side string) { kept = append(kept, side) })
+	}
+	h.Settle()
+	a, ok := h.Tester.Find("Keep this device's saves")
+	require.True(t, ok)
+	b, ok := h.Tester.Find("Keep cloud saves")
+	require.True(t, ok)
+	assert.InDelta(t, a.Y, b.Y, 0.5)
+
+	local = syncer.Summary{}
+	h.Settle()
+	assert.NotContains(t, h.Texts(), "Keep this device's saves")
+	h.Click("Delete the cloud saves")
+	assert.Equal(t, []string{"local"}, kept)
+}
+
 func TestPathInputTypesInsertsAndPreviews(t *testing.T) {
 	h, p := harness(t)
 	var changes []string

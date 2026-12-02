@@ -151,7 +151,7 @@ func (p *Page) location(c *ui.Context) {
 			})
 		})
 		ui.Row(c).Gap(kit.S2).Children(func() {
-			p.btn(c, "use", kit.BtnPrimary, nil, i18n.L("Use this location"), vm.SaveTarget)
+			kit.Btn(c, nav, [2]any{"cloud", "use"}, kit.BtnPrimary, nil, i18n.L("Use this location"), vm.SaveTarget, kit.BtnDisabled(!vm.TargetChanged()))
 			p.test.Button(c, nav, "cloud")
 		})
 		p.test.Result(c)
@@ -160,23 +160,32 @@ func (p *Page) location(c *ui.Context) {
 
 func (p *Page) remotes(c *ui.Context) {
 	u, vm := p.u, p.vm
-	actions := func() {
+	imports := func() {
 		if vm.DefaultConfig() != "" {
 			p.btn(c, "import-default", kit.BtnSecondary, kit.IconDownload, i18n.L("Import from rclone"), func() { vm.ImportConf(vm.DefaultConfig()) })
 		}
 		p.btn(c, "import-file", kit.BtnSecondary, kit.IconFolderOpen, i18n.L("Import rclone.conf…"), p.pickConf)
-		p.btn(c, "add", kit.BtnPrimary, kit.IconPlus, i18n.L("Add cloud account"), p.addRemote)
+	}
+	add := func(kind kit.BtnKind) {
+		p.btn(c, "add", kind, kit.IconPlus, i18n.L("Add cloud account"), p.addRemote)
 	}
 	if len(vm.Remotes()) == 0 {
 		// The first step of the setup: one empty state with every way to start.
 		p.reflow.Box(kit.Card(c.Key("cloud-no-remotes"), "", func() {
 			kit.EmptyState(c, kit.IconCloud, i18n.L("No cloud accounts yet"),
-				i18n.L("Add one (Google Drive, Dropbox, OneDrive, WebDAV/Nextcloud, SFTP or SMB) or import your existing rclone config."), actions)
+				i18n.L("Add one (Google Drive, Dropbox, OneDrive, WebDAV/Nextcloud, SFTP or SMB) or import your existing rclone config."), func() {
+					add(kit.BtnPrimary)
+					imports()
+				})
 		}))
 		return
 	}
 	p.reflow.Box(kit.Card(c.Key("cloud-remotes"), "", func() {
-		kit.CardHead(c, i18n.L("Cloud accounts"), actions)
+		// With an account, the page's main button is "Use this location".
+		kit.CardHead(c, i18n.L("Cloud accounts"), func() {
+			imports()
+			add(kit.BtnSecondary)
+		})
 		for i, r := range vm.Remotes() {
 			p.remoteRow(c, i == 0, r, vm.IsActive(r.Name), func() {
 				msg := i18n.L("Delete the cloud account “{{.Name}}” from Carryover? The files in your cloud are not touched.", map[string]any{"Name": r.Name})

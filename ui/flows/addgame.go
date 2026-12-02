@@ -56,12 +56,12 @@ func showAddGame(u env.Env, l services.Launchers) {
 	}
 	tiles = append(tiles,
 		addTile{i18n.L("PC game"), kit.IconComputer, pc, func() { u.Navigate("/new") }},
-		addTile{i18n.L("Emulated game"), kit.IconPlay,
+		addTile{i18n.L("Emulated game"), kit.IconGamepad,
 			i18n.L("Emulated game: a game file you play through an emulator such as Eden or Ryujinx."),
 			func() { u.Navigate("/new/emulator") }})
 	d = u.Dialogs().Show(&kit.Dialog{
 		Title: i18n.L("Add a game"),
-		Width: float32(len(tiles))*(kit.ChoiceTileSize+16) + 80,
+		Width: kit.ChoiceGridWidth(len(tiles)) + 2*kit.S6, // the tiles and the dialog's padding
 		Body: func(c *ui.Context, nav *kit.Navigator) {
 			hovered, focused := -1, -1
 			kit.ChoiceGrid(c, d.ContentWidth(c), len(tiles), func(i int) {

@@ -43,7 +43,11 @@
     <string name="library_empty_text">Games added on your other devices appear here once the cloud is connected. You can also add one here.</string>
     <string name="library_no_match">No games match.</string>
     <string name="library_none_ready">No game can be played on this device yet. Set one up to play it here.</string>
-    <string name="library_none_attention">Nothing needs attention: every game is set up and synced.</string>
+    <string name="library_none_attention">Nothing needs attention.</string>
+    <plurals name="library_never_synced">
+        <item quantity="one">%1$d game has not been synced yet.</item>
+        <item quantity="other">%1$d games have not been synced yet.</item>
+    </plurals>
     <string name="library_add_game">Add game</string>
     <string name="library_show_all">Show all games</string>
     <string name="library_add_first">Add your first game</string>
@@ -94,6 +98,7 @@
     <string name="game_profile_own">Game saves</string>
     <string name="game_save_folders">Save folders</string>
     <string name="play_wait_sync_all">You can play once Sync all finishes.</string>
+    <string name="sync_needs_cloud">To sync saves, connect a cloud account first.</string>
     <string name="game_launch">Launch</string>
     <string name="game_app_none">No Android app chosen</string>
     <string name="game_app">Android app: %1$s</string>
@@ -113,6 +118,7 @@
     <string name="game_choose_app_title">Choose %1$s\'s app</string>
     <string name="game_conflict_title">Saves changed on both sides</string>
     <string name="game_conflict_text">Choose which saves to keep. The other side\'s are replaced, and a backup of them is kept.</string>
+    <string name="conflict_none_here">There are no saves on this device any more, but the cloud still has them. If the save folder is missing or its path changed, keep the cloud saves to restore them. Deleting the cloud saves keeps a backup of them.</string>
     <string name="conflict_this_device">This device: %1$s</string>
     <string name="conflict_cloud">Cloud: %1$s</string>
     <string name="conflict_from">%1$s, from %2$s</string>
@@ -124,6 +130,7 @@
         <item quantity="other">%1$d files, %2$s</item>
     </plurals>
     <string name="action_keep_local">Keep this device\'s saves</string>
+    <string name="action_delete_cloud_saves">Delete the cloud saves</string>
     <string name="action_keep_cloud">Keep the cloud saves</string>
     <string name="action_decide_later">Decide later</string>
 

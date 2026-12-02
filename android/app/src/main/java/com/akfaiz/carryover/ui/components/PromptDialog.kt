@@ -23,18 +23,28 @@ import com.akfaiz.carryover.ui.kit.AppButton
 import com.akfaiz.carryover.ui.kit.BtnKind
 import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.state.NewerSide
+import com.akfaiz.carryover.ui.state.deletesCloud
 import com.akfaiz.carryover.ui.state.newerSide
 
 /** A question from a play session (before or after playing); the session waits for the answer. */
 @Composable
 fun PromptDialog(p: Prompt, onAnswer: (String) -> Unit) {
+    val noneHere = p.conflict?.let { deletesCloud(it.local, it.remote) } ?: false
     when (p.kind) {
         PromptKind.Conflict -> AlertDialog(
             onDismissRequest = {},
             title = { Text(stringResource(R.string.prompt_conflict_title, p.gameName)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text(stringResource(if (p.beforePlay) R.string.prompt_conflict_play else R.string.prompt_conflict_keep))
+                    Text(
+                        stringResource(
+                            when {
+                                noneHere -> R.string.conflict_none_here
+                                p.beforePlay -> R.string.prompt_conflict_play
+                                else -> R.string.prompt_conflict_keep
+                            },
+                        ),
+                    )
                     p.conflict?.let {
                         val newer = newerSide(it.local, it.remote)
                         ConflictSide(R.string.conflict_this_device, it.local, newer == NewerSide.Local, Modifier.padding(top = 12.dp))
@@ -44,7 +54,7 @@ fun PromptDialog(p: Prompt, onAnswer: (String) -> Unit) {
             },
             confirmButton = {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.End) {
-                    AppButton(onClick = { onAnswer(Answer.Local.wire) }) { Text(stringResource(R.string.action_keep_local)) }
+                    KeepLocalButton(noneHere) { onAnswer(Answer.Local.wire) }
                     AppButton(onClick = { onAnswer(Answer.Cloud.wire) }) { Text(stringResource(R.string.action_keep_cloud)) }
                     // Skip leaves both sides as they are: before playing, the game starts with this device's saves.
                     AppButton(onClick = { onAnswer(Answer.Skip.wire) }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) {
@@ -111,5 +121,13 @@ fun PromptDialog(p: Prompt, onAnswer: (String) -> Unit) {
             dismissButton = { AppButton(onClick = { onAnswer(Answer.Cancel.wire) }, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
         )
         PromptKind.Unknown -> onAnswer(Answer.No.wire)
+    }
+}
+
+/** Keeps this device's side of a conflict. With no saves here ([noneHere]) that deletes the cloud's, so it says that. */
+@Composable
+fun KeepLocalButton(noneHere: Boolean, onClick: () -> Unit) {
+    AppButton(onClick = onClick, kind = if (noneHere) BtnKind.Danger else BtnKind.Primary) {
+        Text(stringResource(if (noneHere) R.string.action_delete_cloud_saves else R.string.action_keep_local))
     }
 }

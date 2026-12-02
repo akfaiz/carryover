@@ -87,11 +87,21 @@ func CopyField(c *ui.Context, u env.Env, text string) ui.Element {
 	})
 }
 
+// DeletesCloud reports whether keeping this device's saves would delete the
+// cloud's: there are none here, but there are in the cloud.
+func DeletesCloud(local, remote syncer.Summary) bool { return local.Files == 0 && remote.Files > 0 }
+
+// NoSavesHere explains a conflict that DeletesCloud.
+func NoSavesHere() string {
+	return i18n.L("There are no saves on this device any more, but the cloud still has them. If the save folder is missing or its path changed, keep the cloud saves to restore them. Deleting the cloud saves keeps a backup of them.")
+}
+
 // SaveSides shows this device's saves and the cloud's side by side, the newer
 // one marked. With onKeep, each side has a button that keeps it: onKeep gets
 // "local" or "cloud". Used wherever a conflict is settled, so it reads the
 // same in the play dialog and on the game page. The buttons register with nav
-// (the gamepad), under keys prefixed with scope.
+// (the gamepad), under keys prefixed with scope. Keeping a side with no files
+// empties the other one, so its button says that instead.
 func SaveSides(c *ui.Context, nav *kit.Navigator, scope string, local, remote syncer.Summary, hasRemote bool, onKeep func(side string)) ui.Element {
 	newer := ""
 	if hasRemote {
@@ -123,7 +133,12 @@ func SaveSides(c *ui.Context, nav *kit.Navigator, scope string, local, remote sy
 				kit.Muted(c, i18n.L("{{.Size}} in the cloud (compressed)", map[string]any{"Size": kit.FormatBytes(s.StoredBytes)}))
 			}
 			if onKeep != nil {
-				kit.Btn(c, nav, [3]any{"keep", scope, key}, kit.BtnPrimary, nil, keepLabel, func() { onKeep(key) }, kit.BtnDisabled(!has))
+				kind := kit.BtnPrimary
+				if key == "local" && DeletesCloud(local, remote) {
+					kind, keepLabel = kit.BtnDanger, i18n.L("Delete the cloud saves")
+				}
+				ui.Spacer(c) // the two buttons line up, whatever is above them
+				kit.Btn(c, nav, [3]any{"keep", scope, key}, kind, nil, keepLabel, func() { onKeep(key) }, kit.BtnDisabled(!has))
 			}
 		}).Grow(1)
 	}

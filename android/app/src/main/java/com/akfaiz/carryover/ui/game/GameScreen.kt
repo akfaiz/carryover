@@ -6,10 +6,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterExitState
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,6 +28,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -62,6 +67,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -72,16 +78,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.akfaiz.carryover.core.ready
 import com.akfaiz.carryover.ui.components.ConflictSide
+import com.akfaiz.carryover.ui.components.KeepLocalButton
 import com.akfaiz.carryover.ui.components.coreText
 import com.akfaiz.carryover.R
 import com.akfaiz.carryover.core.ArtKind
@@ -120,10 +131,12 @@ import com.akfaiz.carryover.ui.state.Badge
 import com.akfaiz.carryover.ui.state.NewerSide
 import com.akfaiz.carryover.ui.state.UiState
 import com.akfaiz.carryover.ui.state.badgeOf
+import com.akfaiz.carryover.ui.state.deletesCloud
 import com.akfaiz.carryover.ui.state.isContentUri
 import com.akfaiz.carryover.ui.state.newerSide
 import com.akfaiz.carryover.ui.state.profileTitle
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun GameScreen(id: String, state: UiState, vm: AppViewModel, nav: Nav) {
     val g = state.games.firstOrNull { it.id == id }
@@ -136,38 +149,44 @@ fun GameScreen(id: String, state: UiState, vm: AppViewModel, nav: Nav) {
             }
             return@Scaffold
         }
-        Column(
-            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()),
-        ) {
-            Header(g, badgeOf(g, state, ending), vm, nav)
-            Column(
-                Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .widthIn(max = 760.dp)
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 20.dp)
-                    .navigationBarsPadding()
-                    .padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                val profiles = g.profiles
-                PlayRow(g, profiles, state, vm, ending)
-                for (p in profiles) {
-                    if (p.status.conflict && p.key !in state.syncing && p.canSync) ConflictCard(g, p, vm)
-                }
-                if (profiles.isEmpty()) {
-                    Hint(stringResource(R.string.game_no_profiles))
-                    AppButton(onClick = { nav.go(Screen.EditGame(g.id)) }, kind = BtnKind.Secondary, icon = Icons.Outlined.Edit) {
-                        Text(stringResource(R.string.edit_game))
+        val scroll = rememberScrollState()
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            CompositionLocalProvider(LocalBringIntoViewSpec provides belowBar()) {
+                Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+                    Header(g, badgeOf(g, state, ending))
+                    Column(
+                        Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .widthIn(max = 760.dp)
+                            .padding(horizontal = 16.dp)
+                            .padding(top = 20.dp)
+                            .navigationBarsPadding()
+                            .padding(bottom = 24.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        val profiles = g.profiles
+                        // Not ready to play here yet: setting it up is the thing to do, so it leads the page.
+                        val setUpFirst = !g.ready(state.emulators) && profiles.isNotEmpty() && profiles.none { vm.launchSetup(it) != null }
+                        PlayRow(g, profiles, state, vm, nav, ending, setUpFirst)
+                        for (p in profiles) {
+                            if (p.status.conflict && p.key !in state.syncing && p.canSync) ConflictCard(g, p, vm)
+                        }
+                        if (profiles.isEmpty()) {
+                            Hint(stringResource(R.string.game_no_profiles))
+                            AppButton(onClick = { nav.go(Screen.EditGame(g.id)) }, kind = BtnKind.Secondary, icon = Icons.Outlined.Edit) {
+                                Text(stringResource(R.string.edit_game))
+                            }
+                        }
+                        for (p in profiles) {
+                            ProfileCard(g, p, state, vm, nav, ending, setUpFirst)
+                        }
+                        if (g.otherDevices.isNotEmpty() && g.slots.isNotEmpty()) {
+                            OtherDevices(g)
+                        }
                     }
                 }
-                for (p in profiles) {
-                    ProfileCard(g, p, state, vm, nav, ending)
-                }
-                if (g.otherDevices.isNotEmpty() && g.slots.isNotEmpty()) {
-                    OtherDevices(g)
-                }
             }
+            GameBar(g, scroll, vm, nav)
         }
     }
 }
@@ -186,17 +205,144 @@ private fun BackButton(nav: Nav, modifier: Modifier = Modifier) {
     }
 }
 
-/** Artwork across the top, the cover, the name and how the saves stand. */
+/** How far the page scrolls until the bar is solid: before the header's cover and name reach it. */
+private val BAR_FADE = 64.dp
+
+/** How far it scrolls until the bar shows the name: the header's has gone below it. */
+private val BAR_NAME = 136.dp
+
+/** The bar's height below the status bar: an icon button and the padding around it. */
+private val BAR_HEIGHT = 64.dp
+
+/** Back and the game's menu, in place while the page scrolls below them, with its name once the header's is gone. */
 @Composable
-private fun Header(g: GameView, badge: Badge, vm: AppViewModel, nav: Nav) {
-    val window = LocalWindowInfo.current.containerSize
-    val width = window.width
-    val art = headerArt(g, width)
+private fun GameBar(g: GameView, scroll: ScrollState, vm: AppViewModel, nav: Nav) {
     var menu by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
     val pickCover = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) vm.setCover(g.id, uri.toString())
     }
+    val bg = MaterialTheme.colorScheme.background
+    val fade = with(LocalDensity.current) { BAR_FADE.toPx() }
+    val named = with(LocalDensity.current) { BAR_NAME.toPx() }
+    Row(
+        Modifier.fillMaxWidth().drawBehind { drawRect(bg, alpha = (scroll.value / fade).coerceIn(0f, 1f)) }.statusBarsPadding().padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BackButton(nav)
+        // The header says it to a screen reader.
+        Text(
+            g.name,
+            Modifier.weight(1f).padding(horizontal = 8.dp).graphicsLayer { alpha = (1f + 4f * (scroll.value - named) / fade).coerceIn(0f, 1f) }.clearAndSetSemantics {},
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Box {
+            IconButton(
+                onClick = { menu = true },
+                modifier = Modifier.focusRing(CircleShape),
+                colors = IconButtonDefaults.iconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.75f),
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                ),
+            ) { Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.action_more_options)) }
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.edit_game)) },
+                    leadingIcon = { Icon(Icons.Outlined.Edit, null) },
+                    onClick = {
+                        menu = false
+                        nav.go(Screen.EditGame(g.id))
+                    },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.action_change_cover)) },
+                    leadingIcon = { Icon(Icons.Outlined.Image, null) },
+                    onClick = {
+                        menu = false
+                        pickCover.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.action_find_cover)) },
+                    leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                    onClick = {
+                        menu = false
+                        nav.go(Screen.FindArt(g.id, ArtKind.Cover))
+                    },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.action_find_background)) },
+                    leadingIcon = { Icon(Icons.Outlined.Wallpaper, null) },
+                    onClick = {
+                        menu = false
+                        nav.go(Screen.FindArt(g.id, ArtKind.Background))
+                    },
+                )
+                if (g.art["hero"] != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.action_remove_background)) },
+                        leadingIcon = { Icon(Icons.Outlined.Close, null) },
+                        onClick = {
+                            menu = false
+                            vm.clearBackground(g.id)
+                        },
+                    )
+                }
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.action_delete_game), color = MaterialTheme.colorScheme.error) },
+                    leadingIcon = { Icon(Icons.Outlined.Delete, null, tint = MaterialTheme.colorScheme.error) },
+                    onClick = {
+                        menu = false
+                        deleting = true
+                    },
+                )
+            }
+            if (deleting) {
+                AlertDialog(
+                    onDismissRequest = { deleting = false },
+                    title = { Text(stringResource(R.string.dialog_delete_game_title, g.name)) },
+                    text = { Text(stringResource(R.string.dialog_delete_game_text, TrashView().days)) },
+                    confirmButton = {
+                        AppButton(
+                            onClick = {
+                                deleting = false
+                                vm.deleteGame(g.id, g.name) { nav.back() }
+                            },
+                            kind = BtnKind.Danger,
+                        ) { Text(stringResource(R.string.action_delete)) }
+                    },
+                    dismissButton = { AppButton(onClick = { deleting = false }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+                )
+            }
+        }
+    }
+}
+
+/** Scrolls what takes the focus (D-pad, keyboard) to below the bar rather than under it. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun belowBar(): BringIntoViewSpec {
+    val density = LocalDensity.current
+    val bar = with(density) { WindowInsets.statusBars.getTop(this) + BAR_HEIGHT.toPx() }
+    return remember(bar) {
+        object : BringIntoViewSpec {
+            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float = when {
+                offset < bar -> offset - bar
+                offset + size > containerSize -> minOf(offset + size - containerSize, offset - bar)
+                else -> 0f
+            }
+        }
+    }
+}
+
+/** Artwork across the top, the cover, the name and how the saves stand. */
+@Composable
+private fun Header(g: GameView, badge: Badge) {
+    val window = LocalWindowInfo.current.containerSize
+    val width = window.width
+    val art = headerArt(g, width)
     val bg = MaterialTheme.colorScheme.background
     // Shorter on a landscape phone or handheld, so the actions show without scrolling.
     val tall = with(LocalDensity.current) { window.height.toDp() } >= 560.dp
@@ -211,89 +357,6 @@ private fun Header(g: GameView, badge: Badge, vm: AppViewModel, nav: Nav) {
             }
         }
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Transparent, 0.45f to bg.copy(alpha = 0.35f), 1f to bg)))
-        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(8.dp)) {
-            BackButton(nav)
-            Box(Modifier.weight(1f))
-            Box {
-                IconButton(
-                    onClick = { menu = true },
-                    modifier = Modifier.focusRing(CircleShape),
-                    colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.75f),
-                        contentColor = MaterialTheme.colorScheme.onSurface,
-                    ),
-                ) { Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.action_more_options)) }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.edit_game)) },
-                        leadingIcon = { Icon(Icons.Outlined.Edit, null) },
-                        onClick = {
-                            menu = false
-                            nav.go(Screen.EditGame(g.id))
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.action_change_cover)) },
-                        leadingIcon = { Icon(Icons.Outlined.Image, null) },
-                        onClick = {
-                            menu = false
-                            pickCover.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.action_find_cover)) },
-                        leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                        onClick = {
-                            menu = false
-                            nav.go(Screen.FindArt(g.id, ArtKind.Cover))
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.action_find_background)) },
-                        leadingIcon = { Icon(Icons.Outlined.Wallpaper, null) },
-                        onClick = {
-                            menu = false
-                            nav.go(Screen.FindArt(g.id, ArtKind.Background))
-                        },
-                    )
-                    if (g.art["hero"] != null) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.action_remove_background)) },
-                            leadingIcon = { Icon(Icons.Outlined.Close, null) },
-                            onClick = {
-                                menu = false
-                                vm.clearBackground(g.id)
-                            },
-                        )
-                    }
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.action_delete_game), color = MaterialTheme.colorScheme.error) },
-                        leadingIcon = { Icon(Icons.Outlined.Delete, null, tint = MaterialTheme.colorScheme.error) },
-                        onClick = {
-                            menu = false
-                            deleting = true
-                        },
-                    )
-                }
-                if (deleting) {
-                    AlertDialog(
-                        onDismissRequest = { deleting = false },
-                        title = { Text(stringResource(R.string.dialog_delete_game_title, g.name)) },
-                        text = { Text(stringResource(R.string.dialog_delete_game_text, TrashView().days)) },
-                        confirmButton = {
-                            AppButton(
-                                onClick = {
-                                    deleting = false
-                                    vm.deleteGame(g.id, g.name) { nav.back() }
-                                },
-                                kind = BtnKind.Danger,
-                            ) { Text(stringResource(R.string.action_delete)) }
-                        },
-                        dismissButton = { AppButton(onClick = { deleting = false }, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
-                    )
-                }
-            }
-        }
         Row(
             Modifier.align(Alignment.BottomCenter).widthIn(max = 760.dp).fillMaxWidth().padding(horizontal = 16.dp),
             verticalAlignment = Alignment.Bottom,
@@ -340,7 +403,7 @@ private sealed interface PlayPhase {
  * way to the next as a session starts and ends.
  */
 @Composable
-private fun PlayRow(g: GameView, profiles: List<Profile>, state: UiState, vm: AppViewModel, ending: Set<String>) {
+private fun PlayRow(g: GameView, profiles: List<Profile>, state: UiState, vm: AppViewModel, nav: Nav, ending: Set<String>, setUpFirst: Boolean) {
     val running = profiles.firstOrNull { it.status.running }
     val starting = profiles.firstOrNull { it.key in state.starting }
     val uploading = profiles.firstOrNull { it.key in ending }
@@ -353,7 +416,7 @@ private fun PlayRow(g: GameView, profiles: List<Profile>, state: UiState, vm: Ap
         else -> PlayPhase.Ready
     }
     // Nothing to show: not even an empty box, which would take a gap in the page.
-    if (phase == PlayPhase.Ready && playable.isEmpty() && only == null) return
+    if (phase == PlayPhase.Ready && playable.isEmpty() && only == null && !setUpFirst) return
     AnimatedContent(
         phase,
         Modifier.fillMaxWidth(),
@@ -372,10 +435,16 @@ private fun PlayRow(g: GameView, profiles: List<Profile>, state: UiState, vm: Ap
                 PlayPhase.Ready -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (playable.isNotEmpty()) PlayButton(g, playable, state, vm, Modifier.weight(1f))
+                        if (setUpFirst) {
+                            AppButton(onClick = { nav.go(Screen.EditGame(g.id)) }, Modifier.weight(1f), icon = Icons.Outlined.Edit, large = true) {
+                                Text(stringResource(R.string.action_set_up))
+                            }
+                        }
                         if (only != null && only.canSync) {
-                            SyncButton(g, only, state, vm, if (playable.isEmpty()) Modifier.weight(1f) else Modifier)
+                            SyncButton(g, only, state, vm, if (playable.isEmpty() && !setUpFirst) Modifier.weight(1f) else Modifier)
                         }
                     }
+                    if (only != null && only.canSync && !state.cloudReady) Hint(stringResource(R.string.sync_needs_cloud))
                     // Play waits for Sync all: say so rather than only greying it out.
                     if (playable.isNotEmpty() && state.syncAll != null) {
                         Hint(stringResource(R.string.play_wait_sync_all))
@@ -479,10 +548,12 @@ private fun SyncButton(g: GameView, p: Profile, state: UiState, vm: AppViewModel
 @Composable
 private fun ConflictCard(g: GameView, p: Profile, vm: AppViewModel) {
     val plan by produceState<com.akfaiz.carryover.core.PlanView?>(null, p.key, p.status) { value = vm.plan(p.key) }
+    val noneHere = plan?.let { deletesCloud(it.local, it.remote) } ?: false
     Callout(
         Tone.Err,
         Icons.Outlined.WarningAmber,
-        stringResource(R.string.game_conflict_title) + (p.emulator?.let { " · $it" } ?: "") + "\n" + stringResource(R.string.game_conflict_text),
+        stringResource(R.string.game_conflict_title) + (p.emulator?.let { " · $it" } ?: "") + "\n" +
+            stringResource(if (noneHere) R.string.conflict_none_here else R.string.game_conflict_text),
         content = {
             plan?.let {
                 // What each side has, as on the desktop's two boxes.
@@ -492,7 +563,7 @@ private fun ConflictCard(g: GameView, p: Profile, vm: AppViewModel) {
             }
         },
         actions = {
-            AppButton(onClick = { vm.sync(p.key, profileTitle(g, p), Resolution.Local) }) { Text(stringResource(R.string.action_keep_local)) }
+            KeepLocalButton(noneHere) { vm.sync(p.key, profileTitle(g, p), Resolution.Local) }
             AppButton(onClick = { vm.sync(p.key, profileTitle(g, p), Resolution.Cloud) }) {
                 Text(stringResource(R.string.action_keep_cloud))
             }
@@ -506,7 +577,7 @@ private fun ConflictCard(g: GameView, p: Profile, vm: AppViewModel) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ProfileCard(g: GameView, p: Profile, state: UiState, vm: AppViewModel, nav: Nav, ending: Set<String>) {
+private fun ProfileCard(g: GameView, p: Profile, state: UiState, vm: AppViewModel, nav: Nav, ending: Set<String>, setUpFirst: Boolean) {
     val syncing = p.key in state.syncing
     val several = g.profiles.size > 1
     SectionCard(
@@ -534,6 +605,7 @@ private fun ProfileCard(g: GameView, p: Profile, state: UiState, vm: AppViewMode
         }
         if (several && p.canSync) {
             SyncButton(g, p, state, vm)
+            if (!state.cloudReady) Hint(stringResource(R.string.sync_needs_cloud))
         }
         Text(stringResource(R.string.game_save_folders), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
         for (slot in p.slots) {
@@ -545,13 +617,13 @@ private fun ProfileCard(g: GameView, p: Profile, state: UiState, vm: AppViewMode
             Hint(stringResource(R.string.game_file_line, if (isContentUri(p.rom)) rememberDocumentName(p.rom) else p.rom))
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-            // Not ready to play here yet: setting it up is the thing to do, so it is the button that stands out.
-            if (p.ready(state.emulators)) {
+            // A way to play that is not ready yet says so, unless the page's own Set up button already does.
+            if (p.ready(state.emulators) || (setUpFirst && !several)) {
                 AppButton(onClick = { nav.go(Screen.EditGame(g.id)) }, kind = BtnKind.Ghost, icon = Icons.Outlined.Edit) {
                     Text(stringResource(R.string.action_edit))
                 }
             } else {
-                AppButton(onClick = { nav.go(Screen.EditGame(g.id)) }, icon = Icons.Outlined.Edit) {
+                AppButton(onClick = { nav.go(Screen.EditGame(g.id)) }, kind = BtnKind.Secondary, icon = Icons.Outlined.Edit) {
                     Text(stringResource(R.string.action_set_up))
                 }
             }

@@ -140,6 +140,26 @@ func TestSaveTargetTidiesTheFolderStoresItAndSyncs(t *testing.T) {
 	assert.Equal(t, 1, h.set.syncs, "the library syncs with the new location")
 }
 
+func TestTargetChangedOnlyWhenThereIsSomethingToStore(t *testing.T) {
+	h := newHarness()
+	h.vm.Load(true)
+	assert.False(t, h.vm.TargetChanged(), "no location before or after")
+	h.vm.SetRoot("Mine")
+	assert.False(t, h.vm.TargetChanged(), "a folder without a remote is no location")
+	h.vm.SetRemote("gdrive")
+	assert.True(t, h.vm.TargetChanged())
+
+	h.set.st = appdir.Settings{Remote: "gdrive", RemoteRoot: "Mine"}
+	assert.False(t, h.vm.TargetChanged(), "stored")
+	h.vm.SetRoot(" /Mine/ ")
+	assert.False(t, h.vm.TargetChanged(), "the same folder once tidied")
+	h.vm.SetRoot("Other")
+	assert.True(t, h.vm.TargetChanged())
+	h.vm.SetRoot("Mine")
+	h.vm.SetRemote("")
+	assert.True(t, h.vm.TargetChanged(), "turning sync off")
+}
+
 func TestSaveTargetWithAnEmptyFolderUsesTheDefault(t *testing.T) {
 	h := newHarness()
 	h.vm.SetRemote("gdrive")

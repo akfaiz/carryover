@@ -27,6 +27,14 @@ All notable changes to Carryover are listed here. The format follows
 - In the desktop's dark theme, text on blue buttons is now dark, as on Android, so it is easier to read. In the light
   theme, on desktop and Android, the green, orange and red status colors and the gray text are darker, and on desktop
   so is blue text.
+- On the desktop, a game without a cover now shows its initials on a color of its own, the same as on Android, instead
+  of a gray box with one letter.
+- On the desktop, long folder paths are cut in the middle, so you still see the folder's name, and hovering one shows
+  it in full.
+- On the desktop Cloud page, **Use this location** is off until you change something, and **Add cloud account** is
+  no longer blue once you have an account.
+- On Android, a game that can't be played on this device yet starts with a **Set up** button, and **Sync now** says why
+  it is off without a cloud account. **Back** and the menu stay in place while you scroll a game's page.
 - The desktop game page says at the top when a game has a save conflict and how to settle it, and says why **Sync
   now** is off without cloud storage. A game that needs setup has one setup button instead of two, and **Add to
   Steam** no longer competes with **Play**. The emulator list drops the icon every emulator shared.
@@ -67,6 +75,12 @@ All notable changes to Carryover are listed here. The format follows
 - Keeping this device's saves in a conflict now always backs up the cloud saves they replace, also with cloud backups
   off (the last 5 per game). Before, the conflict dialog said the other version was backed up, but with backups off
   (the default) it wasn't. That choice takes a little longer, as the cloud saves are downloaded first.
+- **Needs attention** no longer says every game is synced when some have never been synced. It now says how many, on
+  desktop and Android.
+- In a save conflict where this device has no saves left, the button that would delete the cloud saves now says so and
+  is red. It used to say **Keep this device's saves**. Android now explains this case too, as the desktop did.
+- On Android, a game that needs an app chosen says **Needs setup** in the library instead of **Not synced**.
+- On Android, the **Add game** button shrinks while you scroll, so it covers less of the game names.
 
 ## [0.8.0] - 2026-12-01
 

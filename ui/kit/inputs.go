@@ -152,8 +152,8 @@ func Chips(c *ui.Context, nav *Navigator, key any, options []ChipOption, selecte
 	})
 }
 
-// CoverView shows a cover image with a letter placeholder, w by h DIPs. While
-// the image loads, and when there is none, the name's initial shows.
+// CoverView shows a cover image with a placeholder, w by h DIPs. While the
+// image loads, and when there is none, the name's initials show.
 func CoverView(c *ui.Context, src CoverSource, w, h float32) ui.Element {
 	t := c.Theme()
 	var bm *ui.Bitmap
@@ -167,7 +167,7 @@ func CoverView(c *ui.Context, src CoverSource, w, h float32) ui.Element {
 	return box.Children(func() {
 		if bm == nil {
 			if src.Name != "" {
-				coverInitial(c, src.Name, h/5)
+				coverInitials(c, src.Name, h/5)
 			}
 			return
 		}

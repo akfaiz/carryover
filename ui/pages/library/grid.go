@@ -43,6 +43,9 @@ const (
 	tileChrome float32 = 139.27
 	// tilePad is the padding between the edge of the tile's button and its cover.
 	tilePad = kit.S2
+	// tileSide is what is beside the cover: that padding and the button's border.
+	// The Play button keeps it too, to be as wide as the cover.
+	tileSide = tilePad + 2
 )
 
 // cellMargin is the margin a tile has in its cell for tiles to be kit.S4 apart

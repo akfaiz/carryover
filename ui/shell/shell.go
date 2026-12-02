@@ -442,7 +442,7 @@ func (u *Shell) sidebar(c *ui.Context) {
 		ui.Column(c).Gap(2).Padding(kit.S1, kit.S2, 0, kit.S2).Children(func() {
 			ui.Text(c, s.DeviceName).FontSize(kit.TextSM).TextColor(t.TextMuted).SingleLine()
 			if s.Remote != "" {
-				ui.Text(c, s.Remote+":"+s.RemoteRoot).FontSize(kit.TextSM).TextColor(t.TextMuted).SingleLine()
+				kit.PathText(c, s.Remote+":"+s.RemoteRoot).FontSize(kit.TextSM).TextColor(t.TextMuted)
 			}
 		})
 		if s.Remote == "" && u.store.Loaded {

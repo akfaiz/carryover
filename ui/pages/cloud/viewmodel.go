@@ -129,15 +129,32 @@ func (vm *ViewModel) Load(target bool) {
 	})
 }
 
+// tidyRoot is a folder as it is stored: without the spaces and slashes around
+// it, the default one when that leaves nothing.
+func tidyRoot(root string) string {
+	if root = strings.Trim(strings.TrimSpace(root), "/"); root != "" {
+		return root
+	}
+	return DefaultRoot
+}
+
+// TargetChanged reports whether the chosen remote and folder differ from the
+// stored sync location. A folder alone, with no remote before or after, is no
+// location.
+func (vm *ViewModel) TargetChanged() bool {
+	st := vm.d.Current()
+	if vm.remote != st.Remote {
+		return true
+	}
+	return vm.remote != "" && tidyRoot(vm.root) != tidyRoot(st.RemoteRoot)
+}
+
 // SaveTarget stores the chosen remote and folder as the sync location and, when
 // there is a remote, syncs the library with it.
 func (vm *ViewModel) SaveTarget() {
 	st := vm.d.Current()
 	st.Remote = vm.remote
-	st.RemoteRoot = strings.Trim(strings.TrimSpace(vm.root), "/")
-	if st.RemoteRoot == "" {
-		st.RemoteRoot = DefaultRoot
-	}
+	st.RemoteRoot = tidyRoot(vm.root)
 	remote := st.Remote
 	vm.d.Run(func() error {
 		_, err := vm.d.Settings.SaveSettings(st)
