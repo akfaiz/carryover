@@ -180,7 +180,7 @@ fun CarryoverApp(vm: AppViewModel) {
         val noneHere = deletesCloud(c.plan.local, c.plan.remote)
         AlertDialog(
             onDismissRequest = { vm.resolveConflict(null) },
-            title = { Text(stringResource(R.string.prompt_conflict_title, c.name)) },
+            title = { Text(stringResource(if (noneHere) R.string.prompt_conflict_none_title else R.string.prompt_conflict_title, c.name)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(stringResource(if (noneHere) R.string.conflict_none_here else R.string.prompt_conflict_keep))

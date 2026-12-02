@@ -93,7 +93,7 @@ func DeletesCloud(local, remote syncer.Summary) bool { return local.Files == 0 &
 
 // NoSavesHere explains a conflict that DeletesCloud.
 func NoSavesHere() string {
-	return i18n.L("There are no saves on this device any more, but the cloud still has them. If the save folder is missing or its path changed, keep the cloud saves to restore them. Deleting the cloud saves keeps a backup of them.")
+	return i18n.L("There are no saves on this device any more, but the cloud still has them. If the save folder is missing or its path changed, keep the cloud saves to restore them. If you delete the cloud saves, your other devices also delete theirs the next time they sync. A backup of the cloud saves is kept.")
 }
 
 // SaveSides shows this device's saves and the cloud's side by side, the newer

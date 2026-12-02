@@ -80,7 +80,7 @@
     <string name="status_uploading">Enviando saves…</string>
     <string name="status_checking">Verificando os saves da nuvem…</string>
     <string name="status_syncing">Sincronizando…</string>
-    <string name="status_line_conflict">Conflito: os saves mudaram aqui e na nuvem</string>
+    <string name="status_line_conflict">Conflito: escolha quais saves manter</string>
     <string name="status_line_error">Erro de sincronização: %1$s</string>
     <string name="status_line_changed">Não enviado: mudou neste dispositivo desde a última sincronização</string>
     <string name="status_line_synced">Sincronizado %1$s</string>
@@ -114,7 +114,9 @@
     <string name="game_choose_app_title">Escolha o app de %1$s</string>
     <string name="game_conflict_title">Os saves mudaram nos dois lados</string>
     <string name="game_conflict_text">Escolha quais saves manter. Os do outro lado são substituídos, e um backup deles é guardado.</string>
-    <string name="conflict_none_here">Não há mais saves neste dispositivo, mas a nuvem ainda os tem. Se a pasta de saves está faltando ou o caminho dela mudou, mantenha os saves da nuvem para restaurá-los. Se você excluir os saves da nuvem, um backup deles é guardado.</string>
+    <string name="game_conflict_none_title">Não há saves neste dispositivo</string>
+    <string name="prompt_conflict_none_title">%1$s: não há saves neste dispositivo</string>
+    <string name="conflict_none_here">Não há mais saves neste dispositivo, mas a nuvem ainda os tem. Se a pasta de saves está faltando ou o caminho dela mudou, mantenha os saves da nuvem para restaurá-los. Se você excluir os saves da nuvem, seus outros dispositivos também excluirão os deles na próxima sincronização. Um backup dos saves da nuvem é guardado.</string>
     <string name="conflict_this_device">Este dispositivo: %1$s</string>
     <string name="conflict_cloud">Nuvem: %1$s</string>
     <string name="conflict_from">%1$s, de %2$s</string>

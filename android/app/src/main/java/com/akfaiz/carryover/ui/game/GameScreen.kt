@@ -544,7 +544,7 @@ private fun SyncButton(g: GameView, p: Profile, state: UiState, vm: AppViewModel
 }
 
 
-/** Saves changed here and in the cloud: what each side has, and the choice. */
+/** A save conflict: what each side has, and the choice. */
 @Composable
 private fun ConflictCard(g: GameView, p: Profile, vm: AppViewModel) {
     val plan by produceState<com.akfaiz.carryover.core.PlanView?>(null, p.key, p.status) { value = vm.plan(p.key) }
@@ -552,7 +552,7 @@ private fun ConflictCard(g: GameView, p: Profile, vm: AppViewModel) {
     Callout(
         Tone.Err,
         Icons.Outlined.WarningAmber,
-        stringResource(R.string.game_conflict_title) + (p.emulator?.let { " · $it" } ?: "") + "\n" +
+        stringResource(if (noneHere) R.string.game_conflict_none_title else R.string.game_conflict_title) + (p.emulator?.let { " · $it" } ?: "") + "\n" +
             stringResource(if (noneHere) R.string.conflict_none_here else R.string.game_conflict_text),
         content = {
             plan?.let {

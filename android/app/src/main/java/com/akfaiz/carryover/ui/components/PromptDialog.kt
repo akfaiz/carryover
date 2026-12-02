@@ -33,7 +33,7 @@ fun PromptDialog(p: Prompt, onAnswer: (String) -> Unit) {
     when (p.kind) {
         PromptKind.Conflict -> AlertDialog(
             onDismissRequest = {},
-            title = { Text(stringResource(R.string.prompt_conflict_title, p.gameName)) },
+            title = { Text(stringResource(if (noneHere) R.string.prompt_conflict_none_title else R.string.prompt_conflict_title, p.gameName)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(

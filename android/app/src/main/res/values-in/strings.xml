@@ -76,7 +76,7 @@
     <string name="status_uploading">Mengunggah save…</string>
     <string name="status_checking">Memeriksa save di cloud…</string>
     <string name="status_syncing">Menyinkronkan…</string>
-    <string name="status_line_conflict">Konflik: save berubah di sini dan di cloud</string>
+    <string name="status_line_conflict">Konflik: pilih save yang dipertahankan</string>
     <string name="status_line_error">Galat sinkron: %1$s</string>
     <string name="status_line_changed">Belum diunggah: berubah di perangkat ini sejak sinkronisasi terakhir</string>
     <string name="status_line_synced">Disinkronkan %1$s</string>
@@ -110,7 +110,9 @@
     <string name="game_choose_app_title">Pilih aplikasi %1$s</string>
     <string name="game_conflict_title">Save berubah di kedua sisi</string>
     <string name="game_conflict_text">Pilih save mana yang dipertahankan. Save di sisi lain akan diganti, dan cadangannya disimpan.</string>
-    <string name="conflict_none_here">Perangkat ini tidak punya save lagi, tetapi cloud masih menyimpannya. Jika folder save hilang atau path-nya berubah, pilih save cloud untuk memulihkannya. Jika Anda menghapus save di cloud, cadangannya disimpan.</string>
+    <string name="game_conflict_none_title">Tidak ada save di perangkat ini</string>
+    <string name="prompt_conflict_none_title">%1$s: tidak ada save di perangkat ini</string>
+    <string name="conflict_none_here">Perangkat ini tidak punya save lagi, tetapi cloud masih menyimpannya. Jika folder save hilang atau path-nya berubah, pilih save cloud untuk memulihkannya. Jika Anda menghapus save di cloud, perangkat Anda yang lain juga menghapus save miliknya saat sinkronisasi berikutnya. Cadangan save cloud disimpan.</string>
     <string name="conflict_this_device">Perangkat ini: %1$s</string>
     <string name="conflict_cloud">Cloud: %1$s</string>
     <string name="conflict_from">%1$s, dari %2$s</string>
