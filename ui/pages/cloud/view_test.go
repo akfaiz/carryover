@@ -87,6 +87,7 @@ func TestCloudFirstRemoteBecomesTheLocation(t *testing.T) {
 // The wizard lists providers, takes a name and options, and creates the remote.
 func TestCloudAddRemoteWizard(t *testing.T) {
 	h := newHarness(t)
+	t.Cleanup(func() { config.DeleteRemote("sftp") }) // rclone's config is shared by the tests
 	h.Open("/cloud")
 	h.Click("Add cloud account")
 	assert.Contains(t, h.Texts(), "Choose storage provider")
