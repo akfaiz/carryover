@@ -44,6 +44,15 @@ func (u *Shell) RunWrapper(newPage func(e env.Env) env.Page, gameID string, opts
 		if u.wrapFull {
 			u.win.SetFullScreen(true)
 		}
+		// gamescope shows only the windows of the app Steam has in front, and
+		// can't tell this window belongs to it (Steam's reaper is a child of
+		// this process, not a parent): without the mark the screen stays
+		// black while it syncs, before and after the game.
+		if gamemode.Active() {
+			if err := kit.MarkSteamGame(u.win, gamemode.SteamAppID()); err != nil {
+				log.Printf("wrapper window: mark as the Steam app: %v", err)
+			}
+		}
 		// Steam's Stop (or the window's close button) must not end the process
 		// while the game runs: the upload and the cloud lock release are its job.
 		u.setWindowIcon()
