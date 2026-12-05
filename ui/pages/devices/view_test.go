@@ -1,11 +1,10 @@
-package settings_test
+package devices_test
 
 import (
-	"os"
-	"path/filepath"
 	"testing"
 	"time"
 
+	"github.com/egoist/mygo/ui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -13,20 +12,21 @@ import (
 	"github.com/akfaiz/carryover/services"
 	"github.com/akfaiz/carryover/ui/env"
 	"github.com/akfaiz/carryover/ui/internal/uitest"
-	"github.com/akfaiz/carryover/ui/pages/settings"
+	"github.com/akfaiz/carryover/ui/pages/devices"
 	"github.com/akfaiz/carryover/ui/shell"
 )
 
-func newHarnessWith(t *testing.T, opts settings.Options) *uitest.Harness {
+func newHarness(t *testing.T) *uitest.Harness {
 	t.Helper()
-	settings.AutosaveDelay = 20 * time.Millisecond
+	devices.AutosaveDelay = 20 * time.Millisecond
 	h := uitest.New(t, shell.Config{
-		Page:         func(e env.Env, _ string) env.Page { return settings.New(e, opts) },
+		Page:         func(e env.Env, _ string) env.Page { return devices.New(e) },
 		AddGame:      func(env.Env) {},
 		SyncProblems: func(env.Env, int, []services.SyncResult) {},
 	})
 	h.Tester.SetSize(1000, 2400)
-	h.Open("/settings")
+	h.Open("/devices")
+	settle(h)
 	return h
 }
 
@@ -47,12 +47,20 @@ func settle(h *uitest.Harness) {
 	}
 }
 
+func TestDevicesShowsThisDeviceAndNoOthers(t *testing.T) {
+	h := newHarness(t)
+	for _, want := range []string{"Devices", "This device", "Device ID", "Other devices", "No other devices."} {
+		assert.Contains(t, h.Texts(), want)
+	}
+	assert.Contains(t, h.Texts(), h.Shell.Sync().GetSettings().DeviceID)
+}
+
 func TestOtherDevicesCanBeForgotten(t *testing.T) {
-	h := newHarnessWith(t, settings.Options{})
+	h := newHarness(t)
 	g := h.AddGame("Game A", t.TempDir())
 	withDevice(t, h, g.ID, "deck", "Steam Deck")
 	withDevice(t, h, g.ID, "nameless", "")
-	h.Open("/settings")
+	h.Open("/devices")
 	settle(h)
 	assert.Contains(t, h.Texts(), "Steam Deck")
 	assert.Contains(t, h.Texts(), "Unnamed device")
@@ -67,10 +75,10 @@ func TestOtherDevicesCanBeForgotten(t *testing.T) {
 }
 
 func TestAnEarlierInstallCanBeTakenOver(t *testing.T) {
-	h := newHarnessWith(t, settings.Options{})
+	h := newHarness(t)
 	g := h.AddGame("Game A", t.TempDir())
 	withDevice(t, h, g.ID, "old", "Phone")
-	h.Open("/settings")
+	h.Open("/devices")
 	settle(h)
 
 	require.NoError(t, h.Tester.Click("This is me…"))
@@ -81,37 +89,17 @@ func TestAnEarlierInstallCanBeTakenOver(t *testing.T) {
 	assert.Contains(t, h.Texts(), "This device now has the settings of Phone.")
 }
 
-// Carryover's own Steam card: nothing without Steam, and with it one button to
-// add and one to remove the shortcut.
-func TestSteamCardWithoutSteam(t *testing.T) {
-	t.Setenv("CARRYOVER_STEAM_ROOT", "")
-	t.Setenv("HOME", t.TempDir())
-	h := newHarnessWith(t, settings.Options{SteamArt: func() map[string][]byte { return nil }})
+// The name saves after a pause in typing, and the sidebar shows it.
+func TestTheDeviceNameSavesByItself(t *testing.T) {
+	h := newHarness(t)
+	h.Shell.Navigator().Handle([2]any{"devices", "name"}).Focus()
+	h.Settle()
+	h.Tester.Key(ui.Cmd, ui.KeyA)
+	h.Tester.Type("Living room PC")
+	h.Settle()
+	time.Sleep(100 * time.Millisecond)
 	settle(h)
-	assert.Contains(t, h.Texts(), "Steam")
-}
-
-func TestSteamCardAddsAndRemovesTheShortcut(t *testing.T) {
-	root := t.TempDir()
-	for _, id := range []string{"1111", "2222"} {
-		require.NoError(t, os.MkdirAll(filepath.Join(root, "userdata", id, "config"), 0o755))
-	}
-	t.Setenv("CARRYOVER_STEAM_ROOT", root)
-	h := newHarnessWith(t, settings.Options{SteamArt: func() map[string][]byte {
-		return map[string][]byte{"icon": {1, 2, 3}}
-	}})
-	settle(h)
-	for _, want := range []string{"Add Carryover to Steam", "Steam account"} {
-		assert.Contains(t, h.Texts(), want)
-	}
-
-	h.Click("Add Carryover to Steam")
-	settle(h)
-	assert.Contains(t, h.Texts(), "In Steam on this device")
-	assert.Contains(t, h.Texts(), "Update Steam shortcut")
-
-	h.Click("Remove")
-	settle(h)
-	assert.NotContains(t, h.Texts(), "In Steam on this device")
-	assert.Contains(t, h.Texts(), "Add Carryover to Steam")
+	require.Equal(t, "Living room PC", h.Shell.Sync().GetSettings().DeviceName)
+	assert.Contains(t, h.Texts(), "Saved")
+	assert.Contains(t, h.Texts(), "Living room PC", "in the sidebar")
 }

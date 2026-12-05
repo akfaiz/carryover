@@ -11,7 +11,6 @@ import (
 	"github.com/akfaiz/carryover/internal/app/appdir"
 	"github.com/akfaiz/carryover/internal/app/version"
 	"github.com/akfaiz/carryover/internal/cloudsync/syncer"
-	"github.com/akfaiz/carryover/services"
 	"github.com/akfaiz/carryover/ui/components"
 	"github.com/akfaiz/carryover/ui/env"
 	"github.com/akfaiz/carryover/ui/flows"
@@ -33,7 +32,6 @@ type Page struct {
 	u      env.Env
 	opts   Options
 	vm     *ViewModel // of the form shown; set once the settings are loaded
-	devs   []services.DeviceView
 	scroll ui.ScrollState
 
 	// What the fields show.
@@ -45,12 +43,10 @@ type Page struct {
 	keyDirty bool
 	steam    *selfSteamCard
 	langs    kit.Choice
-	reflow   kit.Reflow // devices forgotten
 }
 
 // formState are the fields of the form.
 type formState struct {
-	name, id  string
 	backups   bool
 	retention string
 	copies    string // safety copies kept on this device
@@ -73,17 +69,11 @@ func New(u env.Env, opts Options) *Page {
 // Scroll is the page's scroll container, which the pad's right stick scrolls.
 func (p *Page) Scroll() *ui.ScrollState { return &p.scroll }
 
-// loaded is what the page shows: the settings and the devices the library knows.
-type loaded struct {
-	st   appdir.Settings
-	devs []services.DeviceView
-}
-
-// reload reads the settings and the devices again.
+// reload reads the settings again.
 func (p *Page) reload() {
 	sync := p.u.Sync()
-	kit.Async(func() (loaded, error) { return loaded{sync.GetSettings(), sync.Devices()}, nil }, func(l loaded, _ error) {
-		p.load(l.st, l.devs)
+	kit.Async(func() (appdir.Settings, error) { return sync.GetSettings(), nil }, func(st appdir.Settings, _ error) {
+		p.load(st)
 	})
 }
 
@@ -99,9 +89,8 @@ func words(err error) error {
 	return err
 }
 
-func (p *Page) load(st appdir.Settings, devs []services.DeviceView) {
+func (p *Page) load(st appdir.Settings) {
 	u := p.u
-	p.devs = devs
 	p.vm = NewViewModel(Deps{
 		Save: u.Sync().SaveSettings,
 		Run:  func(work func() (appdir.Settings, error), done func(appdir.Settings, error)) { kit.Async(work, done) },
@@ -116,7 +105,6 @@ func (p *Page) load(st appdir.Settings, devs []services.DeviceView) {
 		Error:          func(err error) { u.ToastErr(words(err)) },
 	}, st)
 	p.f = formState{
-		name: st.DeviceName, id: st.DeviceID,
 		backups: st.BackupRetention > 0, retention: strconv.Itoa(p.vm.InitialRetention()),
 		copies: strconv.Itoa(p.vm.InitialSafetyCopies()),
 		theme:  st.Theme, language: st.Language,
@@ -142,7 +130,7 @@ func (p *Page) load(st appdir.Settings, devs []services.DeviceView) {
 // read is the form as the fields show it now.
 func (p *Page) read() Form {
 	return Form{
-		DeviceName: p.f.name, BackupsOn: p.f.backups, Retention: p.f.retention, SafetyCopies: p.f.copies,
+		BackupsOn: p.f.backups, Retention: p.f.retention, SafetyCopies: p.f.copies,
 		ShareLibrary: p.f.share, UploadCovers: p.f.covers,
 		Language: p.f.language, Theme: p.f.theme, ThemeChosen: true,
 		UpdateChannel: p.f.channel, CheckUpdates: p.f.autoCheck,
@@ -151,14 +139,14 @@ func (p *Page) read() Form {
 
 func (p *Page) commit() { p.vm.Commit(p.read) }
 
-// watch saves a change made since the last frame: a name or a count after a
-// pause (they change with every key), any other field at once.
+// watch saves a change made since the last frame: a count after a pause (it
+// changes with every key), any other field at once.
 func (p *Page) watch() {
 	cur := p.read()
 	if cur == p.seen {
 		return
 	}
-	quiet := func(f Form) Form { f.DeviceName, f.Retention, f.SafetyCopies = "", "", ""; return f }
+	quiet := func(f Form) Form { f.Retention, f.SafetyCopies = "", ""; return f }
 	if quiet(cur) != quiet(p.seen) {
 		p.seen = cur
 		p.commit()
@@ -227,19 +215,6 @@ func (p *Page) form(c *ui.Context) {
 		}
 	})
 
-	kit.Card(c, i18n.L("This device"), func() {
-		kit.Labeled(c, i18n.L("Device name (shown on other devices and in backups)"), func() { p.field(c, "name", &f.name, "") })
-		kit.Labeled(c, i18n.L("Device ID"), func() { kit.Mono(c, f.id) })
-	})
-
-	p.devicesCard(c)
-	// What follows slides along when a device is forgotten.
-	p.reflow.Box(ui.Column(c).Gap(kit.S4).Children(func() { p.moreCards(c) }))
-}
-
-// moreCards are the cards under the other devices.
-func (p *Page) moreCards(c *ui.Context) {
-	nav, f := p.u.Navigator(), &p.f
 	kit.Card(c, i18n.L("Backups"), func() {
 		// Cloud backups: a switch turns them on, then a count of 1-100. Off is
 		// stored as 0; turning them back on starts from the default count.

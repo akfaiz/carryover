@@ -12,6 +12,12 @@ All notable changes to Carryover are listed here. The format follows
 - Settings sets how many copies of a game's saves are kept on this device (1–100, 5 by default), on the desktop
   and on Android. These are the copies taken before a download replaces your saves while cloud backups are off.
 
+### Changed
+
+- Devices have a page of their own. On the desktop it is **Devices** in the sidebar, which holds this device's name
+  and ID and the list of your other devices (**This is me**, **Forget**), so Settings no longer shows them. On
+  Android, **Settings → Devices** opens a page with this device's name and the other devices, instead of a dialog.
+
 ### Fixed
 
 - A game whose save location has no folder set on this device yet starts anyway, without syncing, instead of

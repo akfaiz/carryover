@@ -30,10 +30,12 @@ func newHarness(t *testing.T) *uitest.Harness {
 
 func TestSettingsShowsItsCards(t *testing.T) {
 	h := newHarness(t)
-	for _, want := range []string{"Appearance", "This device", "Other devices", "Backups", "Library sharing", "Cover art", "About Carryover"} {
+	for _, want := range []string{"Appearance", "Backups", "Library sharing", "Cover art", "About Carryover"} {
 		assert.Contains(t, h.Texts(), want)
 	}
-	assert.Contains(t, h.Texts(), "No other devices.")
+	for _, gone := range []string{"This device", "Other devices"} {
+		assert.NotContains(t, h.Texts(), gone, "devices have a page of their own")
+	}
 }
 
 // A choice saves as soon as it is made.

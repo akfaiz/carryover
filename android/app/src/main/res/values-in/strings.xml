@@ -586,7 +586,7 @@
     <string name="err_import_config">Tidak dapat mengimpor file</string>
     <string name="err_import_too_big">File ini terlalu besar untuk rclone.conf</string>
     <string name="setting_devices">Perangkat lain</string>
-    <string name="setting_devices_hint">Lupakan perangkat yang tidak lagi Anda pakai</string>
+    <string name="devices_title">Perangkat</string>
     <string name="setting_devices_earlier">Pemasangan lama perangkat ini terdaftar: ambil kembali pengaturannya</string>
     <string name="devices_intro">Perangkat yang punya game atau emulator yang diatur di pustaka Anda. Memasang ulang Carryover di ponsel ini tetap memakai perangkat yang sama. Jika pemasangan lama terdaftar (dari sebelum versi ini, atau dari build debug), pilih \"Ini saya\" untuk mengambil alih pengaturannya.</string>
     <string name="devices_none">Tidak ada perangkat lain.</string>

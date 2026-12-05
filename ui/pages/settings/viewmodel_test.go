@@ -29,7 +29,7 @@ type harness struct {
 
 func newHarness(st appdir.Settings) *harness {
 	h := &harness{stored: st}
-	h.form = Form{DeviceName: st.DeviceName, BackupsOn: st.BackupRetention > 0, Retention: "5", SafetyCopies: "5",
+	h.form = Form{BackupsOn: st.BackupRetention > 0, Retention: "5", SafetyCopies: "5",
 		ShareLibrary: st.SyncLibrary, UploadCovers: !st.CoversLocalOnly, Theme: st.Theme, ThemeChosen: true, Language: st.Language,
 		UpdateChannel: st.UpdateChannel, CheckUpdates: !st.NoUpdateCheck}
 	h.vm = NewViewModel(Deps{
@@ -84,10 +84,9 @@ func TestCollect(t *testing.T) {
 	st := appdir.Settings{DeviceName: "Deck", Theme: "dark", SteamGridDBKey: "key", BackupRetention: 3}
 	vm := newHarness(st).vm
 
-	next, ok, err := vm.Collect(Form{DeviceName: "  Laptop ", BackupsOn: true, Retention: "9", ShareLibrary: true, UploadCovers: false, Theme: "light", ThemeChosen: true, Language: "id"})
+	next, ok, err := vm.Collect(Form{BackupsOn: true, Retention: "9", ShareLibrary: true, UploadCovers: false, Theme: "light", ThemeChosen: true, Language: "id"})
 	require.NoError(t, err)
 	require.True(t, ok)
-	assert.Equal(t, "Laptop", next.DeviceName, "trimmed")
 	assert.Equal(t, 9, next.BackupRetention)
 	assert.True(t, next.SyncLibrary)
 	assert.True(t, next.CoversLocalOnly, "covers stay local unless uploading is on")
@@ -95,8 +94,8 @@ func TestCollect(t *testing.T) {
 	assert.Equal(t, "id", next.Language)
 	assert.Equal(t, "key", next.SteamGridDBKey, "the key is the saved one")
 
-	next, _, _ = vm.Collect(Form{DeviceName: "   ", BackupsOn: false, Retention: "garbage", SafetyCopies: "5"})
-	assert.Equal(t, "Deck", next.DeviceName, "a blank name keeps the old one")
+	next, _, _ = vm.Collect(Form{BackupsOn: false, Retention: "garbage", SafetyCopies: "5"})
+	assert.Equal(t, "Deck", next.DeviceName, "the name is kept: the Devices page sets it")
 	assert.Zero(t, next.BackupRetention, "backups off is stored as 0 whatever the field says")
 	assert.Equal(t, "dark", next.Theme, "no choice leaves the theme as it is")
 }
@@ -150,15 +149,15 @@ func TestCommitSavesNothingForTheDefaultSafetyCopies(t *testing.T) {
 
 func TestCommitSavesWhatChangedAndTellsThePage(t *testing.T) {
 	h := newHarness(appdir.Settings{DeviceName: "Deck", Theme: "dark"})
-	h.form.DeviceName = "Laptop"
+	h.form.Language = "id"
 
 	h.vm.Commit(h.read)
 	require.Len(t, h.saved, 1)
-	assert.Equal(t, "Laptop", h.saved[0].DeviceName)
+	assert.Equal(t, "id", h.saved[0].Language)
 	assert.Zero(t, h.notes, "not saved until the save finishes")
 
 	h.finish()
-	assert.Equal(t, "Laptop", h.vm.Settings().DeviceName)
+	assert.Equal(t, "id", h.vm.Settings().Language)
 	assert.Equal(t, 1, h.notes)
 	assert.Equal(t, 1, h.refresh, "the rest of the app reloads the settings")
 	assert.Empty(t, h.themes)
@@ -184,32 +183,32 @@ func TestCommitReportsABadValueAndSavesNothing(t *testing.T) {
 // what the form shows then, and not once per keystroke.
 func TestAChangeDuringASaveIsSavedAfterIt(t *testing.T) {
 	h := newHarness(appdir.Settings{DeviceName: "Deck"})
-	h.form.DeviceName = "A"
+	h.form.SafetyCopies = "1"
 	h.vm.Commit(h.read)
 	require.Len(t, h.saved, 1)
 
-	h.form.DeviceName = "AB"
+	h.form.SafetyCopies = "12"
 	h.vm.Commit(h.read)
-	h.form.DeviceName = "ABC"
+	h.form.SafetyCopies = "13"
 	h.vm.Commit(h.read)
 	assert.Len(t, h.saved, 1, "one save at a time")
 
 	h.finish()
 	require.Len(t, h.saved, 2, "the waiting changes go out together")
-	assert.Equal(t, "ABC", h.saved[1].DeviceName, "from what the form shows now")
+	assert.Equal(t, 13, h.saved[1].SafetyCopies, "from what the form shows now")
 	h.finish()
-	assert.Equal(t, "ABC", h.vm.Settings().DeviceName)
+	assert.Equal(t, 13, h.vm.Settings().SafetyCopies)
 	assert.Len(t, h.saved, 2)
 }
 
 func TestAFailedSaveKeepsTheOldSettingsAndShowsTheError(t *testing.T) {
 	h := newHarness(appdir.Settings{DeviceName: "Deck"})
 	h.saveErr = errors.New("disk full")
-	h.form.DeviceName = "Laptop"
+	h.form.Language = "id"
 	h.vm.Commit(h.read)
 	h.finish()
 
-	assert.Equal(t, "Deck", h.vm.Settings().DeviceName)
+	assert.Empty(t, h.vm.Settings().Language)
 	assert.Equal(t, []error{h.saveErr}, h.errs)
 	assert.Zero(t, h.notes)
 
@@ -223,7 +222,7 @@ func TestAThemeChangeAppliesItAndStops(t *testing.T) {
 	h := newHarness(appdir.Settings{DeviceName: "Deck", Theme: "dark"})
 	h.form.Theme = "light"
 	h.vm.Commit(h.read)
-	h.form.DeviceName = "typed meanwhile"
+	h.form.SafetyCopies = "9" // typed meanwhile
 	h.vm.Commit(h.read)
 	h.finish()
 
@@ -238,7 +237,7 @@ func TestTheKeyHasItsOwnSave(t *testing.T) {
 	assert.True(t, h.vm.KeyDirty("new"))
 
 	// Other changes save with the key as it was.
-	h.form.DeviceName = "Laptop"
+	h.form.Language = "id"
 	h.vm.Commit(h.read)
 	assert.Equal(t, "old", h.saved[0].SteamGridDBKey)
 	h.finish()

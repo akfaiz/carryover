@@ -26,7 +26,7 @@ works it as a mouse and keyboard; reading it as well would do every press twice.
 | D-pad or left stick | Moves to the button, game or field on screen in that direction |
 | A | Presses it; on a text field, opens Steam's on-screen keyboard (Deck; on Windows press the Steam or Xbox button + X) |
 | B | Closes the open dialog or menu, otherwise goes back a page |
-| LB / RB | Previous / next section (Library, Emulators, Cloud, Trash, Settings), or tab in a dialog |
+| LB / RB | Previous / next section (Library, Emulators, Cloud, Devices, Trash, Settings), or tab in a dialog |
 | X | Search the library |
 | Y | Sync (the game, or every game on the library) |
 | Right stick | Scrolls |

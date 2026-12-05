@@ -85,6 +85,7 @@ import com.akfaiz.carryover.ui.nav.PageMove
 import com.akfaiz.carryover.ui.nav.Place
 import com.akfaiz.carryover.ui.nav.Screen
 import com.akfaiz.carryover.ui.nav.pageMove
+import com.akfaiz.carryover.ui.settings.DevicesScreen
 import com.akfaiz.carryover.ui.settings.SettingsScreen
 import com.akfaiz.carryover.ui.state.AppViewModel
 import com.akfaiz.carryover.ui.state.NewerSide
@@ -260,6 +261,7 @@ private fun Page(s: Screen, state: UiState, vm: AppViewModel, nav: Nav) {
         is Screen.Emulator -> EmulatorScreen(s.id, state, vm, nav)
         Screen.Cloud -> CloudScreen(nav)
         Screen.Trash -> TrashScreen(nav)
+        Screen.Devices -> DevicesScreen(nav)
         is Screen.Backups -> BackupsScreen(s.key, state, nav)
         is Screen.FindArt -> FindArtScreen(s.id, s.kind, state, nav)
         Screen.AddRemote -> AddRemoteScreen(nav)

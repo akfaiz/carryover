@@ -105,7 +105,9 @@ class SettingsViewModel(private val services: AppServices = AppServices.shared) 
             m.attempt(m.str(R.string.err_save)) {
                 repo.setDeviceName(name)
                 m.say(m.str(R.string.msg_saved))
-            }
+            } ?: return@launch
+            // Another device may have this name, or no longer: its "earlier install" mark follows.
+            m.attempt(m.str(R.string.err_devices)) { _devices.value = repo.devices() }
         }
     }
 

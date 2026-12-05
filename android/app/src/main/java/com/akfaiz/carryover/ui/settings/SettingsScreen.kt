@@ -37,7 +37,6 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.QueryStats
 import androidx.compose.material.icons.outlined.SaveAlt
 import androidx.compose.material.icons.outlined.SdStorage
@@ -76,11 +75,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.akfaiz.carryover.R
 import com.akfaiz.carryover.core.AppLanguage
 import com.akfaiz.carryover.core.BugReport
-import com.akfaiz.carryover.core.DeviceView
 import com.akfaiz.carryover.ui.components.Permissions
 import com.akfaiz.carryover.ui.components.SectionHeader
 import com.akfaiz.carryover.ui.components.SettingRow
-import com.akfaiz.carryover.ui.components.relativeTime
 import com.akfaiz.carryover.ui.components.rememberPermissions
 import com.akfaiz.carryover.ui.kit.AppButton
 import com.akfaiz.carryover.ui.kit.BtnKind
@@ -92,7 +89,6 @@ import com.akfaiz.carryover.ui.kit.Pill
 import com.akfaiz.carryover.ui.kit.SectionCard
 import com.akfaiz.carryover.ui.kit.Spinner
 import com.akfaiz.carryover.ui.kit.Tone
-import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.nav.Screen
 import com.akfaiz.carryover.ui.state.backupChoices
@@ -107,7 +103,6 @@ fun SettingsScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
     val ctx = LocalContext.current
     val perms = rememberPermissions()
     var language by rememberSaveable { mutableStateOf(false) }
-    var naming by rememberSaveable { mutableStateOf(false) }
     var graceDialog by rememberSaveable { mutableStateOf(false) }
     var gridKey by rememberSaveable { mutableStateOf(false) }
     // Sent here by a page that needs the key (Find cover): ask for it straight away.
@@ -119,7 +114,6 @@ fun SettingsScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
     }
     var backupsDialog by rememberSaveable { mutableStateOf(false) }
     var copiesDialog by rememberSaveable { mutableStateOf(false) }
-    var devicesDialog by rememberSaveable { mutableStateOf(false) }
     val devices by vm.devices.collectAsStateWithLifecycle()
     // Read each time the page opens: another device may have changed the library meanwhile.
     LaunchedEffect(Unit) { vm.loadDevices() }
@@ -269,19 +263,16 @@ fun SettingsScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
 
                 SectionHeader(stringResource(R.string.section_device))
                 Group {
-                    SettingRow(
-                        Icons.Outlined.PhoneAndroid,
-                        stringResource(R.string.setting_device_name),
-                        state.settings.deviceName,
-                        onClick = { naming = true },
-                    )
+                    // The page holds this device's name too: the row shows it, or that an earlier install is listed.
                     SettingRow(
                         Icons.Outlined.Devices,
-                        stringResource(R.string.setting_devices),
-                        stringResource(
-                            if (devices.any { it.sameName }) R.string.setting_devices_earlier else R.string.setting_devices_hint,
-                        ),
-                        onClick = { devicesDialog = true },
+                        stringResource(R.string.devices_title),
+                        if (devices.any { it.sameName }) {
+                            stringResource(R.string.setting_devices_earlier)
+                        } else {
+                            state.settings.deviceName
+                        },
+                        onClick = { nav.go(Screen.Devices) },
                     )
                     SettingRow(
                         Icons.AutoMirrored.Outlined.Launch,
@@ -337,102 +328,6 @@ fun SettingsScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
             vm.setGraceSeconds(seconds)
         }
     }
-    if (naming) {
-        DeviceNameDialog(state.settings.deviceName, onDismiss = { naming = false }) {
-            naming = false
-            vm.setDeviceName(it)
-        }
-    }
-    if (devicesDialog) {
-        DevicesDialog(devices.filterNot { it.isThis }, vm, onDismiss = { devicesDialog = false })
-    }
-}
-
-/** A device's name, or a stand-in when it has none. */
-@Composable
-private fun deviceName(d: DeviceView): String = d.name.ifEmpty { stringResource(R.string.device_unnamed) }
-
-/**
- * The other devices the library holds settings of: take back an earlier install's settings ("This is me", for a
- * phone that was reinstalled) or forget a device that is gone. Each asks first.
- */
-@Composable
-private fun DevicesDialog(others: List<DeviceView>, vm: SettingsViewModel, onDismiss: () -> Unit) {
-    var reuse by rememberSaveable { mutableStateOf<String?>(null) }
-    var forget by rememberSaveable { mutableStateOf<String?>(null) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.setting_devices)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Hint(stringResource(R.string.devices_intro))
-                if (others.isEmpty()) Text(stringResource(R.string.devices_none))
-                others.forEach { d -> DeviceItem(d, onReuse = { reuse = d.id }, onForget = { forget = d.id }) }
-            }
-        },
-        confirmButton = { AppButton(onClick = onDismiss, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_close)) } },
-    )
-    others.firstOrNull { it.id == reuse }?.let { d ->
-        val name = deviceName(d)
-        ConfirmDeviceDialog(
-            stringResource(R.string.dialog_reuse_device_title, name),
-            stringResource(R.string.dialog_reuse_device_text, name),
-            stringResource(R.string.action_this_is_me),
-            danger = false,
-            onConfirm = {
-                reuse = null
-                onDismiss()
-                vm.reuseDevice(d, name)
-            },
-            onDismiss = { reuse = null },
-        )
-    }
-    others.firstOrNull { it.id == forget }?.let { d ->
-        ConfirmDeviceDialog(
-            stringResource(R.string.dialog_forget_device_title, deviceName(d)),
-            stringResource(R.string.dialog_forget_device_text),
-            stringResource(R.string.action_forget),
-            danger = true,
-            onConfirm = {
-                forget = null
-                vm.forgetDevice(d)
-            },
-            onDismiss = { forget = null },
-        )
-    }
-}
-
-@Composable
-private fun DeviceItem(d: DeviceView, onReuse: () -> Unit, onForget: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(deviceName(d), style = MaterialTheme.typography.titleSmall)
-        if (d.sameName) Pill(stringResource(R.string.device_same_name), Tone.Info)
-        Hint(stringResource(R.string.device_line, relativeTime(d.lastSeen), d.games, d.emulators))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            AppButton(onClick = onReuse, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_this_is_me)) }
-            AppButton(onClick = onForget, kind = BtnKind.Danger) { Text(stringResource(R.string.action_forget)) }
-        }
-    }
-}
-
-@Composable
-private fun ConfirmDeviceDialog(
-    title: String,
-    text: String,
-    action: String,
-    danger: Boolean,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = { Text(text) },
-        confirmButton = {
-            AppButton(onClick = onConfirm, kind = if (danger) BtnKind.Danger else BtnKind.Primary) { Text(action) }
-        },
-        dismissButton = { AppButton(onClick = onDismiss, modifier = Modifier.dpadStart(), kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
-    )
 }
 
 /**
@@ -640,32 +535,6 @@ private fun GraceDialog(choices: List<Int>, current: Int, onDismiss: () -> Unit,
             }
         },
         confirmButton = {},
-        dismissButton = { AppButton(onClick = onDismiss, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
-    )
-}
-
-@Composable
-private fun DeviceNameDialog(current: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
-    var name by remember { mutableStateOf(current) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.setting_device_name)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    name,
-                    { name = it },
-                    singleLine = true,
-                    supportingText = { Text(stringResource(R.string.setting_device_name_hint)) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        },
-        confirmButton = {
-            AppButton(onClick = { onSave(name) }, enabled = name.isNotBlank() && name != current) {
-                Text(stringResource(R.string.action_save))
-            }
-        },
         dismissButton = { AppButton(onClick = onDismiss, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

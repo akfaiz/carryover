@@ -35,9 +35,8 @@ func ParseRetention(s string) (int, error) {
 // Form is what the form shows right now. The SteamGridDB key is not in it: it
 // is the saved one until its own button is pressed (ViewModel.SaveKey).
 type Form struct {
-	DeviceName string
-	BackupsOn  bool
-	Retention  string // the text of the field; only read while BackupsOn
+	BackupsOn bool
+	Retention string // the text of the field; only read while BackupsOn
 	// SafetyCopies is the text of the field of copies kept on this device
 	// (1-100); only read while cloud backups are off, as only then are they taken.
 	SafetyCopies string
@@ -129,9 +128,6 @@ func (vm *ViewModel) Collect(f Form) (next appdir.Settings, ok bool, err error) 
 			copies = 0 // the default stays unset, as it was
 		}
 		next.SafetyCopies = copies
-	}
-	if dev := strings.TrimSpace(f.DeviceName); dev != "" {
-		next.DeviceName = dev
 	}
 	next.BackupRetention = n
 	next.SyncLibrary = f.ShareLibrary

@@ -575,6 +575,7 @@
   "Remove {{.Name}} and its game and emulator settings from the library on every device? Its cloud saves and backups are kept. Only forget a device you no longer use: one still in use loses its setup too.": "Remover {{.Name}} e as configurações de jogos e emuladores dele da biblioteca em todos os dispositivos? Os saves e backups na nuvem são mantidos. Só esqueça um dispositivo que você não usa mais: um que ainda está em uso também perde a configuração.",
   "Forget": "Esquecer",
   "Device forgotten": "Dispositivo esquecido",
+  "Devices": "Dispositivos",
   "Same name as this device": "Mesmo nome que este dispositivo",
   "Refresh": "Atualizar",
   "Choose": "Escolher",
