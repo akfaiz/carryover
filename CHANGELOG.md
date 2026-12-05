@@ -7,6 +7,11 @@ All notable changes to Carryover are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- On the desktop, Settings sets how many copies of a game's saves are kept on this device (1–100, 5 by default).
+  These are the copies taken before a download replaces your saves while cloud backups are off.
+
 ### Fixed
 
 - A game whose save location has no folder set on this device yet starts anyway, without syncing, instead of
@@ -17,6 +22,7 @@ All notable changes to Carryover are listed here. The format follows
 - In Steam Deck Game Mode, the Carryover window of a game started from a Steam shortcut now shows while it syncs
   before and after the game. The screen stayed black until the sync was done.
 - On Windows, the Steam shortcut options and the game page no longer mention Proton, which exists only on Linux.
+- The Backups card on the game page no longer repeats its summary when its details are opened.
 
 ## [0.8.1] - 2026-12-02
 

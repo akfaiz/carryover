@@ -4,12 +4,14 @@ import (
 	"testing"
 	"time"
 
+	"github.com/egoist/mygo/ui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/akfaiz/carryover/services"
 	"github.com/akfaiz/carryover/ui/env"
 	"github.com/akfaiz/carryover/ui/internal/uitest"
+	"github.com/akfaiz/carryover/ui/kit"
 	"github.com/akfaiz/carryover/ui/pages/settings"
 	"github.com/akfaiz/carryover/ui/shell"
 )
@@ -41,6 +43,35 @@ func TestSettingsThemeSavesAtOnce(t *testing.T) {
 	time.Sleep(100 * time.Millisecond)
 	h.Settle()
 	require.Equal(t, "light", h.Shell.Sync().GetSettings().Theme)
+}
+
+// With cloud backups off, the copies kept on this device have a count of their
+// own, which saves; with them on, the cloud count shows in its place.
+func TestSettingsSafetyCopies(t *testing.T) {
+	const copies, cloud = "Copies to keep on this device per game (1–100)", "Backups to keep per game (1–100)"
+	h := newHarness(t)
+	h.Tester.SetSize(1000, 3000)
+	h.Settle()
+	assert.Contains(t, h.Texts(), copies)
+	assert.NotContains(t, h.Texts(), cloud)
+
+	h.Shell.Navigator().Handle([2]any{"set", "copies"}).Focus() // holding the default
+	h.Settle()
+	h.Tester.Key(ui.Cmd, ui.KeyA)
+	h.Tester.Type("8")
+	h.Settle()
+	time.Sleep(100 * time.Millisecond) // saved after a pause in typing
+	h.Settle()
+	require.Equal(t, 8, h.Shell.Sync().GetSettings().SafetyCopies)
+
+	nav := h.Shell.Navigator()
+	nav.Handle([2]any{"toggle", "backups"}).Focus() // the cloud backups switch
+	h.Settle()
+	nav.Press(kit.PadAccept)
+	h.Settle()
+	assert.Contains(t, h.Texts(), cloud)
+	assert.NotContains(t, h.Texts(), copies)
+	assert.Equal(t, 8, h.Shell.Sync().GetSettings().SafetyCopies, "kept while cloud backups are on")
 }
 
 func TestSettingsUpdateChannel(t *testing.T) {

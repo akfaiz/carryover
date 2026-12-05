@@ -68,8 +68,12 @@ type Settings struct {
 	Remote          string `json:"remote"`          // rclone remote name, without trailing colon
 	RemoteRoot      string `json:"remoteRoot"`      // folder inside the remote
 	BackupRetention int    `json:"backupRetention"` // 0 = no backups (default)
-	SyncLibrary     bool   `json:"syncLibrary"`     // mirror library catalog to the cloud
-	Theme           string `json:"theme,omitempty"` // "" (follow the system, default), "dark" or "light"
+	// SafetyCopies is how many copies of this device's saves are kept on this
+	// device per game, taken before a download replaces them while cloud
+	// backups are off. 0 (default) keeps the sync engine's default number.
+	SafetyCopies int    `json:"safetyCopies,omitempty"`
+	SyncLibrary  bool   `json:"syncLibrary"`     // mirror library catalog to the cloud
+	Theme        string `json:"theme,omitempty"` // "" (follow the system, default), "dark" or "light"
 	// Language is the interface language as a code such as "en" or "id"; ""
 	// (default) follows the system. Applied at startup.
 	Language string `json:"language,omitempty"`
@@ -168,6 +172,9 @@ func (st *SettingsStore) Update(s Settings) error {
 	}
 	if s.BackupRetention < 0 {
 		s.BackupRetention = 0
+	}
+	if s.SafetyCopies < 0 {
+		s.SafetyCopies = 0 // the default
 	}
 	st.s = s
 	return st.save()

@@ -58,7 +58,11 @@
   "Change game": "Trocar jogo",
   "Pick an image in each tab you want, then press Done. Art by the SteamGridDB community.": "Escolha uma imagem em cada aba que quiser e clique em Concluído. Artes da comunidade do SteamGridDB.",
   "Backups": "Backups",
-  "Cloud backups are off. Before a download replaces this device's saves, a copy is kept on this device (the last {{.Count}}). Turn on cloud backups in Settings to keep backups in the cloud.": "Os backups na nuvem estão desativados. Antes que um download substitua os saves deste dispositivo, uma cópia é guardada nele (as últimas {{.Count}}). Ative os backups na nuvem em Configurações para guardá-los na nuvem.",
+  "The last {{.Count}} copy is kept. Turn on cloud backups in Settings to keep backups in the cloud.": {
+    "one": "É guardada {{.Count}} cópia, a mais recente. Ative os backups na nuvem em Configurações para guardá-los na nuvem.",
+    "many": "As últimas {{.Count}} cópias são guardadas. Ative os backups na nuvem em Configurações para guardá-los na nuvem.",
+    "other": "As últimas {{.Count}} cópias são guardadas. Ative os backups na nuvem em Configurações para guardá-los na nuvem."
+  },
   "Both changed since the last sync. Choose which to keep.": "Os dois mudaram desde a última sincronização. Escolha qual manter.",
   "Browse…": "Procurar…",
   "Cancel": "Cancelar",
@@ -307,7 +311,8 @@
   "Back up saves to the cloud before they're overwritten": "Fazer backup dos saves na nuvem antes de sobrescrevê-los",
   "Backups to keep per game (1–100)": "Backups mantidos por jogo (1–100)",
   "Each backup is a zip uploaded before a sync replaces saves, so syncing gets slower, especially after playing. Older backups are deleted once there are more than this; pinned backups are always kept.": "Cada backup é um zip enviado antes que uma sincronização substitua os saves, então sincronizar fica mais lento, principalmente depois de jogar. Os backups mais antigos são excluídos quando passam desse número; os fixados são sempre mantidos.",
-  "When off, a copy of this device's saves is still kept on this device before a download replaces them (the last {{.Count}}).": "Quando desativado, uma cópia ainda é guardada neste dispositivo antes que um download substitua os saves dele (as últimas {{.Count}}).",
+  "Copies to keep on this device per game (1–100)": "Cópias mantidas neste dispositivo por jogo (1–100)",
+  "When off, a copy of this device's saves is still kept on this device before a download replaces them, as many as set above.": "Quando desativado, uma cópia ainda é guardada neste dispositivo antes que um download substitua os saves dele, tantas quanto o número acima.",
   "If you keep this device's saves in a conflict, the cloud saves they replace are still backed up in the cloud (the last {{.Count}}).": "Se em um conflito você mantiver os saves deste dispositivo, os saves da nuvem substituídos ainda são copiados para a nuvem (as últimas {{.Count}}).",
   "Open copies on this device": "Abrir as cópias deste dispositivo",
   "Wine prefix": "Prefixo do Wine",

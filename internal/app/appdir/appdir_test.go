@@ -33,6 +33,26 @@ func TestSettingsDefaultsAndRetention(t *testing.T) {
 	require.True(t, got.CoversLocalOnly)
 }
 
+// The number of safety copies is the engine's default (0) until chosen, and
+// survives a reload; a negative one is the default.
+func TestSettingsSafetyCopies(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "settings.json")
+	st, err := OpenSettings(path)
+	require.NoError(t, err)
+	require.Zero(t, st.Get().SafetyCopies, "first-run default")
+
+	s := st.Get()
+	s.SafetyCopies = 12
+	require.NoError(t, st.Update(s))
+	st2, err := OpenSettings(path)
+	require.NoError(t, err)
+	require.Equal(t, 12, st2.Get().SafetyCopies)
+
+	s.SafetyCopies = -3
+	require.NoError(t, st2.Update(s))
+	require.Zero(t, st2.Get().SafetyCopies)
+}
+
 func TestSettingsTheme(t *testing.T) {
 	st, err := OpenSettings(filepath.Join(t.TempDir(), "settings.json"))
 	require.NoError(t, err)

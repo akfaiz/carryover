@@ -35,7 +35,7 @@ func fullDeck(t *testing.T, cloudBackups bool) (cloudSaves string, deck *Engine,
 	pc.Retention = 0 // only the Deck's copies count here
 	keep := deck.Retention
 	if !cloudBackups {
-		deck.Retention, keep = 0, SafetyKeep
+		deck.Retention, keep = 0, DefaultSafetyKeep
 		deck.SafetyDir = filepath.Join(t.TempDir(), "safety")
 	}
 	pcSaves := pcJob.Slots[0].LocalPath
@@ -68,7 +68,7 @@ func TestFailedPullKeepsOlderCopies(t *testing.T) {
 			// The manifest lists a file the cloud doesn't have.
 			require.NoError(t, os.Remove(filepath.Join(cloudSaves, "a.sav")))
 
-			for range SafetyKeep + 1 {
+			for range DefaultSafetyKeep + 1 {
 				_, _, err := deck.Sync(context.Background(), job, ResolveAuto)
 				require.Error(t, err)
 				time.Sleep(2 * time.Millisecond)
