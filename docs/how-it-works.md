@@ -41,7 +41,7 @@ flowchart TD
    - With **"Back up saves to the cloud before they're overwritten"** turned on in Settings (off by default,
      because the upload slows syncs), it is zipped into the game's cloud backups. The last N are kept.
    - With it off, a download that would replace this device's saves first zips them on the device
-     (the last 5 per game). Nothing is uploaded.
+     (the last 5 per game; Settings sets how many, 1–100). Nothing is uploaded.
    - With it off, **keeping this device's saves in a conflict still backs up the cloud saves** in the cloud, because
      this device never had them (the last 5 per game). So does forcing an upload over newer cloud saves
      (`carryover sync <game> --push`).

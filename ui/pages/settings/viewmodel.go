@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/akfaiz/carryover/internal/app/appdir"
+	"github.com/akfaiz/carryover/internal/cloudsync/syncer"
 )
 
 // DefaultRetention is the backup count offered when cloud backups are turned on.
@@ -34,9 +35,12 @@ func ParseRetention(s string) (int, error) {
 // Form is what the form shows right now. The SteamGridDB key is not in it: it
 // is the saved one until its own button is pressed (ViewModel.SaveKey).
 type Form struct {
-	DeviceName   string
-	BackupsOn    bool
-	Retention    string // the text of the field; only read while BackupsOn
+	DeviceName string
+	BackupsOn  bool
+	Retention  string // the text of the field; only read while BackupsOn
+	// SafetyCopies is the text of the field of copies kept on this device
+	// (1-100); only read while cloud backups are off, as only then are they taken.
+	SafetyCopies string
 	ShareLibrary bool
 	UploadCovers bool
 	Theme        string // a kit.Theme* setting (the system's is "")
@@ -97,6 +101,10 @@ func (vm *ViewModel) InitialRetention() int {
 	return vm.st.BackupRetention
 }
 
+// InitialSafetyCopies is the count of copies kept on this device that the field
+// starts with: the chosen one, or the default.
+func (vm *ViewModel) InitialSafetyCopies() int { return syncer.SafetyKeepOf(vm.st.SafetyCopies) }
+
 // KeyDirty reports whether the typed SteamGridDB key differs from the saved one
 // (so its Save button can be pressed).
 func (vm *ViewModel) KeyDirty(typed string) bool {
@@ -112,6 +120,15 @@ func (vm *ViewModel) Collect(f Form) (next appdir.Settings, ok bool, err error) 
 		if n, err = ParseRetention(f.Retention); err != nil {
 			return vm.st, false, err
 		}
+	} else {
+		var copies int
+		if copies, err = ParseRetention(f.SafetyCopies); err != nil {
+			return vm.st, false, err
+		}
+		if copies == syncer.SafetyKeepOf(0) {
+			copies = 0 // the default stays unset, as it was
+		}
+		next.SafetyCopies = copies
 	}
 	if dev := strings.TrimSpace(f.DeviceName); dev != "" {
 		next.DeviceName = dev

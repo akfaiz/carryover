@@ -50,6 +50,9 @@ type Engine struct {
 	// SafetyDir holds safety copies of this device's saves, taken before a
 	// download replaces them while cloud backups are off ("" = none).
 	SafetyDir string
+	// SafetyKeep is how many safety copies are kept per game (0 =
+	// DefaultSafetyKeep).
+	SafetyKeep int
 	// WriteFormat is how a push stores the files (FormatRaw, FormatZstd).
 	// Every format is read; a push to a folder in another format uploads all
 	// of it again in this one.

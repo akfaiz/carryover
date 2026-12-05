@@ -53,6 +53,7 @@ type formState struct {
 	name, id  string
 	backups   bool
 	retention string
+	copies    string // safety copies kept on this device
 	theme     string // a kit.Theme* setting
 	language  string
 	channel   string // the update channel
@@ -117,7 +118,8 @@ func (p *Page) load(st appdir.Settings, devs []services.DeviceView) {
 	p.f = formState{
 		name: st.DeviceName, id: st.DeviceID,
 		backups: st.BackupRetention > 0, retention: strconv.Itoa(p.vm.InitialRetention()),
-		theme: st.Theme, language: st.Language,
+		copies: strconv.Itoa(p.vm.InitialSafetyCopies()),
+		theme:  st.Theme, language: st.Language,
 		share: st.SyncLibrary, covers: !st.CoversLocalOnly, key: st.SteamGridDBKey,
 		channel: st.UpdateChannel, autoCheck: !st.NoUpdateCheck,
 	}
@@ -140,7 +142,7 @@ func (p *Page) load(st appdir.Settings, devs []services.DeviceView) {
 // read is the form as the fields show it now.
 func (p *Page) read() Form {
 	return Form{
-		DeviceName: p.f.name, BackupsOn: p.f.backups, Retention: p.f.retention,
+		DeviceName: p.f.name, BackupsOn: p.f.backups, Retention: p.f.retention, SafetyCopies: p.f.copies,
 		ShareLibrary: p.f.share, UploadCovers: p.f.covers,
 		Language: p.f.language, Theme: p.f.theme, ThemeChosen: true,
 		UpdateChannel: p.f.channel, CheckUpdates: p.f.autoCheck,
@@ -156,7 +158,7 @@ func (p *Page) watch() {
 	if cur == p.seen {
 		return
 	}
-	quiet := func(f Form) Form { f.DeviceName, f.Retention = "", ""; return f }
+	quiet := func(f Form) Form { f.DeviceName, f.Retention, f.SafetyCopies = "", "", ""; return f }
 	if quiet(cur) != quiet(p.seen) {
 		p.seen = cur
 		p.commit()
@@ -233,18 +235,21 @@ func (p *Page) moreCards(c *ui.Context) {
 		// stored as 0; turning them back on starts from the default count.
 		p.check(c, "backups", &f.backups, i18n.L("Back up saves to the cloud before they're overwritten"),
 			i18n.L("Keeps older versions of your saves in the cloud, so a sync that went wrong can be undone."), false)
-		if f.backups {
-			kit.Labeled(c, i18n.L("Backups to keep per game (1–100)"), func() {
-				p.field(c, "retention", &f.retention, "").Width(120)
-				if _, err := ParseRetention(f.retention); err != nil {
-					kit.Danger(c, i18n.Err(words(err)))
-				}
-			})
+		// Off, copies are kept on this device instead (safety copies): their
+		// count shows in place of the cloud one.
+		key, label, field := "retention", i18n.L("Backups to keep per game (1–100)"), &f.retention
+		if !f.backups {
+			key, label, field = "copies", i18n.L("Copies to keep on this device per game (1–100)"), &f.copies
 		}
+		kit.Labeled(c, label, func() {
+			p.field(c, key, field, "").Width(120)
+			if _, err := ParseRetention(*field); err != nil {
+				kit.Danger(c, i18n.Err(words(err)))
+			}
+		})
 		components.Help(c, p.u, i18n.L("Backups make syncing a little slower."),
 			i18n.L("Each backup is a zip uploaded before a sync replaces saves, so syncing gets slower, especially after playing. Older backups are deleted once there are more than this; pinned backups are always kept."),
-			i18n.L("When off, a copy of this device's saves is still kept on this device before a download replaces them (the last {{.Count}}).",
-				map[string]any{"Count": syncer.SafetyKeep}),
+			i18n.L("When off, a copy of this device's saves is still kept on this device before a download replaces them, as many as set above."),
 			i18n.L("If you keep this device's saves in a conflict, the cloud saves they replace are still backed up in the cloud (the last {{.Count}}).",
 				map[string]any{"Count": syncer.ConflictKeep}))
 	})

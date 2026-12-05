@@ -58,7 +58,10 @@
   "Change game": "Ganti game",
   "Pick an image in each tab you want, then press Done. Art by the SteamGridDB community.": "Pilih gambar di tab mana pun yang Anda inginkan, lalu tekan Selesai. Artwork dari komunitas SteamGridDB.",
   "Backups": "Cadangan",
-  "Cloud backups are off. Before a download replaces this device's saves, a copy is kept on this device (the last {{.Count}}). Turn on cloud backups in Settings to keep backups in the cloud.": "Cadangan cloud nonaktif. Sebelum unduhan menggantikan save di perangkat ini, salinannya disimpan di perangkat ini ({{.Count}} terakhir). Aktifkan cadangan cloud di Pengaturan untuk menyimpan cadangan di cloud.",
+  "The last {{.Count}} copy is kept. Turn on cloud backups in Settings to keep backups in the cloud.": {
+    "one": "{{.Count}} salinan terakhir disimpan. Aktifkan cadangan cloud di Pengaturan untuk menyimpan cadangan di cloud.",
+    "other": "{{.Count}} salinan terakhir disimpan. Aktifkan cadangan cloud di Pengaturan untuk menyimpan cadangan di cloud."
+  },
   "Both changed since the last sync. Choose which to keep.": "Keduanya berubah sejak sinkronisasi terakhir. Pilih mana yang dipertahankan.",
   "Browse…": "Jelajahi…",
   "Cancel": "Batal",
@@ -302,7 +305,8 @@
   "Back up saves to the cloud before they're overwritten": "Cadangkan save ke cloud sebelum ditimpa",
   "Backups to keep per game (1–100)": "Cadangan yang disimpan per game (1–100)",
   "Each backup is a zip uploaded before a sync replaces saves, so syncing gets slower, especially after playing. Older backups are deleted once there are more than this; pinned backups are always kept.": "Setiap cadangan berupa file zip yang diunggah sebelum sinkronisasi menggantikan save, sehingga sinkronisasi jadi lebih lambat, terutama setelah bermain. Cadangan lama dihapus jika jumlahnya melebihi batas ini; cadangan yang disematkan selalu disimpan.",
-  "When off, a copy of this device's saves is still kept on this device before a download replaces them (the last {{.Count}}).": "Saat nonaktif, salinan save di perangkat ini tetap disimpan di perangkat ini sebelum unduhan menggantikannya ({{.Count}} terakhir).",
+  "Copies to keep on this device per game (1–100)": "Salinan yang disimpan di perangkat ini per game (1–100)",
+  "When off, a copy of this device's saves is still kept on this device before a download replaces them, as many as set above.": "Saat nonaktif, salinan save di perangkat ini tetap disimpan di perangkat ini sebelum unduhan menggantikannya, sebanyak jumlah yang diatur di atas.",
   "If you keep this device's saves in a conflict, the cloud saves they replace are still backed up in the cloud (the last {{.Count}}).": "Jika Anda mempertahankan save perangkat ini saat konflik, save cloud yang digantikan tetap dicadangkan di cloud ({{.Count}} terakhir).",
   "Open copies on this device": "Buka salinan di perangkat ini",
   "Wine prefix": "Prefiks Wine",

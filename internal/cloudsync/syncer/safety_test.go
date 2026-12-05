@@ -102,20 +102,42 @@ func TestPullKeepsSafetyCopy(t *testing.T) {
 	require.Empty(t, names, "safety copies after delete")
 }
 
-// Downloads that work keep only the newest safety copies.
+// Downloads that work keep only the newest safety copies: as many as the
+// user chose, or DefaultSafetyKeep.
 func TestSafetyCopiesArePruned(t *testing.T) {
-	cloudDir := setupCloud(t)
-	pc, pcJob := newDevice(t, cloudDir, "pc")
-	deck, deckJob := newDevice(t, cloudDir, "deck")
-	deck.Retention = 0
-	deck.SafetyDir = filepath.Join(t.TempDir(), "safety")
-	for i := range SafetyKeep + 3 { // the first download has nothing to keep
-		write(t, pcJob.Slots[0].LocalPath, "a.sav", "a-"+string(rune('a'+i)))
-		mustSync(t, pc, pcJob, ResolveAuto, ActionPush)
-		mustSync(t, deck, deckJob, ResolveAuto, ActionPull)
-		time.Sleep(2 * time.Millisecond) // names have ms precision
+	for _, tc := range []struct {
+		name      string
+		set, keep int
+		downloads int
+	}{
+		{"default", 0, DefaultSafetyKeep, DefaultSafetyKeep + 3},
+		{"chosen", 2, 2, 5},
+		{"over the most", MaxSafetyKeep + 1, 4, 5}, // fewer copies than kept: none pruned
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			cloudDir := setupCloud(t)
+			pc, pcJob := newDevice(t, cloudDir, "pc")
+			deck, deckJob := newDevice(t, cloudDir, "deck")
+			deck.Retention, deck.SafetyKeep = 0, tc.set
+			deck.SafetyDir = filepath.Join(t.TempDir(), "safety")
+			for i := range tc.downloads {
+				write(t, pcJob.Slots[0].LocalPath, "a.sav", "a-"+string(rune('a'+i)))
+				mustSync(t, pc, pcJob, ResolveAuto, ActionPush)
+				mustSync(t, deck, deckJob, ResolveAuto, ActionPull)
+				time.Sleep(2 * time.Millisecond) // names have ms precision
+			}
+			names, err := deck.safetyNames(deckJob.GameID)
+			require.NoError(t, err)
+			require.Len(t, names, tc.keep) // the first download has nothing to keep
+		})
 	}
-	names, err := deck.safetyNames(deckJob.GameID)
-	require.NoError(t, err)
-	require.Len(t, names, SafetyKeep)
+}
+
+// The number of safety copies kept is the chosen one, never more than
+// MaxSafetyKeep; 0 or less is the default.
+func TestSafetyKeep(t *testing.T) {
+	for set, want := range map[int]int{0: DefaultSafetyKeep, -1: DefaultSafetyKeep, 1: 1, 12: 12, MaxSafetyKeep + 5: MaxSafetyKeep} {
+		require.Equal(t, want, (&Engine{SafetyKeep: set}).safetyKeep(), "SafetyKeep %d", set)
+		require.Equal(t, want, SafetyKeepOf(set), "SafetyKeepOf(%d)", set)
+	}
 }

@@ -2,12 +2,14 @@ package settings
 
 import (
 	"errors"
+	"strconv"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/akfaiz/carryover/internal/app/appdir"
+	"github.com/akfaiz/carryover/internal/cloudsync/syncer"
 )
 
 // harness runs saves when the test says so, and records what the page was told.
@@ -27,7 +29,7 @@ type harness struct {
 
 func newHarness(st appdir.Settings) *harness {
 	h := &harness{stored: st}
-	h.form = Form{DeviceName: st.DeviceName, BackupsOn: st.BackupRetention > 0, Retention: "5",
+	h.form = Form{DeviceName: st.DeviceName, BackupsOn: st.BackupRetention > 0, Retention: "5", SafetyCopies: "5",
 		ShareLibrary: st.SyncLibrary, UploadCovers: !st.CoversLocalOnly, Theme: st.Theme, ThemeChosen: true, Language: st.Language,
 		UpdateChannel: st.UpdateChannel, CheckUpdates: !st.NoUpdateCheck}
 	h.vm = NewViewModel(Deps{
@@ -93,7 +95,7 @@ func TestCollect(t *testing.T) {
 	assert.Equal(t, "id", next.Language)
 	assert.Equal(t, "key", next.SteamGridDBKey, "the key is the saved one")
 
-	next, _, _ = vm.Collect(Form{DeviceName: "   ", BackupsOn: false, Retention: "garbage"})
+	next, _, _ = vm.Collect(Form{DeviceName: "   ", BackupsOn: false, Retention: "garbage", SafetyCopies: "5"})
 	assert.Equal(t, "Deck", next.DeviceName, "a blank name keeps the old one")
 	assert.Zero(t, next.BackupRetention, "backups off is stored as 0 whatever the field says")
 	assert.Equal(t, "dark", next.Theme, "no choice leaves the theme as it is")
@@ -106,9 +108,44 @@ func TestCollectRejectsABadRetentionOnlyWhileBackupsAreOn(t *testing.T) {
 	assert.False(t, ok)
 	require.ErrorIs(t, err, ErrRetention)
 
-	_, ok, err = vm.Collect(Form{BackupsOn: false, Retention: "0"})
+	_, ok, err = vm.Collect(Form{BackupsOn: false, Retention: "0", SafetyCopies: "5"})
 	assert.True(t, ok)
 	assert.NoError(t, err)
+}
+
+// The copies kept on this device are read while cloud backups are off (only
+// then are they taken); the default count stays stored as unset.
+func TestCollectSafetyCopies(t *testing.T) {
+	vm := newHarness(appdir.Settings{DeviceName: "Deck", SafetyCopies: 7}).vm
+	assert.Equal(t, 7, vm.InitialSafetyCopies())
+	assert.Equal(t, syncer.DefaultSafetyKeep, newHarness(appdir.Settings{}).vm.InitialSafetyCopies())
+
+	next, ok, err := vm.Collect(Form{SafetyCopies: " 12 "})
+	require.NoError(t, err)
+	require.True(t, ok)
+	assert.Equal(t, 12, next.SafetyCopies)
+
+	next, _, _ = vm.Collect(Form{SafetyCopies: strconv.Itoa(syncer.DefaultSafetyKeep)})
+	assert.Zero(t, next.SafetyCopies, "the default is stored as unset")
+
+	for _, bad := range []string{"", "0", "101", "many"} {
+		_, ok, err = vm.Collect(Form{SafetyCopies: bad})
+		assert.False(t, ok, bad)
+		require.ErrorIs(t, err, ErrRetention, bad)
+	}
+
+	next, ok, err = vm.Collect(Form{BackupsOn: true, Retention: "3", SafetyCopies: "garbage"})
+	require.NoError(t, err)
+	require.True(t, ok)
+	assert.Equal(t, 7, next.SafetyCopies, "kept while cloud backups are on")
+}
+
+// The default count, shown in the field, doesn't count as a change.
+func TestCommitSavesNothingForTheDefaultSafetyCopies(t *testing.T) {
+	h := newHarness(appdir.Settings{DeviceName: "Deck"})
+	h.form.SafetyCopies = strconv.Itoa(syncer.DefaultSafetyKeep)
+	h.vm.Commit(h.read)
+	assert.Empty(t, h.saved)
 }
 
 func TestCommitSavesWhatChangedAndTellsThePage(t *testing.T) {
@@ -218,10 +255,10 @@ func TestTheKeyHasItsOwnSave(t *testing.T) {
 func TestChoosingTheSystemThemeIsAChoice(t *testing.T) {
 	vm := newHarness(appdir.Settings{DeviceName: "Deck", Theme: "dark"}).vm
 
-	next, _, _ := vm.Collect(Form{ThemeChosen: true, Theme: ""})
+	next, _, _ := vm.Collect(Form{ThemeChosen: true, Theme: "", SafetyCopies: "5"})
 	assert.Empty(t, next.Theme)
 
-	next, _, _ = vm.Collect(Form{})
+	next, _, _ = vm.Collect(Form{SafetyCopies: "5"})
 	assert.Equal(t, "dark", next.Theme, "no choice leaves it")
 }
 

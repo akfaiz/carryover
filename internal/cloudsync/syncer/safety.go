@@ -18,11 +18,26 @@ import (
 // about to replace this device's saves, the saves are first zipped to
 // <SafetyDir>/<game>/<time>_<device>_safety.zip, in the same format as a cloud
 // backup. Writing a local zip costs no upload, so this is always on; the
-// newest SafetyKeep copies per game are kept. They are listed and restored
-// with the cloud backups (Backup.Local).
+// newest copies per game are kept (Engine.SafetyKeep). They are listed and
+// restored with the cloud backups (Backup.Local).
 
-// SafetyKeep is how many safety copies are kept per game.
-const SafetyKeep = 5
+// DefaultSafetyKeep is how many safety copies are kept per game unless the
+// user chose another number (Engine.SafetyKeep).
+const DefaultSafetyKeep = 5
+
+// MaxSafetyKeep is the most safety copies a user can keep per game.
+const MaxSafetyKeep = 100
+
+// SafetyKeepOf is how many safety copies are kept per game when the user chose
+// n: n itself, at most MaxSafetyKeep, or DefaultSafetyKeep for 0 (none chosen).
+func SafetyKeepOf(n int) int {
+	if n > 0 {
+		return min(n, MaxSafetyKeep)
+	}
+	return DefaultSafetyKeep
+}
+
+func (e *Engine) safetyKeep() int { return SafetyKeepOf(e.SafetyKeep) }
 
 // kindSafety is the backup kind of a safety copy.
 const kindSafety = "safety"
@@ -98,14 +113,14 @@ func (e *Engine) isSafetyCopy(gameID, name string) bool {
 	return err == nil && slices.Contains(names, name)
 }
 
-// pruneSafety deletes the oldest safety copies beyond SafetyKeep. Errors are
-// ignored: they are pruned again after the next copy.
+// pruneSafety deletes the oldest safety copies beyond the number kept. Errors
+// are ignored: they are pruned again after the next copy.
 func (e *Engine) pruneSafety(gameID string) {
 	names, err := e.safetyNames(gameID)
 	if err != nil {
 		return
 	}
-	for len(names) > SafetyKeep {
+	for keep := e.safetyKeep(); len(names) > keep; {
 		_ = os.Remove(e.safetyPath(gameID, names[0]))
 		names = names[1:]
 	}

@@ -144,11 +144,12 @@ func (c *Core) Engine() (*syncer.Engine, error) {
 		return nil, err
 	}
 	return &syncer.Engine{
-		Client:    cl,
-		States:    c.States,
-		Device:    syncer.Device{ID: s.DeviceID, Name: s.DeviceName},
-		Retention: s.BackupRetention,
-		SafetyDir: c.Dirs.SafetyDir(),
+		Client:     cl,
+		States:     c.States,
+		Device:     syncer.Device{ID: s.DeviceID, Name: s.DeviceName},
+		Retention:  s.BackupRetention,
+		SafetyDir:  c.Dirs.SafetyDir(),
+		SafetyKeep: s.SafetyCopies,
 		// Every release since the one that started reading them reads
 		// compressed cloud saves; a game's folder is converted on its next push.
 		WriteFormat: syncer.FormatZstd,
