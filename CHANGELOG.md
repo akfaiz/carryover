@@ -11,6 +11,9 @@ All notable changes to Carryover are listed here. The format follows
 
 - A game whose save location has no folder set on this device yet starts anyway, without syncing, instead of
   failing. This is common for a new game on Linux, where Proton creates the save folder only once the game has run.
+- A game started from a Steam shortcut that wraps it (`carryover run … -- %command%`) runs in the shortcut's
+  "Start In" folder. Under Proton it ran in a folder of Steam's tools, so games that load their files from
+  their own folder failed to start.
 
 ## [0.8.1] - 2026-12-02
 

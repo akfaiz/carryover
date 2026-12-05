@@ -635,8 +635,7 @@ func (c *Core) emulatorSpec(game library.Game, dev library.DeviceConfig, opt Run
 	ed, ok := emu.Device(c.DeviceID())
 	spec := launcher.Spec{WaitProcess: ed.WaitProcess, Env: ed.Env}
 	if len(opt.Command) > 0 {
-		spec.Exe, spec.Args = opt.Command[0], opt.Command[1:]
-		return spec, nil
+		return commandSpec(spec, opt.Command), nil
 	}
 	if !ok || ed.Exe == "" {
 		return spec, msg.SetupNoExecutable.Err("Name", emu.Name)
@@ -684,6 +683,20 @@ func (c *Core) rememberProfile(game library.Game, emuID string) {
 	_, _ = c.Library.UpdateDevice(game.ID, c.DeviceID(), func(d *library.DeviceConfig) { d.LastEmulator = emuID })
 }
 
+// commandSpec is the launch of a command given by Steam (%command%). It runs in
+// the folder Carryover was started in, which Steam set to the shortcut's
+// "Start In" (the game's folder), as it would start the command itself. Under
+// Proton the command begins with Steam's own tools (steam-launch-wrapper), so
+// the folder of its first program, the default for a launch, isn't the game's
+// and a game that opens its files by relative path fails to start.
+func commandSpec(spec launcher.Spec, command []string) launcher.Spec {
+	spec.Exe, spec.Args = command[0], command[1:]
+	if wd, err := os.Getwd(); err == nil {
+		spec.WorkDir = wd
+	}
+	return spec
+}
+
 func (c *Core) launchSpec(game library.Game, dev library.DeviceConfig, opt RunOptions, emuID string) (launcher.Spec, error) {
 	if emuID != "" {
 		return c.emulatorSpec(game, dev, opt, emuID)
@@ -691,8 +704,7 @@ func (c *Core) launchSpec(game library.Game, dev library.DeviceConfig, opt RunOp
 	pctx := c.PathContext(game)
 	spec := launcher.Spec{WaitProcess: dev.WaitProcess, Env: dev.Env}
 	if len(opt.Command) > 0 {
-		spec.Exe, spec.Args = opt.Command[0], opt.Command[1:]
-		return spec, nil
+		return commandSpec(spec, opt.Command), nil
 	}
 	if dev.Exe == "" {
 		return spec, msg.SetupNoExecutable.Err("Name", game.Name)
