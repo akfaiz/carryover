@@ -1,6 +1,8 @@
 package game
 
 import (
+	"runtime"
+
 	"github.com/egoist/mygo/ui"
 
 	"github.com/akfaiz/carryover/services"
@@ -66,7 +68,11 @@ func (p *Page) hero(c *ui.Context, orig, g services.GameView, profs []profileEnt
 		kit.Small(c, i18n.L("To sync saves, set up cloud storage on the Cloud page.")).Wrap()
 	}
 	if steamLaunched && g.Ready && services.SteamRunURL(orig) == "" {
-		kit.Callout(c, kit.BadgeInfo, kit.IconInfo, i18n.L("This game is launched from Steam on this device (Proton). Use “Add to Steam” below, then start it from Steam."), nil)
+		text := i18n.L("This game is launched from Steam on this device. Use “Add to Steam” below, then start it from Steam.")
+		if runtime.GOOS == "linux" { // Proton exists only there
+			text = i18n.L("This game is launched from Steam on this device (Proton). Use “Add to Steam” below, then start it from Steam.")
+		}
+		kit.Callout(c, kit.BadgeInfo, kit.IconInfo, text, nil)
 	}
 	if p.vm.busy == "delete" {
 		kit.BusyLine(c, i18n.L("Deleting…"))

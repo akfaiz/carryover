@@ -16,6 +16,7 @@ All notable changes to Carryover are listed here. The format follows
   their own folder failed to start.
 - In Steam Deck Game Mode, the Carryover window of a game started from a Steam shortcut now shows while it syncs
   before and after the game. The screen stayed black until the sync was done.
+- On Windows, the Steam shortcut options and the game page no longer mention Proton, which exists only on Linux.
 
 ## [0.8.1] - 2026-12-02
 
