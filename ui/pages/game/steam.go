@@ -160,17 +160,17 @@ func (p *Page) steamForm(c *ui.Context, o steamFormOpts) {
 		default:
 			modes := &kit.Choice{}
 			modes.Add("direct", i18n.L("Run Carryover (it starts the game)"))
-			if runtime.GOOS == "darwin" { // no Proton on macOS
-				modes.Add("steamwrap", i18n.L("Run the game, wrapped by Carryover"))
-			} else {
+			if runtime.GOOS == "linux" { // Proton exists only there
 				modes.Add("steamwrap", i18n.L("Run the game exe, wrapped by Carryover (pick Proton in Steam)"))
+			} else {
+				modes.Add("steamwrap", i18n.L("Run the game, wrapped by Carryover"))
 			}
 			kit.Labeled(c, i18n.L("Shortcut type"), func() {
 				kit.SelectOf(c, nav, "steam-mode", i18n.L("Shortcut type"), modes, o.Mode, o.OnMode)
 			})
 		}
 		throughLauncher := g.Device.LaunchMode == "heroic" || g.Device.LaunchMode == "lutris" || g.Device.LaunchMode == "bottles"
-		if o.Mode == "steamwrap" && !throughLauncher && runtime.GOOS != "darwin" {
+		if o.Mode == "steamwrap" && !throughLauncher && runtime.GOOS == "linux" {
 			t := i18n.L("After adding, open the shortcut's Properties → Compatibility in Steam and force a Proton version. Its save prefix is available as {{.Token}}.",
 				map[string]any{"Token": "{proton:shortcut}"})
 			if g.Device.SteamAppID != "" {

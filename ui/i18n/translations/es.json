@@ -220,6 +220,7 @@
   "Testing…": "Probando…",
   "This device": "Este dispositivo",
   "This game is launched from Steam on this device (Proton). Use “Add to Steam” below, then start it from Steam.": "En este dispositivo, el juego se inicia desde Steam (Proton). Usa “Añadir a Steam” más abajo y luego inícialo desde Steam.",
+  "This game is launched from Steam on this device. Use “Add to Steam” below, then start it from Steam.": "En este dispositivo, el juego se inicia desde Steam. Usa “Añadir a Steam” más abajo y luego inícialo desde Steam.",
   "This provider isn't included in Carryover": "Carryover no incluye este proveedor",
   "Unlink": "Desvincular",
   "Unresolved save conflict. Compare with cloud to choose a version.": "Conflicto de partidas sin resolver. Compara con la nube para elegir una versión.",
