@@ -2,6 +2,7 @@ package devices_test
 
 import (
 	"runtime"
+	"strings"
 	"testing"
 	"time"
 
@@ -70,6 +71,11 @@ func TestOtherDevicesCanBeForgotten(t *testing.T) {
 	require.NoError(t, h.Tester.Click("Forget…"))
 	settle(h)
 	assert.Contains(t, h.Texts(), "Forget device")
+	warned := false
+	for _, text := range h.Texts() {
+		warned = warned || strings.Contains(text, "so it may still be in use")
+	}
+	assert.True(t, warned, "set up just now: it may be in use")
 	h.Click("Forget")
 	settle(h)
 	assert.Contains(t, h.Texts(), "Device forgotten")

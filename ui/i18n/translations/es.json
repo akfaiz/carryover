@@ -573,6 +573,7 @@
   "Forget…": "Olvidar…",
   "Forget device": "Olvidar dispositivo",
   "Remove {{.Name}} and its game and emulator settings from the library on every device? Its cloud saves and backups are kept. Only forget a device you no longer use: one still in use loses its setup too.": "¿Quitar {{.Name}} y sus ajustes de juegos y emuladores de la biblioteca en todos los dispositivos? Sus partidas y copias en la nube se conservan. Olvida solo un dispositivo que ya no uses: si aún se usa, también perderá su configuración.",
+  "{{.Name}} last changed its settings on {{.When}}, so it may still be in use. If you forget it, its games have to be set up on it again.": "{{.Name}} cambió sus ajustes por última vez el {{.When}}, así que puede que aún se use. Si lo olvidas, habrá que volver a configurar sus juegos en él.",
   "Forget": "Olvidar",
   "Device forgotten": "Dispositivo olvidado",
   "Devices": "Dispositivos",

@@ -8,4 +8,6 @@ type ConfirmOpts struct {
 	Check, Checked, KeptHint string
 	Action                   string // the danger button's label ("Delete" if empty)
 	OnConfirm                func(Checked bool)
+	// Warning, when set, stands out above Message.
+	Warning string
 }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.PhoneAndroid
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -37,6 +38,7 @@ import com.akfaiz.carryover.ui.components.SettingRow
 import com.akfaiz.carryover.ui.components.relativeTime
 import com.akfaiz.carryover.ui.kit.AppButton
 import com.akfaiz.carryover.ui.kit.BtnKind
+import com.akfaiz.carryover.ui.kit.Callout
 import com.akfaiz.carryover.ui.kit.Hint
 import com.akfaiz.carryover.ui.kit.LocalPageInsets
 import com.akfaiz.carryover.ui.kit.PageTopBar
@@ -117,6 +119,8 @@ fun DevicesScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
             stringResource(R.string.dialog_forget_device_text),
             stringResource(R.string.action_forget),
             danger = true,
+            // Set up there lately: it may still be in use, and would have to be set up again.
+            warning = if (d.recent) stringResource(R.string.device_forget_recent, deviceName(d), relativeTime(d.lastSeen)) else null,
             onConfirm = {
                 forget = null
                 vm.forgetDevice(d)
@@ -152,11 +156,17 @@ private fun ConfirmDeviceDialog(
     danger: Boolean,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
+    warning: String? = null,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
-        text = { Text(text) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (warning != null) Callout(Tone.Warn, Icons.Outlined.WarningAmber, warning)
+                Text(text)
+            }
+        },
         confirmButton = {
             AppButton(onClick = onConfirm, kind = if (danger) BtnKind.Danger else BtnKind.Primary) { Text(action) }
         },

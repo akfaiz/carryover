@@ -593,6 +593,7 @@
     <string name="device_unnamed">Perangkat tanpa nama</string>
     <string name="device_line">Perubahan terakhir %1$s · game: %2$d · emulator: %3$d</string>
     <string name="device_same_name">Nama sama dengan perangkat ini</string>
+    <string name="device_forget_recent">%1$s terakhir mengubah pengaturannya %2$s, jadi mungkin masih dipakai. Jika Anda melupakannya, game-gamenya harus diatur ulang di perangkat itu.</string>
     <string name="action_this_is_me">Ini saya</string>
     <string name="action_forget">Lupakan</string>
     <string name="dialog_reuse_device_title">Pakai pengaturan %1$s di sini?</string>

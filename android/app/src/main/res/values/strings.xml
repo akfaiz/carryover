@@ -626,6 +626,7 @@
     <string name="device_unnamed">Unnamed device</string>
     <string name="device_line">Last change %1$s · games: %2$d · emulators: %3$d</string>
     <string name="device_same_name">Same name as this device</string>
+    <string name="device_forget_recent">%1$s last changed its settings %2$s, so it may still be in use. If you forget it, its games have to be set up on it again.</string>
     <string name="action_this_is_me">This is me</string>
     <string name="action_forget">Forget</string>
     <string name="dialog_reuse_device_title">Use the settings of %1$s here?</string>
