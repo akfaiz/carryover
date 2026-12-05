@@ -569,6 +569,23 @@
         <item quantity="other">Copias en la nube activadas: se conservan las últimas %1$d de cada juego</item>
     </plurals>
     <string name="err_backups_setting">No se pudo guardar el ajuste</string>
+    <string name="setting_copies">Copias en este dispositivo</string>
+    <plurals name="setting_copies_on">
+        <item quantity="one">Conserva la última copia de cada juego (copias: %1$d)</item>
+        <item quantity="many">Conserva las últimas %1$d copias de cada juego</item>
+        <item quantity="other">Conserva las últimas %1$d copias de cada juego</item>
+    </plurals>
+    <plurals name="copies_keep">
+        <item quantity="one">Conservar la última copia (%1$d)</item>
+        <item quantity="many">Conservar las últimas %1$d copias</item>
+        <item quantity="other">Conservar las últimas %1$d copias</item>
+    </plurals>
+    <string name="dialog_copies_text">Mientras las copias en la nube están desactivadas, antes de que una descarga reemplace las partidas de este dispositivo se guarda una copia en él. Las más antiguas se eliminan cuando se supera el número que elijas.</string>
+    <plurals name="msg_copies_kept">
+        <item quantity="one">Se conserva en este dispositivo la última copia de cada juego (copias: %1$d)</item>
+        <item quantity="many">Se conservan en este dispositivo las últimas %1$d copias de cada juego</item>
+        <item quantity="other">Se conservan en este dispositivo las últimas %1$d copias de cada juego</item>
+    </plurals>
     <string name="setting_share_library">Compartir la biblioteca entre dispositivos</string>
     <string name="setting_share_library_hint">Los juegos, los emuladores y sus ajustes se sincronizan a través de la nube. Desactívalo para que esta biblioteca solo esté en este dispositivo.</string>
     <string name="setting_sync_covers">Sincronizar portadas e imágenes</string>

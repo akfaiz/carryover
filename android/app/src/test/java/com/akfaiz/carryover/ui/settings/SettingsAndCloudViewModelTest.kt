@@ -286,6 +286,14 @@ class SettingsAndCloudViewModelTest {
     }
 
     @Test
+    fun theCopiesKeptAreSavedAndSaid() {
+        val vm = settings()
+        vm.setCopiesKept(12)
+        assertEquals(12, vm.state.value.copiesKept)
+        assertEquals(listOf(h.plural(R.plurals.msg_copies_kept, 12, 12)), h.said)
+    }
+
+    @Test
     fun aBackupSettingTheCoreRefusesIsSaid() {
         val vm = settings()
         h.core.settingsCore.updateError = IllegalStateException("disk full")

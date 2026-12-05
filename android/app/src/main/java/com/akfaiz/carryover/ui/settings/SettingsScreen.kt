@@ -40,6 +40,7 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.QueryStats
 import androidx.compose.material.icons.outlined.SaveAlt
+import androidx.compose.material.icons.outlined.SdStorage
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.Timer
@@ -95,6 +96,7 @@ import com.akfaiz.carryover.ui.kit.dpadStart
 import com.akfaiz.carryover.ui.nav.Nav
 import com.akfaiz.carryover.ui.nav.Screen
 import com.akfaiz.carryover.ui.state.backupChoices
+import com.akfaiz.carryover.ui.state.copyChoices
 import java.io.File
 import kotlinx.coroutines.launch
 
@@ -116,6 +118,7 @@ fun SettingsScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
         }
     }
     var backupsDialog by rememberSaveable { mutableStateOf(false) }
+    var copiesDialog by rememberSaveable { mutableStateOf(false) }
     var devicesDialog by rememberSaveable { mutableStateOf(false) }
     val devices by vm.devices.collectAsStateWithLifecycle()
     // Read each time the page opens: another device may have changed the library meanwhile.
@@ -151,6 +154,15 @@ fun SettingsScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
                         },
                         onClick = { backupsDialog = true },
                     )
+                    // Copies are kept on this device only while cloud backups are off: their count shows then.
+                    if (state.backupsKept == 0) {
+                        SettingRow(
+                            Icons.Outlined.SdStorage,
+                            stringResource(R.string.setting_copies),
+                            pluralStringResource(R.plurals.setting_copies_on, state.copiesKept, state.copiesKept),
+                            onClick = { copiesDialog = true },
+                        )
+                    }
                     SettingRow(
                         Icons.Outlined.Group,
                         stringResource(R.string.setting_share_library),
@@ -311,6 +323,12 @@ fun SettingsScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
         BackupsDialog(state.backupsKept, onDismiss = { backupsDialog = false }) { keep ->
             backupsDialog = false
             vm.setBackupsKept(keep)
+        }
+    }
+    if (copiesDialog) {
+        CopiesDialog(state.copiesKept, onDismiss = { copiesDialog = false }) { keep ->
+            copiesDialog = false
+            vm.setCopiesKept(keep)
         }
     }
     if (graceDialog) {
@@ -581,6 +599,25 @@ private fun BackupsDialog(current: Int, onDismiss: () -> Unit, onPick: (Int) -> 
                     ChoiceRow(current == keep, { onPick(keep) }) {
                         Text(if (keep == 0) stringResource(R.string.backups_choice_off) else pluralStringResource(R.plurals.backups_keep, keep, keep))
                     }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { AppButton(onClick = onDismiss, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_cancel)) } },
+    )
+}
+
+/** How many copies of a game's saves to keep on this device while cloud backups are off (the desktop app's setting too). */
+@Composable
+private fun CopiesDialog(current: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.setting_copies)) },
+        text = {
+            Column {
+                Hint(stringResource(R.string.dialog_copies_text), Modifier.padding(bottom = 8.dp))
+                for (keep in copyChoices(current)) {
+                    ChoiceRow(current == keep, { onPick(keep) }) { Text(pluralStringResource(R.plurals.copies_keep, keep, keep)) }
                 }
             }
         },

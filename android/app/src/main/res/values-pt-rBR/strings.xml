@@ -569,6 +569,23 @@
         <item quantity="other">Backups na nuvem ativados: os últimos %1$d de cada jogo são mantidos</item>
     </plurals>
     <string name="err_backups_setting">Não foi possível salvar a configuração</string>
+    <string name="setting_copies">Cópias neste dispositivo</string>
+    <plurals name="setting_copies_on">
+        <item quantity="one">Mantém a última cópia de cada jogo (cópias: %1$d)</item>
+        <item quantity="many">Mantém as últimas %1$d cópias de cada jogo</item>
+        <item quantity="other">Mantém as últimas %1$d cópias de cada jogo</item>
+    </plurals>
+    <plurals name="copies_keep">
+        <item quantity="one">Manter a última cópia (%1$d)</item>
+        <item quantity="many">Manter as últimas %1$d cópias</item>
+        <item quantity="other">Manter as últimas %1$d cópias</item>
+    </plurals>
+    <string name="dialog_copies_text">Enquanto os backups na nuvem estão desativados, uma cópia dos saves deste dispositivo é guardada nele antes que um download os substitua. As mais antigas são excluídas quando passam do número escolhido.</string>
+    <plurals name="msg_copies_kept">
+        <item quantity="one">A última cópia de cada jogo é mantida neste dispositivo (cópias: %1$d)</item>
+        <item quantity="many">As últimas %1$d cópias de cada jogo são mantidas neste dispositivo</item>
+        <item quantity="other">As últimas %1$d cópias de cada jogo são mantidas neste dispositivo</item>
+    </plurals>
     <string name="setting_share_library">Compartilhar a biblioteca entre dispositivos</string>
     <string name="setting_share_library_hint">Jogos, emuladores e as configurações deles são sincronizados pela nuvem. Desative para manter esta biblioteca somente neste dispositivo.</string>
     <string name="setting_sync_covers">Sincronizar capas e artes</string>

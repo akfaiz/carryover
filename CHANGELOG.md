@@ -9,8 +9,8 @@ All notable changes to Carryover are listed here. The format follows
 
 ### Added
 
-- On the desktop, Settings sets how many copies of a game's saves are kept on this device (1–100, 5 by default).
-  These are the copies taken before a download replaces your saves while cloud backups are off.
+- Settings sets how many copies of a game's saves are kept on this device (1–100, 5 by default), on the desktop
+  and on Android. These are the copies taken before a download replaces your saves while cloud backups are off.
 
 ### Fixed
 

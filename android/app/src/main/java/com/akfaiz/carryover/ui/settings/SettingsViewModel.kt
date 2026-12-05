@@ -81,6 +81,16 @@ class SettingsViewModel(private val services: AppServices = AppServices.shared) 
         }
     }
 
+    /** Keeps the last [keep] copies of this device's saves on it per game, while cloud backups are off. */
+    fun setCopiesKept(keep: Int) {
+        viewModelScope.launch {
+            m.attempt(m.str(R.string.err_backups_setting)) {
+                repo.setCopiesKept(keep)
+                m.say(m.plural(R.plurals.msg_copies_kept, keep, keep))
+            }
+        }
+    }
+
     /** Opens a page (where to get a SteamGridDB key) in the browser. */
     fun openBrowser(url: String) = services.core.openBrowser(url)
 
