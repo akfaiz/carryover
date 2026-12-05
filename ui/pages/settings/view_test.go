@@ -46,14 +46,20 @@ func TestSettingsThemeSavesAtOnce(t *testing.T) {
 }
 
 // With cloud backups off, the copies kept on this device have a count of their
-// own, which saves; with them on, the cloud count shows in its place.
+// own, said right above it, which saves; with them on, the cloud count shows
+// in its place. The help under each speaks of the count shown.
 func TestSettingsSafetyCopies(t *testing.T) {
-	const copies, cloud = "Copies to keep on this device per game (1–100)", "Backups to keep per game (1–100)"
+	const copies, cloud = "Copies to keep per game (1–100)", "Backups to keep per game (1–100)"
+	const onDevice = "Before a download replaces this device's saves, a copy is kept on this device instead."
+	const pinned = "Older backups are deleted once there are more than this; pinned backups are always kept."
 	h := newHarness(t)
 	h.Tester.SetSize(1000, 3000)
 	h.Settle()
 	assert.Contains(t, h.Texts(), copies)
+	assert.Contains(t, h.Texts(), onDevice)
+	assert.Contains(t, h.Texts(), "Older copies are deleted once there are more than this.")
 	assert.NotContains(t, h.Texts(), cloud)
+	assert.NotContains(t, h.Texts(), pinned, "copies on this device can't be pinned")
 
 	h.Shell.Navigator().Handle([2]any{"set", "copies"}).Focus() // holding the default
 	h.Settle()
@@ -70,7 +76,9 @@ func TestSettingsSafetyCopies(t *testing.T) {
 	nav.Press(kit.PadAccept)
 	h.Settle()
 	assert.Contains(t, h.Texts(), cloud)
+	assert.Contains(t, h.Texts(), pinned)
 	assert.NotContains(t, h.Texts(), copies)
+	assert.NotContains(t, h.Texts(), onDevice)
 	assert.Equal(t, 8, h.Shell.Sync().GetSettings().SafetyCopies, "kept while cloud backups are on")
 }
 
