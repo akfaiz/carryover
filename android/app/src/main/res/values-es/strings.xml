@@ -781,6 +781,7 @@
     <string name="core_session_closed_synced">Juego cerrado, partidas sincronizadas</string>
     <string name="core_session_game_running">el juego ya se está ejecutando</string>
     <string name="core_session_no_emulator">Sin emulador</string>
+    <string name="core_session_no_path_no_sync">La ubicación de partidas \"%1$s\" no está configurada en este dispositivo: jugando sin sincronizar</string>
     <string name="core_session_offline_kept">Sin conexión: las partidas se quedan en este dispositivo y se subirán en la próxima sincronización</string>
     <string name="core_session_offline_no_sync">Sin conexión: jugando sin sincronizar</string>
     <string name="core_session_open">se está jugando a un juego o sus partidas aún no se han subido; inténtalo de nuevo cuando termine</string>

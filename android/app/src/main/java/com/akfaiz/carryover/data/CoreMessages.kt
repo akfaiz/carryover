@@ -130,6 +130,7 @@ internal val CORE_TEXTS: Map<String, CoreString> = mapOf(
     "session.closed_synced" to CoreString.Text(R.string.core_session_closed_synced),
     "session.game_running" to CoreString.Text(R.string.core_session_game_running),
     "session.no_emulator" to CoreString.Text(R.string.core_session_no_emulator),
+    "session.no_path_no_sync" to CoreString.Text(R.string.core_session_no_path_no_sync, "Slot"),
     "session.offline_kept" to CoreString.Text(R.string.core_session_offline_kept),
     "session.offline_no_sync" to CoreString.Text(R.string.core_session_offline_no_sync),
     "session.open" to CoreString.Text(R.string.core_session_open),

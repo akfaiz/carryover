@@ -784,6 +784,7 @@
     <string name="core_session_closed_synced">Game closed, saves synced</string>
     <string name="core_session_game_running">game is already running</string>
     <string name="core_session_no_emulator">Without an emulator</string>
+    <string name="core_session_no_path_no_sync">Save location \"%1$s\" isn\'t set on this device — playing without syncing</string>
     <string name="core_session_offline_kept">Offline — saves kept on this device; they upload on the next sync</string>
     <string name="core_session_offline_no_sync">Offline — playing without syncing</string>
     <string name="core_session_open">a game is being played, or its saves are not uploaded yet; try again once that is done</string>

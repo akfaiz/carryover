@@ -11,6 +11,7 @@ var (
 	SessionPlaying         = define("session.playing", "Playing {{.Name}}")
 	SessionPlayingOffline  = define("session.playing_offline", "Offline — playing {{.Name}} without syncing")
 	SessionOfflineNoSync   = define("session.offline_no_sync", "Offline — playing without syncing")
+	SessionNoPathNoSync    = define("session.no_path_no_sync", "Save location \"{{.Slot}}\" isn't set on this device — playing without syncing")
 	SessionOfflineKept     = define("session.offline_kept", "Offline — saves kept on this device; they upload on the next sync")
 	SessionCancelled       = define("session.cancelled", "Cancelled")
 	SessionChoose          = define("session.choose", "Choose how to play…")

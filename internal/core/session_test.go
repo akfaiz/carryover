@@ -121,6 +121,35 @@ func TestPlayCancelBeforeLaunch(t *testing.T) {
 	require.Empty(t, st.LastError, "cancel recorded as a sync error")
 }
 
+// A save location with no path on this device (a new game whose save folder
+// isn't there yet) doesn't stop the game: it plays without syncing, with no
+// failure prompt, sync error, session marker or cloud lock.
+func TestPlayWithUnsetSavePath(t *testing.T) {
+	c, id, saves, cloudDir := newPlayable(t)
+	network(t, c, true)
+	g := mustFind(t, c, id)
+	d := g.Devices[c.DeviceID()]
+	d.Paths = map[string]string{"saves": "  "}
+	g.Devices[c.DeviceID()] = d
+	_, err := c.Library.Save(g, c.DeviceID())
+	require.NoError(t, err)
+
+	ui := &recordUI{}
+	res, err := c.Play(context.Background(), id, RunOptions{}, ui)
+	require.NoError(t, err)
+	require.FileExists(t, filepath.Join(saves, "launched.txt"), "game didn't run")
+	require.Empty(t, res.PreAction, "synced before playing")
+	require.Empty(t, res.PostAction, "synced after playing")
+	require.NoError(t, res.PostError)
+	require.Zero(t, ui.failures, "asked about a sync failure")
+	require.Contains(t, ui.phases, "nosync")
+	require.NotContains(t, ui.phases, "sync")
+	st, _ := c.States.Load(id)
+	require.Empty(t, st.LastError)
+	require.NoFileExists(t, c.sessionMarkerPath(id))
+	require.NoDirExists(t, filepath.Join(cloudDir, "games", id))
+}
+
 // Cancelling the upload after playing keeps the game's run, uploads nothing
 // and isn't treated as a sync failure; the next sync uploads the saves.
 func TestPlayCancelUpload(t *testing.T) {

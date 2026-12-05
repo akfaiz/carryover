@@ -752,6 +752,7 @@
     <string name="core_session_closed_synced">Game ditutup, save tersinkron</string>
     <string name="core_session_game_running">game sedang berjalan</string>
     <string name="core_session_no_emulator">Tanpa emulator</string>
+    <string name="core_session_no_path_no_sync">Lokasi save \"%1$s\" belum diatur di perangkat ini — bermain tanpa sinkronisasi</string>
     <string name="core_session_offline_kept">Offline — save disimpan di perangkat ini; akan diunggah pada sinkronisasi berikutnya</string>
     <string name="core_session_offline_no_sync">Offline — bermain tanpa sinkronisasi</string>
     <string name="core_session_open">sebuah game sedang dimainkan, atau save-nya belum diunggah; coba lagi setelah selesai</string>
