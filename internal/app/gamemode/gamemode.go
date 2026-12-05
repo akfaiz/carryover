@@ -8,8 +8,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"os/exec"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -24,6 +26,23 @@ func Active() bool {
 // game (Big Picture on Windows, a shortcut on the Deck in either mode).
 func SteamLaunched() bool {
 	return os.Getenv("SteamGameId") != "" || os.Getenv("SteamClientLaunch") == "1"
+}
+
+// SteamAppID is the app id Steam launched this process as (0: none): a Steam
+// game's own, or a non-Steam shortcut's 32-bit id, which is the top half of
+// its 64-bit game id (SteamGameId). It is the id gamescope shows the windows
+// of while Steam runs that app.
+func SteamAppID() uint32 {
+	if id, err := strconv.ParseUint(os.Getenv("SteamGameId"), 10, 64); err == nil && id != 0 {
+		if id > math.MaxUint32 {
+			return uint32(id >> 32)
+		}
+		return uint32(id)
+	}
+	if id, err := strconv.ParseUint(os.Getenv("SteamAppId"), 10, 32); err == nil {
+		return uint32(id)
+	}
+	return 0
 }
 
 // BigPicture reports whether Steam started this process from Big Picture

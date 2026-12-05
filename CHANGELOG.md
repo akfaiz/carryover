@@ -14,6 +14,8 @@ All notable changes to Carryover are listed here. The format follows
 - A game started from a Steam shortcut that wraps it (`carryover run … -- %command%`) runs in the shortcut's
   "Start In" folder. Under Proton it ran in a folder of Steam's tools, so games that load their files from
   their own folder failed to start.
+- In Steam Deck Game Mode, the Carryover window of a game started from a Steam shortcut now shows while it syncs
+  before and after the game. The screen stayed black until the sync was done.
 
 ## [0.8.1] - 2026-12-02
 
