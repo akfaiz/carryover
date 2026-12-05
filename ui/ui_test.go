@@ -55,6 +55,7 @@ func TestPageForRoutes(t *testing.T) {
 		"/new/heroic/legendary":      "*editor.Page", // no app name: plain "new"
 		"/emulators":                 "*emulators.Page",
 		"/cloud":                     "*cloud.Page",
+		"/devices":                   "*devices.Page",
 		"/trash":                     "*trash.Page",
 		"/settings":                  "*settings.Page",
 	}
@@ -74,7 +75,7 @@ func TestShellOpensEveryPage(t *testing.T) {
 	h := newHarness(t)
 	g := h.AddGame("Some Game", t.TempDir())
 	for _, route := range []string{
-		"/", "/emulators", "/cloud", "/trash", "/settings",
+		"/", "/emulators", "/cloud", "/devices", "/trash", "/settings",
 		"/game/" + g.ID, "/edit/" + g.ID, "/new", "/new/emulator",
 	} {
 		h.Open(route)

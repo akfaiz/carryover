@@ -22,7 +22,7 @@ func (u *Shell) setWindowIcon() {
 }
 
 // sections are the sidebar's places, in order, for LB and RB.
-var sections = []string{"/", "/emulators", "/cloud", "/trash", "/settings"}
+var sections = []string{"/", "/emulators", "/cloud", "/devices", "/trash", "/settings"}
 
 // sectionOf is the sidebar place a route belongs to.
 func sectionOf(route string) string {

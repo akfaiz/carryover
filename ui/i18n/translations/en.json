@@ -563,6 +563,7 @@
   "Remove {{.Name}} and its game and emulator settings from the library on every device? Its cloud saves and backups are kept. Only forget a device you no longer use: one still in use loses its setup too.": "Remove {{.Name}} and its game and emulator settings from the library on every device? Its cloud saves and backups are kept. Only forget a device you no longer use: one still in use loses its setup too.",
   "Forget": "Forget",
   "Device forgotten": "Device forgotten",
+  "Devices": "Devices",
   "Same name as this device": "Same name as this device",
   "Refresh": "Refresh",
   "Choose": "Choose",

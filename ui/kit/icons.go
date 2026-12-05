@@ -24,6 +24,8 @@ var (
 	IconFolder = outline(`<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>`)
 	// IconFolderOpen is an open folder.
 	IconFolderOpen = outline(`<path d="M3 18V6a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v2"/><path d="M3 18l2.5-8h16L19 18z"/>`)
+	// IconDevices is a monitor with a phone in front of it: the devices.
+	IconDevices = outline(`<path d="M13 16H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v3M7 20h6M10 16v4"/><rect x="15" y="10" width="6" height="11" rx="1"/><path d="M18 18h.01"/>`)
 	// IconComputer is a monitor on a stand: an emulator.
 	IconComputer = outline(`<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>`)
 

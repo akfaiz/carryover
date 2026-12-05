@@ -6,6 +6,7 @@ import (
 
 	"github.com/akfaiz/carryover/ui/env"
 	"github.com/akfaiz/carryover/ui/pages/cloud"
+	"github.com/akfaiz/carryover/ui/pages/devices"
 	"github.com/akfaiz/carryover/ui/pages/editor"
 	"github.com/akfaiz/carryover/ui/pages/emulators"
 	"github.com/akfaiz/carryover/ui/pages/game"
@@ -31,7 +32,7 @@ func unescape(s string) string {
 //	                       /new/lutris/<config id> from Lutris,
 //	                       /new/heroic/<runner>/<app name, path-escaped> from Heroic,
 //	                       /new/bottles/<bottle>/<program id>, path-escaped, from Bottles
-//	/emulators /cloud /trash /settings
+//	/emulators /cloud /devices /trash /settings
 func pageFor(u env.Env, path string) env.Page {
 	parts := strings.Split(strings.Trim(path, "/"), "/")
 	arg := func(i int) string {
@@ -61,6 +62,8 @@ func pageFor(u env.Env, path string) env.Page {
 		return emulators.New(u)
 	case arg(0) == "cloud":
 		return cloud.New(u)
+	case arg(0) == "devices":
+		return devices.New(u)
 	case arg(0) == "trash":
 		return trash.New(u)
 	case arg(0) == "settings":

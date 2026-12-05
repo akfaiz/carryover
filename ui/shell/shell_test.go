@@ -31,7 +31,7 @@ func newHarness(t *testing.T) *uitest.Harness {
 
 func TestShellShowsTheSidebarAndThePage(t *testing.T) {
 	h := newHarness(t)
-	for _, want := range []string{"Carryover", "Library", "Emulators", "Cloud", "Trash", "Settings", "page /"} {
+	for _, want := range []string{"Carryover", "Library", "Emulators", "Cloud", "Devices", "Trash", "Settings", "page /"} {
 		assert.Contains(t, h.Texts(), want)
 	}
 }

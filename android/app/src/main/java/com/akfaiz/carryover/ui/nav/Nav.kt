@@ -17,6 +17,7 @@ sealed interface Screen {
     data class Emulator(val id: String) : Screen
     data object Cloud : Screen
     data object Trash : Screen
+    data object Devices : Screen
 
     /** The backups of one profile of a game (a game id, or `<game>.<emulator>`). */
     data class Backups(val key: String) : Screen
@@ -93,6 +94,7 @@ class Nav {
             is Screen.Emulator -> "emulator:${s.id}"
             Screen.Cloud -> "cloud"
             Screen.Trash -> "trash"
+            Screen.Devices -> "devices"
             is Screen.Backups -> "backups:${s.key}"
             is Screen.FindArt -> "findArt:${s.id}:${s.kind.wire}"
             Screen.AddRemote -> "addRemote"
@@ -109,6 +111,7 @@ class Nav {
             v.startsWith("emulator:") -> Screen.Emulator(v.removePrefix("emulator:"))
             v == "cloud" -> Screen.Cloud
             v == "trash" -> Screen.Trash
+            v == "devices" -> Screen.Devices
             v.startsWith("backups:") -> Screen.Backups(v.removePrefix("backups:"))
             v.startsWith("findArt:") -> v.removePrefix("findArt:").let { rest ->
                 val kind = ArtKind.entries.firstOrNull { it.wire == rest.substringAfterLast(':') } ?: ArtKind.Cover

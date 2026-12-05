@@ -621,7 +621,7 @@
     <string name="err_import_config">Não foi possível importar o arquivo</string>
     <string name="err_import_too_big">É grande demais para ser um rclone.conf</string>
     <string name="setting_devices">Outros dispositivos</string>
-    <string name="setting_devices_hint">Esqueça os dispositivos que você não usa mais</string>
+    <string name="devices_title">Dispositivos</string>
     <string name="setting_devices_earlier">Há uma instalação anterior deste dispositivo na lista: recupere as configurações dela</string>
     <string name="devices_intro">Dispositivos com jogos ou emuladores configurados na sua biblioteca. Uma instalação limpa do Carryover neste telefone mantém o dispositivo dele. Se aparecer uma instalação anterior (de antes desta versão ou de um build de depuração), escolha \"Sou eu\" para assumir as configurações dela.</string>
     <string name="devices_none">Nenhum outro dispositivo.</string>

@@ -9,7 +9,7 @@ import (
 func TestSectionOf(t *testing.T) {
 	for route, want := range map[string]string{
 		"/": "/", "/game/x": "/", "/edit/x": "/", "/new/emulator": "/",
-		"/emulators": "/emulators", "/cloud": "/cloud", "/settings": "/settings", "/trash": "/trash",
+		"/emulators": "/emulators", "/cloud": "/cloud", "/settings": "/settings", "/trash": "/trash", "/devices": "/devices",
 	} {
 		assert.Equal(t, want, sectionOf(route), route)
 	}

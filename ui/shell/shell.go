@@ -95,7 +95,7 @@ type Shell struct {
 	wrapFull, wrapGrown bool
 	stopPad             func()
 
-	sideH     [5]ui.Handle // the places of the sidebar
+	sideH     [6]ui.Handle // the places of the sidebar
 	exitH     ui.Handle
 	cloudH    ui.Handle
 	activityH [8]ui.Handle // running games, "Sync all"
@@ -404,6 +404,7 @@ func (u *Shell) sidebarPlaces() []sidebarPlace {
 		{"/", i18n.L("Library"), kit.IconLibrary, 0},
 		{"/emulators", i18n.L("Emulators"), kit.IconGamepad, 0},
 		{"/cloud", i18n.L("Cloud"), kit.IconCloud, 0},
+		{"/devices", i18n.L("Devices"), kit.IconDevices, 0},
 		{"/trash", i18n.L("Trash"), kit.IconTrash, u.store.TrashCount},
 		{"/settings", i18n.L("Settings"), kit.IconSettings, 0},
 	}
