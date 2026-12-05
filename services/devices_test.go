@@ -1,7 +1,9 @@
 package services
 
 import (
+	"runtime"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -58,4 +60,45 @@ func TestForgetAndReuseDevice(t *testing.T) {
 	g, err := e.c.Library.Get(e.id)
 	require.NoError(t, err)
 	assert.Equal(t, "/elsewhere", g.Devices[own].Paths["saves"], "the old install's settings were changed last")
+}
+
+// otherPlatform is a platform this device doesn't run on.
+func otherPlatform() string {
+	if runtime.GOOS == "android" {
+		return "windows"
+	}
+	return "android"
+}
+
+// Save folders differ from one platform to another: only a device on this
+// device's platform, or of unknown platform, can be taken over, and only it is
+// marked as an earlier install.
+func TestOnlyADeviceOfThisPlatformCanBeTakenOver(t *testing.T) {
+	e := newSyncEnv(t)
+	st := e.c.Settings.Get()
+	st.DeviceName = "Phone"
+	_, err := e.svc.SaveSettings(st)
+	require.NoError(t, err)
+	withDevice(t, e, "other", "Phone")
+	withDevice(t, e, "same", "Phone")
+	withDevice(t, e, "unknown", "Phone")
+	now := time.Now().UTC()
+	_, err = e.c.Library.RegisterDevice("other", "Phone", otherPlatform(), now)
+	require.NoError(t, err)
+	_, err = e.c.Library.RegisterDevice("same", "Phone", runtime.GOOS, now)
+	require.NoError(t, err)
+
+	byID := map[string]DeviceView{}
+	for _, d := range e.svc.Devices() {
+		byID[d.ID] = d
+	}
+	assert.False(t, byID["other"].CanReuse)
+	assert.False(t, byID["other"].SameName, "a device on another platform can't be this one")
+	assert.True(t, byID["same"].CanReuse)
+	assert.True(t, byID["same"].SameName)
+	assert.True(t, byID["unknown"].CanReuse, "an unknown platform may be this one")
+
+	require.ErrorIs(t, e.svc.ReuseDevice("other"), ErrOtherPlatform)
+	assert.True(t, e.c.Library.HasDevice("other"), "refused: nothing moved")
+	require.NoError(t, e.svc.ReuseDevice("same"))
 }

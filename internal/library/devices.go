@@ -152,6 +152,15 @@ func (s *Store) DeviceName(id, fallback string) string {
 	return fallback
 }
 
+// DevicePlatform returns the platform a device registered (a GOOS value), or
+// "" when it has no record or its record doesn't say (written before devices
+// registered their platform).
+func (s *Store) DevicePlatform(id string) string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.devices[id].Platform
+}
+
 // HasDevice reports whether the library knows a device: it has settings in a
 // game or an emulator, or a record that isn't forgotten.
 func (s *Store) HasDevice(id string) bool {

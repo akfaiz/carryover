@@ -151,19 +151,23 @@ func (p *Page) row(c *ui.Context, first bool, d services.DeviceView) {
 		kit.Small(c, i18n.L("Last change {{.When}} · games: {{.Games}} · emulators: {{.Emulators}}",
 			map[string]any{"When": components.FmtDate(d.LastSeen), "Games": d.Games, "Emulators": d.Emulators}))
 	}, func() {
-		button("reuse", kit.BtnSecondary, i18n.L("This is me…"), func() {
-			components.ConfirmDanger(p.u, components.ConfirmOpts{
-				Title: i18n.L("Use the settings of {{.Name}} here", map[string]any{"Name": name}),
-				Message: i18n.L("This device takes over the game and emulator settings of {{.Name}} (where both have settings for a game, the newer ones stay), and {{.Name}} is removed from the list on every device. Saves are not touched.",
-					map[string]any{"Name": name}),
-				Action: i18n.L("This is me"),
-				OnConfirm: func(bool) {
-					p.vm.Reuse(d.ID, func() {
-						p.u.Toast(i18n.L("This device now has the settings of {{.Name}}.", map[string]any{"Name": name}), kit.ToastOK)
-					})
-				},
+		// Only a device on this platform can be this one: save folders differ
+		// from one platform to another.
+		if d.CanReuse {
+			button("reuse", kit.BtnSecondary, i18n.L("This is me…"), func() {
+				components.ConfirmDanger(p.u, components.ConfirmOpts{
+					Title: i18n.L("Use the settings of {{.Name}} here", map[string]any{"Name": name}),
+					Message: i18n.L("This device takes over the game and emulator settings of {{.Name}} (where both have settings for a game, the newer ones stay), and {{.Name}} is removed from the list on every device. Saves are not touched.",
+						map[string]any{"Name": name}),
+					Action: i18n.L("This is me"),
+					OnConfirm: func(bool) {
+						p.vm.Reuse(d.ID, func() {
+							p.u.Toast(i18n.L("This device now has the settings of {{.Name}}.", map[string]any{"Name": name}), kit.ToastOK)
+						})
+					},
+				})
 			})
-		})
+		}
 		button("forget", kit.BtnDanger, i18n.L("Forget…"), func() {
 			components.ConfirmDanger(p.u, components.ConfirmOpts{
 				Title: i18n.L("Forget device"),

@@ -24,8 +24,9 @@ func ForgetDevice(id string) (err error) {
 }
 
 // ReuseDevice makes this device take over the settings of device id (an
-// earlier install of the app on this phone), and id is forgotten. Refused
-// while a sync or game session runs.
+// earlier install of the app on this phone), and id is forgotten. Refused for
+// a device on another platform (only one marked canReuse can be taken over)
+// and while a sync or game session runs.
 func ReuseDevice(id string) (err error) {
 	defer wire(&err)
 	s, err := get()

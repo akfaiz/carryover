@@ -18,6 +18,8 @@ var (
 	ErrUnknownDevice = library.ErrUnknownDevice
 	// ErrSessionsOpen: a play session hasn't finished (ReuseDevice).
 	ErrSessionsOpen = core.ErrSessionsOpen
+	// ErrOtherPlatform: the device runs on another platform (ReuseDevice).
+	ErrOtherPlatform = core.ErrOtherPlatform
 	// ErrSyncRunning: a sync is running (ReuseDevice).
 	ErrSyncRunning = msg.SyncRunning.Err()
 )
@@ -39,10 +41,15 @@ type DeviceView struct {
 	Emulators int `json:"emulators"`
 	// This marks this device.
 	This bool `json:"this"`
-	// SameName marks another device with this device's name: likely this
-	// device before the app was reinstalled (or its data cleared), which gave
-	// it a new id. ReuseDevice takes its settings back.
+	// SameName marks another device with this device's name that could be
+	// this one (CanReuse): likely this device before the app was reinstalled
+	// (or its data cleared), which gave it a new id. ReuseDevice takes its
+	// settings back.
 	SameName bool `json:"sameName"`
+	// CanReuse: ReuseDevice may take this device's settings over. Only a
+	// device on this device's platform (or of unknown platform) can: save
+	// folders differ from one platform to another.
+	CanReuse bool `json:"canReuse"`
 }
 
 // Devices lists this device first, then the other devices the library holds
@@ -57,9 +64,11 @@ func (s *SyncService) Devices() []DeviceView {
 			this.LastSeen, this.Games, this.Emulators, this.Platform = d.LastSeen, d.Games, d.Emulators, d.Platform
 			continue
 		}
+		reuse := s.c.CanReuse(d.Platform)
 		others = append(others, DeviceView{
 			ID: d.ID, Name: d.Name, Platform: d.Platform, LastSeen: d.LastSeen, Games: d.Games, Emulators: d.Emulators,
-			SameName: name != "" && strings.EqualFold(strings.TrimSpace(d.Name), name),
+			SameName: reuse && name != "" && strings.EqualFold(strings.TrimSpace(d.Name), name),
+			CanReuse: reuse,
 		})
 	}
 	sort.SliceStable(others, func(i, j int) bool { return others[i].SameName && !others[j].SameName })

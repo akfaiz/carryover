@@ -722,6 +722,7 @@
   "duplicate save slot key \"{{.Key}}\"": "kunci lokasi save \"{{.Key}}\" ganda",
   "save slot key \"{{.Key}}\" contains invalid characters": "kunci lokasi save \"{{.Key}}\" berisi karakter yang tidak valid",
   "save slot key is required": "kunci lokasi save wajib diisi",
+  "that device runs on another system, so its save folders don't fit this one": "perangkat itu memakai sistem lain, jadi folder save-nya tidak cocok untuk perangkat ini",
   "that is this device": "itu adalah perangkat ini",
   "unknown artwork kind \"{{.Kind}}\"": "jenis artwork \"{{.Kind}}\" tidak dikenal",
   "the library has no settings of that device": "pustaka tidak memiliki pengaturan perangkat tersebut",

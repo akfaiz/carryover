@@ -141,6 +141,7 @@ var (
 	LibrarySlotKeyDuplicate   = define("library.slot_key_duplicate", "duplicate save slot key \"{{.Key}}\"")
 	LibraryUnknownDevice      = define("library.unknown_device", "the library has no settings of that device")
 	LibraryThisDevice         = define("library.this_device", "that is this device")
+	LibraryOtherPlatform      = define("library.other_platform", "that device runs on another system, so its save folders don't fit this one")
 	LibraryUnknownEmulator    = define("library.unknown_emulator", "unknown emulator \"{{.Emulator}}\"")
 	LibraryUnknownType        = define("library.unknown_type", "unknown emulator type")
 	LibraryEmulatorExists     = define("library.emulator_exists", "an emulator with this name already exists")

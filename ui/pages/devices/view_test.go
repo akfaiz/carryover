@@ -1,6 +1,7 @@
 package devices_test
 
 import (
+	"runtime"
 	"testing"
 	"time"
 
@@ -102,4 +103,23 @@ func TestTheDeviceNameSavesByItself(t *testing.T) {
 	require.Equal(t, "Living room PC", h.Shell.Sync().GetSettings().DeviceName)
 	assert.Contains(t, h.Texts(), "Saved")
 	assert.Contains(t, h.Texts(), "Living room PC", "in the sidebar")
+}
+
+// A device on another platform keeps its saves elsewhere: it can only be
+// forgotten, not taken over.
+func TestADeviceOnAnotherPlatformCanOnlyBeForgotten(t *testing.T) {
+	h := newHarness(t)
+	g := h.AddGame("Game A", t.TempDir())
+	withDevice(t, h, g.ID, "pc", "Gaming PC")
+	other := "android"
+	if runtime.GOOS == "android" {
+		other = "windows"
+	}
+	_, err := h.Core.Library.RegisterDevice("pc", "Gaming PC", other, time.Now().UTC())
+	require.NoError(t, err)
+	h.Open("/devices")
+	settle(h)
+	assert.Contains(t, h.Texts(), "Gaming PC")
+	assert.Contains(t, h.Texts(), "Forget…")
+	assert.NotContains(t, h.Texts(), "This is me…")
 }

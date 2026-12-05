@@ -97,6 +97,7 @@ internal val CORE_TEXTS: Map<String, CoreString> = mapOf(
     "library.newer" to CoreString.Text(R.string.core_library_newer),
     "library.no_folder" to CoreString.Text(R.string.core_library_no_folder, "Path"),
     "library.not_restorable" to CoreString.Text(R.string.core_library_not_restorable),
+    "library.other_platform" to CoreString.Text(R.string.core_library_other_platform),
     "library.rename_emulator" to CoreString.Text(R.string.core_library_rename_emulator),
     "library.slot_key_duplicate" to CoreString.Text(R.string.core_library_slot_key_duplicate, "Key"),
     "library.slot_key_invalid" to CoreString.Text(R.string.core_library_slot_key_invalid, "Key"),
