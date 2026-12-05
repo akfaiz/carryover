@@ -11,6 +11,7 @@ import (
 	"math"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -20,6 +21,22 @@ import (
 // compositor.
 func Active() bool {
 	return os.Getenv("XDG_CURRENT_DESKTOP") == "gamescope" || os.Getenv("GAMESCOPE_WAYLAND_DISPLAY") != ""
+}
+
+// dmiDir is where Linux says what machine this is. Tests replace it.
+var dmiDir = "/sys/class/dmi/id"
+
+// SteamDeck reports whether this machine is a Steam Deck, LCD (Jupiter) or OLED
+// (Galileo), as its firmware names it. It holds however Carryover was started.
+// Other machines with a Game Mode are not one, and neither is a Deck running
+// Windows.
+func SteamDeck() bool {
+	read := func(name string) string {
+		b, _ := os.ReadFile(filepath.Join(dmiDir, name))
+		return strings.TrimSpace(string(b))
+	}
+	product := read("product_name")
+	return read("board_vendor") == "Valve" && (product == "Jupiter" || product == "Galileo")
 }
 
 // SteamLaunched reports whether Steam started this process, as a non-Steam

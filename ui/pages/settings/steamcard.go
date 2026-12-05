@@ -9,8 +9,8 @@ import (
 	"github.com/akfaiz/carryover/ui/kit"
 )
 
-// selfSteamCard adds Carryover itself to Steam, so it can be opened from Steam
-// Deck Game Mode and used with a controller.
+// selfSteamCard adds Carryover itself to Steam, so it can be opened from Big
+// Picture or Steam Deck Game Mode and used with a controller.
 type selfSteamCard struct {
 	u     env.Env
 	art   func() map[string][]byte // Carryover's library artwork by kind
@@ -51,7 +51,11 @@ func (s *selfSteamCard) view(c *ui.Context) {
 			kit.Muted(c, i18n.L("Steam was not found on this device."))
 			return
 		}
-		kit.Muted(c, i18n.L("Add Carryover to Steam as a non-Steam game to open it from Steam Deck Game Mode and use it with a controller. Its library artwork is set too."))
+		intro := i18n.L("Add Carryover to Steam as a non-Steam game to open it from Big Picture Mode and use it with a controller. Its library artwork is set too.")
+		if s.info.Deck {
+			intro = i18n.L("Add Carryover to Steam as a non-Steam game to open it from Steam Deck Game Mode and use it with a controller. Its library artwork is set too.")
+		}
+		kit.Muted(c, intro)
 		if len(s.info.Users) > 1 {
 			users := &kit.Choice{}
 			for _, us := range s.info.Users {

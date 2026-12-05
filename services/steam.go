@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strconv"
 
+	"github.com/akfaiz/carryover/internal/app/gamemode"
 	"github.com/akfaiz/carryover/internal/core"
 	"github.com/akfaiz/carryover/internal/library"
 	"github.com/akfaiz/carryover/internal/stores/steam"
@@ -40,11 +41,12 @@ type SteamInfo struct {
 	Users   []steam.User `json:"users"`
 	Running bool         `json:"running"`
 	OS      string       `json:"os"`
+	Deck    bool         `json:"deck"` // this machine is a Steam Deck
 }
 
 // Info returns Steam installation details.
 func (s *SteamService) Info() SteamInfo {
-	info := SteamInfo{Root: s.c.SteamRoot(), Users: []steam.User{}, OS: goos()}
+	info := SteamInfo{Root: s.c.SteamRoot(), Users: []steam.User{}, OS: goos(), Deck: gamemode.SteamDeck()}
 	if info.Root == "" {
 		return info
 	}
