@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strconv"
@@ -148,6 +149,26 @@ func TestPlayWithUnsetSavePath(t *testing.T) {
 	require.Empty(t, st.LastError)
 	require.NoFileExists(t, c.sessionMarkerPath(id))
 	require.NoDirExists(t, filepath.Join(cloudDir, "games", id))
+}
+
+// A command given by Steam runs in the folder Steam started Carryover in (the
+// shortcut's "Start In"), not in the folder of its first program, which under
+// Proton is one of Steam's tools.
+func TestPlayGivenCommandKeepsWorkDir(t *testing.T) {
+	c, id, _, _ := newPlayable(t)
+	shell, args := "sh", []string{"-c", "echo x > launched.txt"}
+	if runtime.GOOS == "windows" {
+		shell, args = "cmd.exe", []string{"/c", "echo x>launched.txt"}
+	}
+	shell, err := exec.LookPath(shell)
+	require.NoError(t, err)
+	startIn := t.TempDir()
+	t.Chdir(startIn)
+
+	_, err = c.Play(context.Background(), id, RunOptions{Command: append([]string{shell}, args...), NoSync: true}, &recordUI{})
+	require.NoError(t, err)
+	require.FileExists(t, filepath.Join(startIn, "launched.txt"), "command didn't run in Steam's Start In folder")
+	require.NoFileExists(t, filepath.Join(filepath.Dir(shell), "launched.txt"))
 }
 
 // Cancelling the upload after playing keeps the game's run, uploads nothing
