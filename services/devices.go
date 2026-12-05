@@ -24,6 +24,10 @@ var (
 	ErrSyncRunning = msg.SyncRunning.Err()
 )
 
+// RecentDays is how recently a device must have changed its settings for
+// DeviceView.Recent: one that did may still be in use.
+const RecentDays = 30
+
 // DeviceView is a device the library holds settings of.
 type DeviceView struct {
 	ID string `json:"id"`
@@ -50,6 +54,10 @@ type DeviceView struct {
 	// device on this device's platform (or of unknown platform) can: save
 	// folders differ from one platform to another.
 	CanReuse bool `json:"canReuse"`
+	// Recent marks another device that changed its settings in the last
+	// RecentDays days: it may still be in use, and forgetting it would take
+	// its setup away there too (its games have to be set up on it again).
+	Recent bool `json:"recent"`
 }
 
 // Devices lists this device first, then the other devices the library holds
@@ -59,6 +67,7 @@ func (s *SyncService) Devices() []DeviceView {
 	name := strings.TrimSpace(st.DeviceName)
 	this := DeviceView{ID: st.DeviceID, Name: st.DeviceName, This: true}
 	var others []DeviceView
+	recent := time.Now().AddDate(0, 0, -RecentDays)
 	for _, d := range s.c.Library.Devices() {
 		if d.ID == st.DeviceID {
 			this.LastSeen, this.Games, this.Emulators, this.Platform = d.LastSeen, d.Games, d.Emulators, d.Platform
@@ -69,6 +78,7 @@ func (s *SyncService) Devices() []DeviceView {
 			ID: d.ID, Name: d.Name, Platform: d.Platform, LastSeen: d.LastSeen, Games: d.Games, Emulators: d.Emulators,
 			SameName: reuse && name != "" && strings.EqualFold(strings.TrimSpace(d.Name), name),
 			CanReuse: reuse,
+			Recent:   d.LastSeen.After(recent),
 		})
 	}
 	sort.SliceStable(others, func(i, j int) bool { return others[i].SameName && !others[j].SameName })

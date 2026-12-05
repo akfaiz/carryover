@@ -628,6 +628,7 @@
     <string name="device_unnamed">Dispositivo sem nome</string>
     <string name="device_line">Última alteração: %1$s · jogos: %2$d · emuladores: %3$d</string>
     <string name="device_same_name">Mesmo nome que este dispositivo</string>
+    <string name="device_forget_recent">%1$s mudou as configurações pela última vez %2$s, então pode ainda estar em uso. Se você esquecê-lo, os jogos dele terão de ser configurados nele de novo.</string>
     <string name="action_this_is_me">Sou eu</string>
     <string name="action_forget">Esquecer</string>
     <string name="dialog_reuse_device_title">Usar aqui as configurações de %1$s?</string>

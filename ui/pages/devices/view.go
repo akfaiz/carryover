@@ -169,8 +169,14 @@ func (p *Page) row(c *ui.Context, first bool, d services.DeviceView) {
 			})
 		}
 		button("forget", kit.BtnDanger, i18n.L("Forget…"), func() {
+			var warning string
+			if d.Recent {
+				warning = i18n.L("{{.Name}} last changed its settings on {{.When}}, so it may still be in use. If you forget it, its games have to be set up on it again.",
+					map[string]any{"Name": name, "When": components.FmtDate(d.LastSeen)})
+			}
 			components.ConfirmDanger(p.u, components.ConfirmOpts{
-				Title: i18n.L("Forget device"),
+				Title:   i18n.L("Forget device"),
+				Warning: warning,
 				Message: i18n.L("Remove {{.Name}} and its game and emulator settings from the library on every device? Its cloud saves and backups are kept. Only forget a device you no longer use: one still in use loses its setup too.",
 					map[string]any{"Name": name}),
 				Action: i18n.L("Forget"),

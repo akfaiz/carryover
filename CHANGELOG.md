@@ -20,6 +20,8 @@ All notable changes to Carryover are listed here. The format follows
 - **This is me** is offered only for a device on the same system as this one (Android for a phone, Windows for a
   Windows PC, and so on), and only such a device is marked "Same name as this device": a device on another system
   keeps its saves in other folders, so its settings can't be this device's. Other devices can still be forgotten.
+- Forgetting a device that changed its settings in the last 30 days warns first that it may still be in use: if it
+  is, its games have to be set up on it again.
 
 ### Fixed
 

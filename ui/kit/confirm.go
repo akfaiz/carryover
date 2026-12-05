@@ -14,6 +14,9 @@ type ConfirmOptions struct {
 	// OnConfirm gets whether it was ticked.
 	Check, Checked, KeptHint string
 	OnConfirm                func(checked bool)
+	// Warning, when set, stands out above Body: what the user should know
+	// before going ahead.
+	Warning string
 }
 
 // Confirm is a yes/no dialog a window owns: Show it from any callback on the UI
@@ -46,6 +49,9 @@ func (d *Confirm) View(c *ui.Context, nav *Navigator) {
 			t := c.Theme()
 			ui.Column(c).Gap(S3).Padding(S6).Width(420).Children(func() {
 				Heading(c, d.opts.Title)
+				if d.opts.Warning != "" {
+					Callout(c, BadgeWarn, IconAlert, d.opts.Warning, nil)
+				}
 				body := d.opts.Body
 				if d.ticked && d.opts.Checked != "" {
 					body = d.opts.Checked

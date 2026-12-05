@@ -58,7 +58,7 @@ func ConfirmDanger(u env.Env, o ConfirmOpts) {
 	}
 	u.Confirm(kit.ConfirmOptions{
 		Title: o.Title, Body: o.Message, Cancel: i18n.L("Cancel"), OK: action, Danger: true,
-		Check: o.Check, Checked: o.Checked, KeptHint: o.KeptHint, OnConfirm: o.OnConfirm,
+		Check: o.Check, Checked: o.Checked, KeptHint: o.KeptHint, OnConfirm: o.OnConfirm, Warning: o.Warning,
 	}, nil)
 }
 

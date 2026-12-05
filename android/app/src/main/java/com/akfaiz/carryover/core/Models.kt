@@ -624,6 +624,8 @@ data class DeviceView(
     val sameName: Boolean = false,
     /** Its settings can be taken over (reuseDevice): it runs on Android too, or its platform is unknown. */
     val canReuse: Boolean = false,
+    /** It changed its settings in the last 30 days (services.RecentDays): it may still be in use. */
+    val recent: Boolean = false,
 )
 
 /** What was deleted and can still be restored (mobile.TrashView). */

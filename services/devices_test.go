@@ -102,3 +102,19 @@ func TestOnlyADeviceOfThisPlatformCanBeTakenOver(t *testing.T) {
 	assert.True(t, e.c.Library.HasDevice("other"), "refused: nothing moved")
 	require.NoError(t, e.svc.ReuseDevice("same"))
 }
+
+// A device that changed its settings lately may still be in use: forgetting
+// it would take its setup away there too, so the apps warn first.
+func TestDevicesMarksRecentlyActiveOnes(t *testing.T) {
+	e := newSyncEnv(t)
+	withDevice(t, e, "deck", "Steam Deck")
+	_, err := e.c.Library.RegisterDevice("gone", "Old PC", runtime.GOOS, time.Now().AddDate(0, 0, -RecentDays-1))
+	require.NoError(t, err)
+
+	byID := map[string]DeviceView{}
+	for _, d := range e.svc.Devices() {
+		byID[d.ID] = d
+	}
+	assert.True(t, byID["deck"].Recent, "changed just now")
+	assert.False(t, byID["gone"].Recent, "nothing changed for longer than RecentDays")
+}

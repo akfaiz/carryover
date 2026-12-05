@@ -561,6 +561,7 @@
   "Forget…": "Lupakan…",
   "Forget device": "Lupakan perangkat",
   "Remove {{.Name}} and its game and emulator settings from the library on every device? Its cloud saves and backups are kept. Only forget a device you no longer use: one still in use loses its setup too.": "Hapus {{.Name}} beserta pengaturan game dan emulatornya dari pustaka di semua perangkat? Save cloud dan cadangannya tetap disimpan. Lupakan hanya perangkat yang tidak lagi Anda pakai: perangkat yang masih dipakai juga kehilangan pengaturannya.",
+  "{{.Name}} last changed its settings on {{.When}}, so it may still be in use. If you forget it, its games have to be set up on it again.": "{{.Name}} terakhir mengubah pengaturannya pada {{.When}}, jadi mungkin masih dipakai. Jika Anda melupakannya, game-gamenya harus diatur ulang di perangkat itu.",
   "Forget": "Lupakan",
   "Device forgotten": "Perangkat dilupakan",
   "Devices": "Perangkat",
