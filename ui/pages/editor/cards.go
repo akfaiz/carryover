@@ -138,10 +138,16 @@ func (e *Page) launchCard(c *ui.Context) {
 	var hint, placeholder string
 	switch e.vm.dev.LaunchMode {
 	case services.LaunchSteamWrap:
-		hint = i18n.L("Steam starts the game, and Carryover syncs before and after through the game's Steam launch options (shown on the game page). On Linux, Steam chooses the Proton version.")
+		hint = i18n.L("Steam starts the game, and Carryover syncs before and after through the game's Steam launch options (shown on the game page).")
+		if runtime.GOOS == "linux" { // Proton exists only there
+			hint = i18n.L("Steam starts the game, and Carryover syncs before and after through the game's Steam launch options (shown on the game page). Steam chooses the Proton version.")
+		}
 		placeholder = exeExample("")
 	case services.LaunchHeroic:
-		hint = i18n.L("Heroic starts the game with its own settings (and, on Linux, its Wine prefix). Pick the game's executable inside its Heroic install folder; Carryover waits for it to close, then syncs.")
+		hint = i18n.L("Heroic starts the game with its own settings. Pick the game's executable inside its Heroic install folder; Carryover waits for it to close, then syncs.")
+		if runtime.GOOS == "linux" { // Wine prefixes matter only there
+			hint = i18n.L("Heroic starts the game with its own settings and Wine prefix. Pick the game's executable inside its Heroic install folder; Carryover waits for it to close, then syncs.")
+		}
 		placeholder = exeExample(`Heroic\`)
 	case services.LaunchLutris:
 		hint = i18n.L("Lutris starts the game with its own runner and Wine prefix. Pick the game's executable as set in Lutris; Carryover waits for it to close, then syncs.")

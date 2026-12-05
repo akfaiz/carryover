@@ -1,9 +1,12 @@
 package gamemode
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 var runDefault = run
@@ -19,6 +22,29 @@ func TestActive(t *testing.T) {
 	t.Setenv("XDG_CURRENT_DESKTOP", "")
 	t.Setenv("GAMESCOPE_WAYLAND_DISPLAY", "gamescope-0")
 	assert.True(t, Active())
+}
+
+func TestSteamDeck(t *testing.T) {
+	old := dmiDir
+	t.Cleanup(func() { dmiDir = old })
+
+	for _, tc := range []struct {
+		vendor, product string
+		want            bool
+	}{
+		{"Valve", "Jupiter", true},
+		{"Valve", "Galileo", true},
+		{"Valve", "Fremont", false}, // the Steam Machine
+		{"ASUSTeK COMPUTER INC.", "RC71L", false},
+		{"", "", false}, // no firmware names, as on Windows and macOS
+	} {
+		dmiDir = t.TempDir()
+		if tc.vendor != "" {
+			require.NoError(t, os.WriteFile(filepath.Join(dmiDir, "board_vendor"), []byte(tc.vendor+"\n"), 0o600))
+			require.NoError(t, os.WriteFile(filepath.Join(dmiDir, "product_name"), []byte(tc.product+"\n"), 0o600))
+		}
+		assert.Equal(t, tc.want, SteamDeck(), "%s %s", tc.vendor, tc.product)
+	}
 }
 
 // A shortcut's app id is the top half of its game id (as in the AppId= that

@@ -134,8 +134,12 @@ func (p *Page) steamForm(c *ui.Context, o steamFormOpts) {
 		})
 		targets()
 	default:
-		kit.Muted(c, i18n.L("Add {{.Game}} to Steam as a non-Steam game. Steam launches it through Carryover, so saves sync automatically before and after every session — also in Steam Deck Game Mode.",
-			map[string]any{"Game": g.Name}))
+		name := map[string]any{"Game": g.Name}
+		intro := i18n.L("Add {{.Game}} to Steam as a non-Steam game. Steam launches it through Carryover, so saves sync automatically before and after every session — also in Big Picture Mode.", name)
+		if o.Info.Deck {
+			intro = i18n.L("Add {{.Game}} to Steam as a non-Steam game. Steam launches it through Carryover, so saves sync automatically before and after every session — also in Steam Deck Game Mode.", name)
+		}
+		kit.Muted(c, intro)
 		if len(o.Info.Users) > 1 {
 			users := &kit.Choice{}
 			for _, us := range o.Info.Users {
@@ -152,7 +156,11 @@ func (p *Page) steamForm(c *ui.Context, o steamFormOpts) {
 		switch {
 		case o.HideMode: // only the direct shortcut exists here
 		case g.Device.LaunchMode == "heroic":
-			kit.Muted(c, i18n.L("Steam runs Carryover, which starts the game through Heroic Games Launcher, so it keeps Heroic's settings (and, on Linux, its Wine prefix). Don't force a Proton version on this shortcut."))
+			text := i18n.L("Steam runs Carryover, which starts the game through Heroic Games Launcher, so it keeps Heroic's settings.")
+			if runtime.GOOS == "linux" { // Wine and Proton matter only there
+				text = i18n.L("Steam runs Carryover, which starts the game through Heroic Games Launcher, so it keeps Heroic's settings and Wine prefix. Don't force a Proton version on this shortcut.")
+			}
+			kit.Muted(c, text)
 		case g.Device.LaunchMode == "lutris":
 			kit.Muted(c, i18n.L("Steam runs Carryover, which starts the game through Lutris, so it keeps Lutris's runner and Wine prefix. Don't force a Proton version on this shortcut."))
 		case g.Device.LaunchMode == "bottles":

@@ -32,7 +32,10 @@ All notable changes to Carryover are listed here. The format follows
   their own folder failed to start.
 - In Steam Deck Game Mode, the Carryover window of a game started from a Steam shortcut now shows while it syncs
   before and after the game. The screen stayed black until the sync was done.
-- On Windows, the Steam shortcut options and the game page no longer mention Proton, which exists only on Linux.
+- On Windows and macOS, the Steam shortcut options, the game page, the game editor and the Heroic import no longer
+  mention Proton or Wine prefixes, which matter only on Linux.
+- The Steam cards on the game page and in Settings mention Steam Deck Game Mode only on a Steam Deck, and Big
+  Picture Mode on other devices.
 - The Backups card on the game page no longer repeats its summary when its details are opened.
 
 ## [0.8.1] - 2026-12-02

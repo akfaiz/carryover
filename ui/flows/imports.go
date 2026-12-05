@@ -2,6 +2,7 @@ package flows
 
 import (
 	"net/url"
+	"runtime"
 	"strings"
 
 	"github.com/egoist/mygo/ui"
@@ -124,9 +125,13 @@ func ShowSteamImport(u env.Env) {
 // ShowHeroicImport lists the games Heroic installed on this device (Linux and
 // Windows); picking one opens the editor pre-filled (or the existing game).
 func ShowHeroicImport(u env.Env) {
+	intro := i18n.L("Games installed through Heroic on this device. Carryover starts them through Heroic, so they keep its settings; you still set the save locations.")
+	if runtime.GOOS == "linux" { // Wine prefixes matter only there
+		intro = i18n.L("Games installed through Heroic on this device. Carryover starts them through Heroic, so they keep its settings and Wine prefix; you still set the save locations.")
+	}
 	showImport(u, importText{
 		title:   i18n.L("Add from Heroic library"),
-		intro:   i18n.L("Games installed through Heroic on this device. Carryover starts them through Heroic, so they keep its settings (and, on Linux, its Wine prefix); you still set the save locations."),
+		intro:   intro,
 		reading: i18n.L("Reading Heroic library…"),
 		empty:   i18n.L("No installed Heroic games found on this device."),
 	}, func() []importRow {
