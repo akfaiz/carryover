@@ -188,6 +188,16 @@ func (p *Page) field(c *ui.Context, key string, v *string, placeholder string) u
 	return kit.Field(c, p.u.Navigator(), [2]any{"set", key}, v, placeholder)
 }
 
+// count is a labeled field for a count of 1-100, with what is wrong with it.
+func (p *Page) count(c *ui.Context, key string, v *string, label string) {
+	kit.Labeled(c, label, func() {
+		p.field(c, key, v, "").Width(120)
+		if _, err := ParseRetention(*v); err != nil {
+			kit.Danger(c, i18n.Err(words(err)))
+		}
+	})
+}
+
 // check is a setting row with a switch the pad toggles with A.
 func (p *Page) check(c *ui.Context, key string, v *bool, label, desc string, disabled bool) {
 	kit.ToggleRow(c, p.u.Navigator(), key, label, desc, v, disabled)
@@ -234,24 +244,22 @@ func (p *Page) moreCards(c *ui.Context) {
 		// Cloud backups: a switch turns them on, then a count of 1-100. Off is
 		// stored as 0; turning them back on starts from the default count.
 		p.check(c, "backups", &f.backups, i18n.L("Back up saves to the cloud before they're overwritten"),
-			i18n.L("Keeps older versions of your saves in the cloud, so a sync that went wrong can be undone."), false)
-		// Off, copies are kept on this device instead (safety copies): their
-		// count shows in place of the cloud one.
-		key, label, field := "retention", i18n.L("Backups to keep per game (1–100)"), &f.retention
-		if !f.backups {
-			key, label, field = "copies", i18n.L("Copies to keep on this device per game (1–100)"), &f.copies
+			i18n.L("Keeps older versions of your saves in the cloud, so a sync that went wrong can be undone. Makes syncing a little slower."), false)
+		// Off, copies are kept on this device instead (safety copies). Each mode
+		// says what its count is right above its own field.
+		details := []string{i18n.L("If you keep this device's saves in a conflict, the cloud saves they replace are still backed up in the cloud (the last {{.Count}}).",
+			map[string]any{"Count": syncer.ConflictKeep})}
+		var summary string
+		if f.backups {
+			p.count(c, "retention", &f.retention, i18n.L("Backups to keep per game (1–100)"))
+			summary = i18n.L("Older backups are deleted once there are more than this; pinned backups are always kept.")
+			details = append([]string{i18n.L("Each backup is a zip uploaded before a sync replaces saves, so syncing gets slower, especially after playing.")}, details...)
+		} else {
+			kit.Muted(c, i18n.L("Before a download replaces this device's saves, a copy is kept on this device instead."))
+			p.count(c, "copies", &f.copies, i18n.L("Copies to keep per game (1–100)"))
+			summary = i18n.L("Older copies are deleted once there are more than this.")
 		}
-		kit.Labeled(c, label, func() {
-			p.field(c, key, field, "").Width(120)
-			if _, err := ParseRetention(*field); err != nil {
-				kit.Danger(c, i18n.Err(words(err)))
-			}
-		})
-		components.Help(c, p.u, i18n.L("Backups make syncing a little slower."),
-			i18n.L("Each backup is a zip uploaded before a sync replaces saves, so syncing gets slower, especially after playing. Older backups are deleted once there are more than this; pinned backups are always kept."),
-			i18n.L("When off, a copy of this device's saves is still kept on this device before a download replaces them, as many as set above."),
-			i18n.L("If you keep this device's saves in a conflict, the cloud saves they replace are still backed up in the cloud (the last {{.Count}}).",
-				map[string]any{"Count": syncer.ConflictKeep}))
+		components.Help(c, p.u, summary, details...)
 	})
 
 	kit.Card(c, i18n.L("Library sharing"), func() {
