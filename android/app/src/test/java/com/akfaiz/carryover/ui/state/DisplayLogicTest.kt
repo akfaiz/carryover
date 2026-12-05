@@ -279,6 +279,15 @@ class DisplayLogicTest {
     }
 
     @Test
+    fun copyChoicesAreAFewUsualNumbersAndTheCurrentOneButNeverOff() {
+        assertEquals(listOf(1, 3, 5, 10, 20), copyChoices(5))
+        assertEquals(listOf(1, 3, 5, 7, 10, 20), copyChoices(7))
+        assertEquals(listOf(1, 3, 5, 10, 20, 100), copyChoices(100))
+        assertEquals("a number from outside the range is not offered", listOf(1, 3, 5, 10, 20, 100), copyChoices(500))
+        assertEquals("there is no off", listOf(1, 3, 5, 10, 20), copyChoices(0))
+    }
+
+    @Test
     fun suggestionFiltersAreThePatternsWithoutTheirFolderTwins() {
         assertEquals(listOf("*.gci"), suggestionFilters(listOf("*.gci", "*.gci/" + "**")))
         assertEquals(listOf("a", "b"), suggestionFilters(listOf("a", "a/" + "**", "b", "b/" + "**", "a")))

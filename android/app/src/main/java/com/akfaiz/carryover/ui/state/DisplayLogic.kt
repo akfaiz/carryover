@@ -97,6 +97,13 @@ fun isGridImageUrl(url: String): Boolean {
 fun backupChoices(current: Int): List<Int> = (listOf(0, 3, 5, 10, 20) + current.coerceIn(0, MAX_BACKUPS)).distinct().sorted()
 
 /**
+ * The choices for how many copies of a game's saves to keep on this device: a few usual numbers, and the current
+ * one when it is none of them (the desktop app takes any number from 1 to 100). There is no "off": a copy is always
+ * kept before a download replaces saves while cloud backups are off.
+ */
+fun copyChoices(current: Int): List<Int> = (listOf(1, 3, 5, 10, 20) + current.coerceIn(1, MAX_BACKUPS)).distinct().sorted()
+
+/**
  * The filters of a suggested save folder as the screen shows them: the file patterns, without the twin ending in a
  * slash and two stars that the core adds to each so that a folder of that name is taken too.
  */

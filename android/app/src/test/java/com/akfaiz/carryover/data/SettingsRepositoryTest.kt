@@ -48,6 +48,7 @@ internal class FakeSettingsCore : SettingsCore {
             syncLibrary = changes["syncLibrary"]?.jsonPrimitive?.booleanOrNull ?: settings.syncLibrary,
             steamGridDbKey = changes["steamGridDbKey"]?.jsonPrimitive?.contentOrNull ?: settings.steamGridDbKey,
             backupRetention = changes["backupRetention"]?.jsonPrimitive?.intOrNull ?: settings.backupRetention,
+            safetyCopies = changes["safetyCopies"]?.jsonPrimitive?.intOrNull ?: settings.safetyCopies,
             coversLocalOnly = changes["coversLocalOnly"]?.jsonPrimitive?.booleanOrNull ?: settings.coversLocalOnly,
             updateChannel = changes["updateChannel"]?.jsonPrimitive?.contentOrNull ?: settings.updateChannel,
             noUpdateCheck = changes["noUpdateCheck"]?.jsonPrimitive?.booleanOrNull ?: settings.noUpdateCheck,
@@ -305,6 +306,36 @@ class SettingsRepositoryTest {
         assertEquals(7, repo.state.value.backupsKept)
         repo.setBackupsKept(0)
         assertEquals(0, repo.state.value.backupsKept)
+    }
+
+    @Test
+    fun theCopiesKeptAreSavedAndShownWithTheDefaultStoredAsUnset() = runBlocking {
+        assertEquals(DEFAULT_COPIES, repo.state.value.copiesKept)
+        repo.setCopiesKept(12)
+        assertEquals(JsonPrimitive(12), core.updates.single()["safetyCopies"])
+        assertEquals(12, repo.state.value.copiesKept)
+        repo.setCopiesKept(DEFAULT_COPIES)
+        assertEquals("the default is stored as unset, as the desktop app does", JsonPrimitive(0), core.updates.last()["safetyCopies"])
+        assertEquals(DEFAULT_COPIES, repo.state.value.copiesKept)
+    }
+
+    @Test
+    fun aNumberOfCopiesTheCoreWouldRefuseIsNotSent() = runBlocking {
+        for (bad in listOf(-1, 0, 101)) {
+            try {
+                repo.setCopiesKept(bad)
+                fail("expected $bad to be refused")
+            } catch (e: IllegalArgumentException) {
+                // refused before the core is asked
+            }
+        }
+        assertTrue(core.calls.isEmpty())
+    }
+
+    @Test
+    fun copiesKeptAboveTheMostAreShownAsTheMost() {
+        assertEquals(MAX_BACKUPS, SettingsState(Settings(safetyCopies = 500)).copiesKept)
+        assertEquals(DEFAULT_COPIES, SettingsState(Settings(safetyCopies = -2)).copiesKept)
     }
 
     @Test

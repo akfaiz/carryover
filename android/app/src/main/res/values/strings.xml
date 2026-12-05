@@ -571,6 +571,20 @@
         <item quantity="other">Cloud backups are on: keeping the last %1$d per game</item>
     </plurals>
     <string name="err_backups_setting">Couldn\'t save the setting</string>
+    <string name="setting_copies">Copies on this device</string>
+    <plurals name="setting_copies_on">
+        <item quantity="one">Keeps the last %1$d copy per game</item>
+        <item quantity="other">Keeps the last %1$d copies per game</item>
+    </plurals>
+    <plurals name="copies_keep">
+        <item quantity="one">Keep the last %1$d copy</item>
+        <item quantity="other">Keep the last %1$d copies</item>
+    </plurals>
+    <string name="dialog_copies_text">While cloud backups are off, a copy of this device\'s saves is kept on this device before a download replaces them. The oldest copies are deleted beyond the number you choose.</string>
+    <plurals name="msg_copies_kept">
+        <item quantity="one">Keeping the last %1$d copy per game on this device</item>
+        <item quantity="other">Keeping the last %1$d copies per game on this device</item>
+    </plurals>
     <string name="setting_share_library">Share the library between devices</string>
     <string name="setting_share_library_hint">Games, emulators and their settings sync through the cloud. Turn off to keep this library on this device only.</string>
     <string name="setting_sync_covers">Sync covers and artwork</string>

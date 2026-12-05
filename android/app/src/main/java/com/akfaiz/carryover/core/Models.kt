@@ -78,6 +78,11 @@ data class Settings(
     /** Covers and artwork stay on this device: neither uploaded nor downloaded. */
     val coversLocalOnly: Boolean = false,
     val backupRetention: Int = 0,
+    /**
+     * How many copies of this device's saves are kept on it per game, taken before a download replaces them while
+     * cloud backups are off; 0 = the core's default ([com.akfaiz.carryover.data.DEFAULT_COPIES]).
+     */
+    val safetyCopies: Int = 0,
     /** "" (follow the system), "light" or "dark", shared with the desktop app's setting. */
     val theme: String = "",
     /** The user's own SteamGridDB API key (optional): needed to find covers and backgrounds. */

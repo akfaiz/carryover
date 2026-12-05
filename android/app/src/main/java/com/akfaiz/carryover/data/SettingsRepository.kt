@@ -29,8 +29,11 @@ interface PreferenceStore {
     var backgroundSync: Boolean
 }
 
-/** The most cloud backups per game the core accepts. */
+/** The most cloud backups, or copies on this device, per game the core accepts. */
 const val MAX_BACKUPS = 100
+
+/** How many copies of a game's saves are kept on this device unless another number is chosen (the core's default). */
+const val DEFAULT_COPIES = 5
 
 /** Settings and cloud accounts as the pages show them. */
 data class SettingsState(
@@ -50,6 +53,12 @@ data class SettingsState(
 
     /** How many cloud backups are kept per game; 0 = cloud backups are off. */
     val backupsKept: Int get() = settings.backupRetention.coerceAtLeast(0)
+
+    /**
+     * How many copies of this device's saves are kept on it per game, taken before a download replaces them while
+     * cloud backups are off: the chosen number, or [DEFAULT_COPIES].
+     */
+    val copiesKept: Int get() = if (settings.safetyCopies > 0) settings.safetyCopies.coerceAtMost(MAX_BACKUPS) else DEFAULT_COPIES
 
     /** The library is shared with the other devices through the cloud. */
     val sharesLibrary: Boolean get() = settings.syncLibrary
@@ -202,6 +211,17 @@ class SettingsRepository(
     suspend fun setBackupsKept(keep: Int) {
         require(keep in 0..MAX_BACKUPS) { "backups to keep must be a number from 0 to $MAX_BACKUPS" }
         val st = core.updateSettings(mapOf("backupRetention" to JsonPrimitive(keep)))
+        _state.update { it.copy(settings = st) }
+    }
+
+    /**
+     * Keeps the last [keep] copies of this device's saves on it per game (1 to 100), taken while cloud backups are
+     * off (the core's setting, shared with the desktop app). The default is stored as unset, as the desktop app does.
+     */
+    suspend fun setCopiesKept(keep: Int) {
+        require(keep in 1..MAX_BACKUPS) { "copies to keep must be a number from 1 to $MAX_BACKUPS" }
+        val stored = if (keep == DEFAULT_COPIES) 0 else keep
+        val st = core.updateSettings(mapOf("safetyCopies" to JsonPrimitive(stored)))
         _state.update { it.copy(settings = st) }
     }
 

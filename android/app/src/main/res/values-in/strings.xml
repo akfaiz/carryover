@@ -542,6 +542,17 @@
         <item quantity="other">Cadangan cloud aktif: menyimpan %1$d terakhir per game</item>
     </plurals>
     <string name="err_backups_setting">Tidak dapat menyimpan pengaturan</string>
+    <string name="setting_copies">Salinan di perangkat ini</string>
+    <plurals name="setting_copies_on">
+        <item quantity="other">Menyimpan %1$d salinan terakhir per game</item>
+    </plurals>
+    <plurals name="copies_keep">
+        <item quantity="other">Simpan %1$d salinan terakhir</item>
+    </plurals>
+    <string name="dialog_copies_text">Selama cadangan cloud mati, salinan save di perangkat ini disimpan di perangkat ini sebelum unduhan menimpanya. Salinan tertua dihapus jika jumlahnya melebihi angka yang dipilih.</string>
+    <plurals name="msg_copies_kept">
+        <item quantity="other">Menyimpan %1$d salinan terakhir per game di perangkat ini</item>
+    </plurals>
     <string name="setting_share_library">Bagikan pustaka antar perangkat</string>
     <string name="setting_share_library_hint">Game, emulator, dan pengaturannya disinkronkan lewat cloud. Matikan agar pustaka ini hanya ada di perangkat ini.</string>
     <string name="setting_sync_covers">Sinkronkan sampul dan karya seni</string>
