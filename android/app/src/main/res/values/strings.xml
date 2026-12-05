@@ -765,6 +765,7 @@
     <string name="core_library_newer">the library was written by a newer version of Carryover; update this device</string>
     <string name="core_library_no_folder">folder does not exist: %1$s</string>
     <string name="core_library_not_restorable">its settings were removed, so it can\'t be restored</string>
+    <string name="core_library_other_platform">that device runs on another system, so its save folders don\'t fit this one</string>
     <string name="core_library_rename_emulator">an emulator with this name already exists: rename it first</string>
     <string name="core_library_slot_key_duplicate">duplicate save slot key \"%1$s\"</string>
     <string name="core_library_slot_key_invalid">save slot key \"%1$s\" contains invalid characters</string>

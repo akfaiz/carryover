@@ -735,6 +735,7 @@
   "duplicate save slot key \"{{.Key}}\"": "clave de ubicación de partidas duplicada \"{{.Key}}\"",
   "save slot key \"{{.Key}}\" contains invalid characters": "la clave de ubicación de partidas \"{{.Key}}\" contiene caracteres no válidos",
   "save slot key is required": "la clave de ubicación de partidas es obligatoria",
+  "that device runs on another system, so its save folders don't fit this one": "ese dispositivo funciona con otro sistema, así que sus carpetas de partidas no sirven en este",
   "that is this device": "ese es este dispositivo",
   "unknown artwork kind \"{{.Kind}}\"": "tipo de imagen desconocido \"{{.Kind}}\"",
   "the library has no settings of that device": "la biblioteca no tiene ajustes de ese dispositivo",

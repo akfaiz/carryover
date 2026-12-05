@@ -765,6 +765,7 @@
     <string name="core_library_newer">una versión más reciente de Carryover escribió la biblioteca; actualiza este dispositivo</string>
     <string name="core_library_no_folder">la carpeta no existe: %1$s</string>
     <string name="core_library_not_restorable">sus ajustes se eliminaron, así que no se puede restaurar</string>
+    <string name="core_library_other_platform">ese dispositivo funciona con otro sistema, así que sus carpetas de partidas no sirven en este</string>
     <string name="core_library_rename_emulator">ya existe un emulador con este nombre: cámbiale el nombre primero</string>
     <string name="core_library_slot_key_duplicate">clave de ubicación de partidas duplicada \"%1$s\"</string>
     <string name="core_library_slot_key_invalid">la clave de ubicación de partidas \"%1$s\" contiene caracteres no válidos</string>

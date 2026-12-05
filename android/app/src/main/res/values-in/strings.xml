@@ -730,6 +730,7 @@
     <string name="core_library_newer">pustaka ditulis oleh Carryover versi lebih baru; perbarui perangkat ini</string>
     <string name="core_library_no_folder">folder tidak ada: %1$s</string>
     <string name="core_library_not_restorable">pengaturannya sudah dihapus, jadi tidak dapat dipulihkan</string>
+    <string name="core_library_other_platform">perangkat itu memakai sistem lain, jadi folder save-nya tidak cocok untuk perangkat ini</string>
     <string name="core_library_rename_emulator">emulator dengan nama ini sudah ada: ganti namanya dulu</string>
     <string name="core_library_slot_key_duplicate">kunci lokasi save \"%1$s\" ganda</string>
     <string name="core_library_slot_key_invalid">kunci lokasi save \"%1$s\" berisi karakter yang tidak valid</string>

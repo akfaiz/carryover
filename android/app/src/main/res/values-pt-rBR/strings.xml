@@ -765,6 +765,7 @@
     <string name="core_library_newer">a biblioteca foi gravada por uma versão mais nova do Carryover; atualize este dispositivo</string>
     <string name="core_library_no_folder">a pasta não existe: %1$s</string>
     <string name="core_library_not_restorable">as configurações dele foram removidas, então não é possível restaurar</string>
+    <string name="core_library_other_platform">esse dispositivo usa outro sistema, então as pastas de saves dele não servem neste</string>
     <string name="core_library_rename_emulator">já existe um emulador com este nome: renomeie-o primeiro</string>
     <string name="core_library_slot_key_duplicate">chave de local de save duplicada \"%1$s\"</string>
     <string name="core_library_slot_key_invalid">a chave de local de save \"%1$s\" contém caracteres inválidos</string>

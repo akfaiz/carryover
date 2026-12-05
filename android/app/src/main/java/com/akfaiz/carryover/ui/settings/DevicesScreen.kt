@@ -97,7 +97,7 @@ fun DevicesScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
             vm.setDeviceName(it)
         }
     }
-    others.firstOrNull { it.id == reuse }?.let { d ->
+    others.firstOrNull { it.id == reuse && it.canReuse }?.let { d ->
         val name = deviceName(d)
         ConfirmDeviceDialog(
             stringResource(R.string.dialog_reuse_device_title, name),
@@ -137,7 +137,8 @@ private fun DeviceItem(d: DeviceView, onReuse: () -> Unit, onForget: () -> Unit)
         if (d.sameName) Pill(stringResource(R.string.device_same_name), Tone.Info)
         Hint(stringResource(R.string.device_line, relativeTime(d.lastSeen), d.games, d.emulators))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            AppButton(onClick = onReuse, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_this_is_me)) }
+            // Only a device on this platform can be this one: save folders differ elsewhere.
+            if (d.canReuse) AppButton(onClick = onReuse, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_this_is_me)) }
             AppButton(onClick = onForget, kind = BtnKind.Danger) { Text(stringResource(R.string.action_forget)) }
         }
     }

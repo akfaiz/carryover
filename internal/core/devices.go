@@ -19,6 +19,19 @@ var ErrThisDevice = msg.LibraryThisDevice.Err()
 // finished: the settings it plays with could change under it.
 var ErrSessionsOpen = msg.SessionOpen.Err()
 
+// ErrOtherPlatform is returned by ReuseDevice for a device whose Carryover
+// runs on another platform: its save folders are not where this device keeps
+// them, so its settings can't be this device's.
+var ErrOtherPlatform = msg.LibraryOtherPlatform.Err()
+
+// CanReuse reports whether ReuseDevice may take over the settings of a device
+// that registered platform: one on this device's platform, or one whose
+// platform is unknown (its record was written before devices registered it, or
+// it has none). An earlier install of this device runs where this one does.
+func (c *Core) CanReuse(platform string) bool {
+	return platform == "" || platform == runtime.GOOS
+}
+
 // RegisterDevice writes this device's record in the library (its name and
 // platform), when it doesn't say so already; it reports whether it changed.
 // It runs with every library sync, and after the name changes.
@@ -49,7 +62,8 @@ func (c *Core) ForgetDevice(id string) error {
 // device's id (the newer kept where both have some), and id is forgotten.
 // This device keeps its own id, which on Android is derived from the system's
 // identifier of the device, so the next clean install finds them again.
-// Refused while a play session hasn't finished.
+// Refused for a device on another platform (CanReuse) and while a play
+// session hasn't finished.
 func (c *Core) ReuseDevice(id string) error {
 	own := c.DeviceID()
 	if id == "" || id == own {
@@ -57,6 +71,9 @@ func (c *Core) ReuseDevice(id string) error {
 	}
 	if !c.Library.HasDevice(id) {
 		return library.ErrUnknownDevice
+	}
+	if !c.CanReuse(c.Library.DevicePlatform(id)) {
+		return ErrOtherPlatform
 	}
 	if c.anySession() {
 		return ErrSessionsOpen

@@ -622,6 +622,8 @@ data class DeviceView(
     @SerialName("this") val isThis: Boolean = false,
     /** Another device with this device's name: likely this one before a reinstall. */
     val sameName: Boolean = false,
+    /** Its settings can be taken over (reuseDevice): it runs on Android too, or its platform is unknown. */
+    val canReuse: Boolean = false,
 )
 
 /** What was deleted and can still be restored (mobile.TrashView). */

@@ -735,6 +735,7 @@
   "duplicate save slot key \"{{.Key}}\"": "chave de local de save duplicada \"{{.Key}}\"",
   "save slot key \"{{.Key}}\" contains invalid characters": "a chave de local de save \"{{.Key}}\" contém caracteres inválidos",
   "save slot key is required": "a chave do local de save é obrigatória",
+  "that device runs on another system, so its save folders don't fit this one": "esse dispositivo usa outro sistema, então as pastas de saves dele não servem neste",
   "that is this device": "esse é este dispositivo",
   "unknown artwork kind \"{{.Kind}}\"": "tipo de arte desconhecido \"{{.Kind}}\"",
   "the library has no settings of that device": "a biblioteca não tem configurações desse dispositivo",
