@@ -7,6 +7,11 @@ All notable changes to Carryover are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A game whose save location has no folder set on this device yet starts anyway, without syncing, instead of
+  failing. This is common for a new game on Linux, where Proton creates the save folder only once the game has run.
+
 ## [0.8.1] - 2026-12-02
 
 ### Added

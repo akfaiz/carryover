@@ -202,6 +202,22 @@ func (c *Core) PathContextFor(g library.Game, emulatorID string) pathvar.Context
 	return ctx
 }
 
+// unsetSlot is the label of the first save location of a profile that has no
+// path on this device, or "" when every one has a path (or the profile isn't
+// set up here, which JobFor reports).
+func (c *Core) unsetSlot(g library.Game, emulatorID string) string {
+	slots, paths, err := c.profileData(g, emulatorID)
+	if err != nil {
+		return ""
+	}
+	for _, sl := range slots {
+		if strings.TrimSpace(paths[sl.Key]) == "" {
+			return labelOr(sl)
+		}
+	}
+	return ""
+}
+
 // JobFor builds the sync job of one profile of a game on this device.
 func (c *Core) JobFor(g library.Game, emulatorID string) (syncer.Job, error) {
 	slots, paths, err := c.profileData(g, emulatorID)

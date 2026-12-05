@@ -745,6 +745,7 @@
   "game is already running": "game sedang berjalan",
   "Offline — saves kept on this device; they upload on the next sync": "Offline — save disimpan di perangkat ini; akan diunggah pada sinkronisasi berikutnya",
   "Offline — playing without syncing": "Offline — bermain tanpa sinkronisasi",
+  "Save location \"{{.Slot}}\" isn't set on this device — playing without syncing": "Lokasi save \"{{.Slot}}\" belum diatur di perangkat ini — bermain tanpa sinkronisasi",
   "a game is being played, or its saves are not uploaded yet; try again once that is done": "sebuah game sedang dimainkan, atau save-nya belum diunggah; coba lagi setelah selesai",
   "Playing {{.Name}}": "Memainkan {{.Name}}",
   "being played on this device": "sedang dimainkan di perangkat ini",

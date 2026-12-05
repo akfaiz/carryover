@@ -781,6 +781,7 @@
     <string name="core_session_closed_synced">Jogo fechado, saves sincronizados</string>
     <string name="core_session_game_running">o jogo já está em execução</string>
     <string name="core_session_no_emulator">Sem emulador</string>
+    <string name="core_session_no_path_no_sync">O local de save \"%1$s\" não está definido neste dispositivo — jogando sem sincronizar</string>
     <string name="core_session_offline_kept">Offline — os saves ficam neste dispositivo e serão enviados na próxima sincronização</string>
     <string name="core_session_offline_no_sync">Offline — jogando sem sincronizar</string>
     <string name="core_session_open">um jogo está sendo jogado, ou os saves dele ainda não foram enviados; tente novamente quando terminar</string>

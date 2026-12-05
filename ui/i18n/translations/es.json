@@ -757,6 +757,7 @@
   "game is already running": "el juego ya se está ejecutando",
   "Offline — saves kept on this device; they upload on the next sync": "Sin conexión: las partidas se quedan en este dispositivo y se subirán en la próxima sincronización",
   "Offline — playing without syncing": "Sin conexión: jugando sin sincronizar",
+  "Save location \"{{.Slot}}\" isn't set on this device — playing without syncing": "La ubicación de partidas \"{{.Slot}}\" no está configurada en este dispositivo: jugando sin sincronizar",
   "a game is being played, or its saves are not uploaded yet; try again once that is done": "se está jugando a un juego o sus partidas aún no se han subido; inténtalo de nuevo cuando termine",
   "Playing {{.Name}}": "Jugando a {{.Name}}",
   "being played on this device": "se está jugando en este dispositivo",

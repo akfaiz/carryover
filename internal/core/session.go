@@ -3,6 +3,7 @@ package core
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -181,7 +182,20 @@ func (c *Core) beginPlay(ctx context.Context, game library.Game, emuID string, o
 
 	slots, _, _ := c.profileData(game, emuID)
 	s.doSync = !opt.NoSync && c.CloudConfigured() && len(slots) > 0
-	log.Printf("play %s (%s): profile %s, launch %s, sync %s", key, game.Name, profileLabel(emuID), launch, syncLabel(opt, c.CloudConfigured(), len(slots)))
+	// A save location with no folder on this device yet (often a new game,
+	// whose save folder appears only once it has run, e.g. in a new Proton
+	// prefix) doesn't stop the game: it plays without syncing, as offline.
+	unset := ""
+	if s.doSync {
+		if unset = c.unsetSlot(game, emuID); unset != "" {
+			s.doSync = false
+		}
+	}
+	log.Printf("play %s (%s): profile %s, launch %s, sync %s", key, game.Name, profileLabel(emuID), launch, syncLabel(opt, c.CloudConfigured(), len(slots), unset))
+	if unset != "" {
+		ui.Status("nosync", msg.SessionNoPathNoSync.Msg("Slot", unset))
+		pause(ctx, offlineNotice)
+	}
 	if s.doSync {
 		if s.job, err = c.JobFor(game, emuID); err != nil {
 			log.Printf("play %s: %v", key, err)
@@ -573,7 +587,7 @@ func launchLabel(dev library.DeviceConfig, opt RunOptions, emuID string) string 
 }
 
 // syncLabel says whether a session syncs, and why not, for the log.
-func syncLabel(opt RunOptions, cloud bool, slots int) string {
+func syncLabel(opt RunOptions, cloud bool, slots int, unset string) string {
 	switch {
 	case opt.NoSync:
 		return "off (--no-sync)"
@@ -581,6 +595,8 @@ func syncLabel(opt RunOptions, cloud bool, slots int) string {
 		return "off (no cloud set up)"
 	case slots == 0:
 		return "off (no save locations)"
+	case unset != "":
+		return fmt.Sprintf("off (save location %q has no path on this device)", unset)
 	}
 	return "on"
 }
