@@ -144,7 +144,7 @@ flowchart LR
 | `ui/components` | Shared widgets and dialogs that know about the app (help text, confirm dialogs, path input, status badges). `components/emulatorform` is the emulator form the Emulators page and the game editor share. |
 | `ui/flows` | Multi-step actions that open dialogs, call services and navigate: add a game, import from Steam, set the SteamGridDB key, open a game in Steam. |
 | `ui/prompts` | The session prompt dialogs (conflict, lock, error, which emulator). |
-| `ui/pages/<name>` | One page: `viewmodel.go` (state and rules, no widgets) and `view.go` (reads the ViewModel and draws it in every frame). The pages are `library`, `trash`, `settings`, `emulators`, `cloud`, `session`, `editor` and `game`; `library` is the reference. |
+| `ui/pages/<name>` | One page: `viewmodel.go` (state and rules, no widgets) and `view.go` (reads the ViewModel and draws it in every frame). The pages are `library`, `trash`, `settings`, `emulators`, `cloud`, `devices`, `session`, `editor` and `game`; `library` is the reference. |
 | `ui/shell` | The main window: sidebar, router, shortcuts, gamepad, toasts, notices and the session wrapper window. Implements `env.Env` and knows no page: the root plugs them in through `shell.Config`. |
 | `ui` (root) | Composition root: `Run`, the route table (`routes.go`), the sync-problems dialog and the embedded artwork. |
 | `ui/internal/uitest` | Headless test harness shared by the page tests. A page's view tests live in its package; the root `ui` package keeps only the tests that need several real pages at once. |
@@ -364,7 +364,7 @@ when they write it, and each device registers again).
 | Both apps have every message of the core, with the same English | `TestCoreMessagesAreInTheCatalog` (`ui/i18n`), `TestAndroidCatalog` (`internal/app/msg`) |
 | Every `mobile` error reaches the app with its code | `TestExportedErrorsAreWired` |
 | The compiled-in rclone backends match the supported list | `TestProvidersMatchSupported` |
-| Every control can be reached with a gamepad | `TestGamepadReachesEveryControl`, `TestGamepadReachesDialogControls` |
+| The gamepad's buttons reach the open page and walk the focus through the sidebar, header and grid | `TestGamepadButtonsReachThePage` (`ui/shell`), `TestDPadWalksSidebarHeaderAndGrid` (`ui/kit`) |
 
 [`CLAUDE.md`](../CLAUDE.md), [`ui/CLAUDE.md`](../ui/CLAUDE.md) and
 [`internal/cloudsync/CLAUDE.md`](../internal/cloudsync/CLAUDE.md) have the detailed notes: threading, rclone behaviour, platform rules and the pitfalls
