@@ -99,10 +99,12 @@ type Slot struct {
 	Filters   cloud.Filters
 }
 
-// ScanLocal hashes the files of all slots. prev, if given, is used to skip
-// re-hashing files whose size and modification time are unchanged. It stops
-// early with ctx's error when ctx is cancelled.
-func ScanLocal(ctx context.Context, slots []Slot, prev *Manifest) (*Manifest, error) {
+// ScanLocal hashes the current bytes of every included file. Emulators and
+// storage providers can preserve size and modification time across save writes,
+// so metadata cannot establish that a previous checksum is still valid. The
+// previous-manifest argument is retained for callers, but never used as a hash
+// cache. It stops early with ctx's error when ctx is cancelled.
+func ScanLocal(ctx context.Context, slots []Slot, _ *Manifest) (*Manifest, error) {
 	m := &Manifest{Files: map[string]FileInfo{}}
 	for _, sl := range slots {
 		flt, err := sl.Filters.NewFilter()
@@ -110,7 +112,7 @@ func ScanLocal(ctx context.Context, slots []Slot, prev *Manifest) (*Manifest, er
 			return nil, err
 		}
 		if localfs.IsFS(sl.LocalPath) {
-			if err := scanFS(ctx, sl, flt, prev, m); err != nil {
+			if err := scanFS(ctx, sl, flt, m); err != nil {
 				return nil, err
 			}
 			continue
@@ -149,13 +151,6 @@ func ScanLocal(ctx context.Context, slots []Slot, prev *Manifest) (*Manifest, er
 			}
 			key := sl.Key + "/" + rel
 			mt := info.ModTime().UTC().Truncate(time.Millisecond)
-			if prev != nil {
-				if pf, ok := prev.Files[key]; ok && pf.Size == info.Size() && pf.ModTime.Equal(mt) && pf.Hash != "" {
-					pf.StoredSize = 0 // a property of a cloud copy, not of this file
-					m.Files[key] = pf
-					return nil
-				}
-			}
 			h, err := hashFile(p)
 			if err != nil {
 				return err
@@ -171,7 +166,7 @@ func ScanLocal(ctx context.Context, slots []Slot, prev *Manifest) (*Manifest, er
 }
 
 // scanFS is ScanLocal for a save folder without a file path (localfs).
-func scanFS(ctx context.Context, sl Slot, flt *filter.Filter, prev *Manifest, m *Manifest) error {
+func scanFS(ctx context.Context, sl Slot, flt *filter.Filter, m *Manifest) error {
 	fi, err := localfs.Stat(sl.LocalPath)
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil
@@ -191,15 +186,6 @@ func scanFS(ctx context.Context, sl Slot, flt *filter.Filter, prev *Manifest, m 
 		}
 		key := sl.Key + "/" + rel
 		mt := info.ModTime.UTC().Truncate(time.Millisecond)
-		// A provider that reports no modification time (Unix time 0 or none)
-		// gives nothing to tell a changed file from an unchanged one: hash it.
-		if prev != nil && info.ModTime.UnixMilli() > 0 {
-			if pf, ok := prev.Files[key]; ok && pf.Size == info.Size && pf.ModTime.Equal(mt) && pf.Hash != "" {
-				pf.StoredSize = 0
-				m.Files[key] = pf
-				return nil
-			}
-		}
 		h, err := hashFile(localfs.Join(sl.LocalPath, rel))
 		if err != nil {
 			return err
