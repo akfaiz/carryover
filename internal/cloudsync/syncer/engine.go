@@ -643,9 +643,39 @@ func (e *Engine) pull(ctx context.Context, p *Plan) (msg.Message, error) {
 	return transferSummary(msg.SyncDoneDownloaded, msg.SyncDeletedDevice, msg.SyncAndDeletedDevice, copied, deleted), nil
 }
 
-// pullSlots makes each slot's folder match the cloud, applying its delta, and
-// returns how many files it downloaded and deleted.
+// pullSlots downloads and verifies every changed slot before touching any
+// save folder. A failed transfer must not leave account/device saves from
+// different revisions or delete a file before a later object is verified.
 func (e *Engine) pullSlots(ctx context.Context, p *Plan, deltas []delta) (copied, deleted int, err error) {
+	tmp, err := os.MkdirTemp("", "carryover-pull-set-")
+	if err != nil {
+		return 0, 0, err
+	}
+	defer os.RemoveAll(tmp)
+	staged := make([]Slot, len(p.Job.Slots))
+	for i, s := range p.Job.Slots {
+		d := deltas[i]
+		if d.empty() {
+			continue
+		}
+		staged[i] = s
+		staged[i].LocalPath = filepath.Join(tmp, strconv.Itoa(i))
+		if p.Remote.Format == FormatZstd {
+			err = e.downloadCompressed(ctx, p, staged[i], d)
+		} else {
+			err = e.downloadRaw(ctx, p, staged[i], d)
+		}
+		if err != nil {
+			return 0, 0, err
+		}
+	}
+	if err := ctx.Err(); err != nil {
+		return 0, 0, err
+	}
+	// Transfers and validation have finished. Do not interrupt installation
+	// between files merely because its caller cancelled meanwhile. Destination
+	// I/O failures still require the existing independently retained backup;
+	// SAF does not offer an atomic whole-directory replacement.
 	for i, s := range p.Job.Slots {
 		d := deltas[i]
 		if d.empty() {
@@ -654,13 +684,11 @@ func (e *Engine) pullSlots(ctx context.Context, p *Plan, deltas []delta) (copied
 		if err := localfs.MkdirAll(s.LocalPath); err != nil {
 			return 0, 0, err
 		}
-		if p.Remote.Format == FormatZstd {
-			err = e.downloadCompressed(ctx, p, s, d)
-		} else {
-			err = e.downloadRaw(ctx, p, s, d)
-		}
-		if err != nil {
-			return 0, 0, err
+		for _, rel := range d.copy {
+			if err := installStagedFile(localfs.Join(staged[i].LocalPath, rel),
+				localfs.Join(s.LocalPath, rel), p.Remote.Files[s.Key+"/"+rel]); err != nil {
+				return 0, 0, msg.SyncDownloadFailed.Wrap(err, "Slot", s.Key)
+			}
 		}
 		for _, rel := range d.del {
 			if err := localfs.Remove(localfs.Join(s.LocalPath, rel)); err != nil && !errors.Is(err, os.ErrNotExist) {
@@ -673,6 +701,46 @@ func (e *Engine) pullSlots(ctx context.Context, p *Plan, deltas []delta) (copied
 	return copied, deleted, nil
 }
 
+// installStagedFile installs verified bytes. Native paths use an adjacent
+// temporary file so replacing a save works across staging/save disk volumes.
+// A SAF provider has no guaranteed rename, and keeps its existing copy path.
+func installStagedFile(src, dst string, want FileInfo) error {
+	if localfs.IsFS(dst) {
+		return copyToFS(src, dst)
+	}
+	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+		return err
+	}
+	in, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	out, err := os.CreateTemp(filepath.Dir(dst), ".carryover-pull-*")
+	if err != nil {
+		return err
+	}
+	name := out.Name()
+	defer os.Remove(name)
+	_, err = io.Copy(out, in)
+	if err == nil {
+		err = out.Sync()
+	}
+	if cerr := out.Close(); err == nil {
+		err = cerr
+	}
+	if err != nil {
+		return err
+	}
+	if err := os.Rename(name, dst); err != nil {
+		return err
+	}
+	if !want.ModTime.IsZero() {
+		_ = os.Chtimes(dst, want.ModTime, want.ModTime)
+	}
+	return nil
+}
+
 // errNotAsManifest is the error for a downloaded file that isn't the one the
 // cloud manifest describes: the cloud folder can be ahead of its manifest (a
 // push that was interrupted before writing it, or one still running).
@@ -681,7 +749,7 @@ func errNotAsManifest(rel string) error {
 }
 
 // downloadRaw downloads the slot's changed files of a FormatRaw folder
-// straight into the save folder and checks them against the manifest.
+// into the supplied staging folder and checks them against the manifest.
 func (e *Engine) downloadRaw(ctx context.Context, p *Plan, s Slot, d delta) error {
 	id := p.Job.GameID
 	text := msg.SyncDownloading.Msg(msg.CountArg, len(d.copy), "Slot", s.Key)
@@ -703,9 +771,8 @@ func (e *Engine) downloadRaw(ctx context.Context, p *Plan, s Slot, d delta) erro
 }
 
 // downloadCompressed downloads the slot's changed files of a FormatZstd
-// folder into a temporary folder and decompresses them into the save folder.
-// Each file is checked before it replaces a save, so one that doesn't match
-// the manifest leaves that save as it was.
+// folder into a temporary folder and decompresses them into the supplied
+// staging folder. pullSlots verifies all slots before installing any of them.
 func (e *Engine) downloadCompressed(ctx context.Context, p *Plan, s Slot, d delta) error {
 	id := p.Job.GameID
 	tmp, err := os.MkdirTemp("", "carryover-pull-")

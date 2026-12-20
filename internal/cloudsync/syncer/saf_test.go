@@ -129,9 +129,8 @@ func TestSAFSafetyCopy(t *testing.T) {
 	assert.Equal(t, "phone-conflict", readZipEntry(t, phone.safetyPath(phoneJob.GameID, names[0]), "saves/a.sav"))
 }
 
-// A rescan reuses the hashes of SAF files whose size and time didn't change,
-// and notices the ones that did.
-func TestSAFScanCache(t *testing.T) {
+// A fresh rescan keeps unchanged content stable and notices changed content.
+func TestSAFScanChangedFile(t *testing.T) {
 	_, job, _, saves := newSAFDevice(t, setupCloud(t))
 	writeFS(t, saves+"/a.sav", "one")
 	writeFS(t, saves+"/b.sav", "two")

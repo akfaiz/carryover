@@ -7,6 +7,16 @@ All notable changes to Carryover are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Downloads verify every changed save file, including separate account and
+  device locations, before replacing or deleting existing saves. A rejected
+  cloud file leaves the previous save set intact for a normal retry.
+
+- Detect changed save bytes even when an emulator or storage provider preserves
+  the file size and modification time. Normal sync, forced uploads and manual
+  backup manifests now use freshly computed checksums on desktop and SAF saves.
+
 ## [0.8.2] - 2026-12-05
 
 ### Added
