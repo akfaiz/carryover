@@ -437,13 +437,15 @@ func (s *Store) Save(g Game, deviceID string) (Game, error) {
 		}
 	}
 	g.UpdatedAt = updated
-	g = normalize(g)
+	// Store a deep copy: the caller keeps its own maps and must not be able to
+	// change (or race with) the stored game through them.
+	g = normalize(clone(g))
 	if d, ok := g.Devices[deviceID]; ok {
 		d.UpdatedAt = now
 		g.Devices[deviceID] = d
 	}
 	s.games[g.ID] = g
-	return g, s.persist()
+	return clone(g), s.persist()
 }
 
 // UpdateDevice applies fn to this device's config of a game.
@@ -462,7 +464,7 @@ func (s *Store) UpdateDevice(id, deviceID string, fn func(*DeviceConfig)) (Game,
 	d.UpdatedAt = time.Now().UTC()
 	g.Devices[deviceID] = d
 	s.games[id] = g
-	return g, s.persist()
+	return clone(g), s.persist()
 }
 
 // TrashRetention is how long a deleted game or emulator can be restored. After
