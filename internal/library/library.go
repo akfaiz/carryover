@@ -652,7 +652,16 @@ func (s *Store) ExpireTrash(now time.Time) ([]Game, error) {
 func (s *Store) Catalog() Catalog {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return s.catalogLocked()
+	c := s.catalogLocked()
+	// The caller marshals and compares the catalog after the lock is
+	// released, so it must not share maps with the store.
+	for i := range c.Games {
+		c.Games[i] = clone(c.Games[i])
+	}
+	for i := range c.Emulators {
+		c.Emulators[i] = cloneEmulator(c.Emulators[i])
+	}
+	return c
 }
 
 func (s *Store) catalogLocked() Catalog {
@@ -683,7 +692,7 @@ func (s *Store) MergeCatalog(remote Catalog) (bool, error) {
 	defer s.mu.Unlock()
 	changed := s.mergeDevicesLocked(remote.Devices)
 	for _, re := range remote.Emulators {
-		re = normalizeEmulator(re)
+		re = normalizeEmulator(cloneEmulator(re))
 		le, ok := s.emulators[re.ID]
 		if !ok {
 			s.emulators[re.ID] = re
@@ -696,7 +705,7 @@ func (s *Store) MergeCatalog(remote Catalog) (bool, error) {
 		}
 	}
 	for _, rg := range remote.Games {
-		rg = normalize(rg)
+		rg = normalize(clone(rg))
 		lg, ok := s.games[rg.ID]
 		if !ok {
 			s.games[rg.ID] = rg
