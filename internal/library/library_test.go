@@ -2,6 +2,7 @@ package library
 
 import (
 	"path/filepath"
+	"sync"
 	"testing"
 	"time"
 
@@ -82,4 +83,73 @@ func TestPersistKeepsOtherProcessWrites(t *testing.T) {
 	require.NoError(t, err, "game A was lost")
 	_, err = c.Get(gb.ID)
 	assert.NoError(t, err, "game B was lost")
+}
+
+// Save and UpdateDevice return copies of the stored game. A caller that reads
+// the result while the store changes the same game (a later UpdateDevice, a
+// device move, a catalog merge) must not race with the store.
+func TestReturnedGameIsACopy(t *testing.T) {
+	s, err := Open(filepath.Join(t.TempDir(), "lib.json"))
+	require.NoError(t, err)
+	saved, err := s.Save(Game{
+		Name:    "Game A",
+		Devices: map[string]DeviceConfig{"pc": {Paths: map[string]string{"saves": "x"}}},
+	}, "pc")
+	require.NoError(t, err)
+	updated, err := s.UpdateDevice(saved.ID, "pc", func(d *DeviceConfig) { d.DeviceName = "pc" })
+	require.NoError(t, err)
+
+	var wg sync.WaitGroup
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		for i := 0; i < 200; i++ {
+			_, err := s.UpdateDevice(saved.ID, "deck", func(d *DeviceConfig) { d.DeviceName = "deck" })
+			assert.NoError(t, err)
+		}
+	}()
+	go func() {
+		defer wg.Done()
+		for i := 0; i < 200; i++ {
+			for range saved.Devices {
+			}
+			for range updated.Devices {
+			}
+			_ = saved.Devices["pc"].Paths["saves"]
+		}
+	}()
+	wg.Wait()
+}
+
+// Catalog returns copies too: the sync marshals it after the lock is released
+// while other calls keep changing the games.
+func TestCatalogIsACopy(t *testing.T) {
+	s, err := Open(filepath.Join(t.TempDir(), "lib.json"))
+	require.NoError(t, err)
+	saved, err := s.Save(Game{
+		Name:    "Game A",
+		Devices: map[string]DeviceConfig{"pc": {Paths: map[string]string{"saves": "x"}}},
+	}, "pc")
+	require.NoError(t, err)
+	cat := s.Catalog()
+
+	var wg sync.WaitGroup
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		for i := 0; i < 200; i++ {
+			_, err := s.UpdateDevice(saved.ID, "deck", func(d *DeviceConfig) { d.DeviceName = "deck" })
+			assert.NoError(t, err)
+		}
+	}()
+	go func() {
+		defer wg.Done()
+		for i := 0; i < 200; i++ {
+			for _, g := range cat.Games {
+				for range g.Devices {
+				}
+			}
+		}
+	}()
+	wg.Wait()
 }
