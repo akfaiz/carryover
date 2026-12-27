@@ -144,7 +144,7 @@ flowchart LR
 | `ui/components` | Shared widgets and dialogs that know about the app (help text, confirm dialogs, path input, status badges). `components/emulatorform` is the emulator form the Emulators page and the game editor share. |
 | `ui/flows` | Multi-step actions that open dialogs, call services and navigate: add a game, import from Steam, set the SteamGridDB key, open a game in Steam. |
 | `ui/prompts` | The session prompt dialogs (conflict, lock, error, which emulator). |
-| `ui/pages/<name>` | One page: `viewmodel.go` (state and rules, no widgets) and `view.go` (reads the ViewModel and draws it in every frame). The pages are `library`, `trash`, `settings`, `emulators`, `cloud`, `session`, `editor` and `game`; `library` is the reference. |
+| `ui/pages/<name>` | One page: `viewmodel.go` (state and rules, no widgets) and `view.go` (reads the ViewModel and draws it in every frame). The pages are `library`, `trash`, `settings`, `emulators`, `cloud`, `devices`, `session`, `editor` and `game`; `library` is the reference. |
 | `ui/shell` | The main window: sidebar, router, shortcuts, gamepad, toasts, notices and the session wrapper window. Implements `env.Env` and knows no page: the root plugs them in through `shell.Config`. |
 | `ui` (root) | Composition root: `Run`, the route table (`routes.go`), the sync-problems dialog and the embedded artwork. |
 | `ui/internal/uitest` | Headless test harness shared by the page tests. A page's view tests live in its package; the root `ui` package keeps only the tests that need several real pages at once. |
@@ -255,6 +255,24 @@ games/<id>.<emulator id>/…                        the same files for one emula
 Safety copies taken before a download (when cloud backups are off) stay on the device, in
 `<data dir>/safety/<id>/`.
 
+**Cloud lock.** `games/<id>/lock.json` says a game is being played on a device:
+
+```json
+{"device": "<device id>", "deviceName": "Steam Deck", "since": "2026-12-17T12:00:00Z"}
+```
+
+- `device` is the ID described under "Devices" below. `since` is an RFC 3339 time in UTC (a reader should accept
+  fractional seconds).
+- A device's own lock never blocks it. A lock older than 12 hours (`syncer.LockStaleAfter`) is ignored, not deleted:
+  it stays until some device writes its own over it.
+- Releasing deletes the file only if `device` is this device's ID; another device's lock is left alone.
+- The folder is the cloud key (`core.CloudKey`), so emulators that share one cloud save share one lock.
+- The lock is advisory. Carryover reads it only when a play session starts, and asks before playing anyway; sync,
+  push and pull never read or take it.
+- It is written after the sync before playing, without holding up the game, and a failed write doesn't stop it.
+  Offline, none is written. The write isn't atomic: two devices that start at the same moment can both take it.
+  It is removed when the session ends, or later by the session finisher or recovery if the app was killed.
+
 **Compressed saves.** The manifest's `format` says how `current/` stores the files: 0 (or none) as they are, 1
 zstd-compressed per file (`syncer/compress.go`). In a format 1 folder *every* object is `<name>.zst`, never a mix,
 so a version that predates the format finds none of the files it would download and fails before writing
@@ -265,6 +283,14 @@ old objects only after writing the manifest. That last step can't fail the push:
 rest for the next one. Pulls decompress into a temporary file and check it before it
 replaces a save. Backup archives always hold the files uncompressed. `Engine.WriteFormat` (set in `core.Engine`)
 is what pushes write; every format is read, and a newer one is refused (`ErrNewerSaveFormat`).
+
+*What a reader must handle.* Each `<name>.zst` is one standard zstd frame (RFC 8878) from klauspost/compress at its
+default level, with a content checksum and no dictionary. The writer's window is up to 8 MiB (that library's default
+for the level; a small file may use less). Carryover's own reader accepts windows up to 64 MiB (`newDecoder`) and
+fails on a larger one. The 8 MiB is what the current writer does, not a promise. A reader that accepts 64 MiB is
+safe; one with less memory has to keep the recent output only and read the rest back from disk, and should report a
+window it can't handle as an unsupported file, not a damaged one. A writer that needed a window above 64 MiB would
+raise `format`.
 
 **Emulators.** Every emulator stores saves differently, so a game gets one folder per emulator, next to its own
 `games/<id>/`:
@@ -284,6 +310,33 @@ setup merges apart from everyone else's. A save that changes only this device's 
 alone (`sameSharedGame`), or a device that hasn't merged a rename yet would undo it. The catalog leaves out empty
 fields, and the slots of an emulator that shares another's cloud save (`compactGame`; `withSharedSlots` fills them in
 on load).
+
+*Per-device fields.* A game's entry in `library.json` has shared fields and a `devices` map with one entry per device
+ID. A client that sets a game up writes only its own entry, and leaves every other field, known or not, as it found it.
+
+| Where | Fields | Merge |
+| --- | --- | --- |
+| Game, shared | `id`, `name`, `cover`, `art`, `storeAppId`, `slots` (key, label, include, exclude), `emulators` (`emulatorId`, `slots`, `shareWith`), `deleted`, `deletedAt`, `createdAt` | the copy with the newer game `updatedAt` wins |
+| `devices[<id>]` | `deviceName`, `paths` (slot key to folder, may hold path tokens), `exe`, `args`, `workDir`, `env`, `waitProcess`, `launchMode`, `steamAppId`, `emulators`, `lastEmulator`, `updatedAt` | each device entry by its own `updatedAt` |
+| `devices[<id>].emulators[<emulator id>]` | `rom`, `paths` (the game's emulator slot key to folder), `steamAppId` | with the device entry |
+
+`launchMode` is `direct` (also when empty), `steamwrap`, `heroic`, `lutris` or `bottles`. `exe` is a program on that
+device, and for `heroic`, `lutris` and `bottles` it only identifies the game and names the process to wait for.
+`steamAppId` is the device's own shortcut ID and is not the shared `storeAppId`.
+
+A write stamps `updatedAt` as follows:
+
+- A change to this device's entry only (paths, launch settings, last emulator) sets that entry's `updatedAt` and
+  leaves the game's alone. Stamping the game's would let this copy's older shared fields win over a rename or a
+  removed slot made on another device.
+- A change to a shared field (name, cover, art, `storeAppId`, slots, the emulator list or `shareWith`, deleting or
+  restoring) sets the game's `updatedAt`.
+- A new game starts with both set.
+- Carryover reads only its own device's launch fields, never another device's.
+
+Emulators (`emulators` at the top level) work the same way: `name`, `preset`, `platforms`, `deleted` and `deletedAt`
+are shared, each `devices[<id>]` entry (`exe`, `args`, `workDir`, `env`, `waitProcess`, `dataDir`, `updatedAt`) is
+merged by its own `updatedAt`.
 
 **Devices.** A device is the ID in its `settings.json`, made on first run: random on the desktop, so a reinstall
 there makes a new one; on Android derived from the system's identifier of the device (`ANDROID_ID`, passed to
@@ -311,7 +364,7 @@ when they write it, and each device registers again).
 | Both apps have every message of the core, with the same English | `TestCoreMessagesAreInTheCatalog` (`ui/i18n`), `TestAndroidCatalog` (`internal/app/msg`) |
 | Every `mobile` error reaches the app with its code | `TestExportedErrorsAreWired` |
 | The compiled-in rclone backends match the supported list | `TestProvidersMatchSupported` |
-| Every control can be reached with a gamepad | `TestGamepadReachesEveryControl`, `TestGamepadReachesDialogControls` |
+| The gamepad's buttons reach the open page and walk the focus through the sidebar, header and grid | `TestGamepadButtonsReachThePage` (`ui/shell`), `TestDPadWalksSidebarHeaderAndGrid` (`ui/kit`) |
 
 [`CLAUDE.md`](../CLAUDE.md), [`ui/CLAUDE.md`](../ui/CLAUDE.md) and
 [`internal/cloudsync/CLAUDE.md`](../internal/cloudsync/CLAUDE.md) have the detailed notes: threading, rclone behaviour, platform rules and the pitfalls
