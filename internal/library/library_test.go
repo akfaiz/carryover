@@ -103,14 +103,14 @@ func TestReturnedGameIsACopy(t *testing.T) {
 	wg.Add(2)
 	go func() {
 		defer wg.Done()
-		for i := 0; i < 200; i++ {
+		for range 200 {
 			_, err := s.UpdateDevice(saved.ID, "deck", func(d *DeviceConfig) { d.DeviceName = "deck" })
 			assert.NoError(t, err)
 		}
 	}()
 	go func() {
 		defer wg.Done()
-		for i := 0; i < 200; i++ {
+		for range 200 {
 			for range saved.Devices {
 			}
 			for range updated.Devices {
@@ -137,14 +137,14 @@ func TestCatalogIsACopy(t *testing.T) {
 	wg.Add(2)
 	go func() {
 		defer wg.Done()
-		for i := 0; i < 200; i++ {
+		for range 200 {
 			_, err := s.UpdateDevice(saved.ID, "deck", func(d *DeviceConfig) { d.DeviceName = "deck" })
 			assert.NoError(t, err)
 		}
 	}()
 	go func() {
 		defer wg.Done()
-		for i := 0; i < 200; i++ {
+		for range 200 {
 			for _, g := range cat.Games {
 				for range g.Devices {
 				}
