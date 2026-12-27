@@ -177,7 +177,7 @@ fills any window), `kit.PageWide` or `kit.PageForm` wide, and centered in a wide
 controller's buttons are shown with `kit.PadHints`.
 
 The window follows the desktop's settings: text size as a zoom of the whole content (`kit.TextZoom`, no further than leaves the
-main window's 900 x 600 minimum; the session wrapper window only in full screen) and high contrast (`kit.WithContrast`). The
+pages 900 x 600; the session wrapper window only in full screen) and high contrast (`kit.WithContrast`). The
 accent stays Carryover's. A text field is named for screen readers by the `kit.Labeled` around it, else by its
 placeholder.
 

@@ -85,7 +85,7 @@ func (p *Page) View(c *ui.Context) {
 	if games := p.vm.Visible(); len(games) > 0 {
 		ui.Column(c).Grow(1).Children(func() {
 			ui.Row(c).Justify(ui.Center).Children(func() {
-				ui.Column(c).Grow(1).Shrink(1).Padding(kit.S6, kit.S8, p.gridTop(c), kit.S8).Gap(kit.S4).MaxWidth(kit.PageFull).Children(func() {
+				ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Padding(kit.S6, kit.S8, p.gridTop(c), kit.S8).Gap(kit.S4).MaxWidth(kit.PageFull).Children(func() {
 					p.head(c)
 				})
 			})
@@ -154,7 +154,7 @@ func (p *Page) tools(c *ui.Context) {
 	nav := p.u.Navigator()
 	ui.Column(c).Gap(kit.S3).Children(func() {
 		ui.Row(c).Gap(kit.S3).AlignItems(ui.Center).Children(func() {
-			kit.SearchField(c, nav, "search", &p.search, i18n.L("Search…"), i18n.L("Clear search")).Width(360)
+			kit.SearchField(c, nav, "search", &p.search, i18n.L("Search…"), i18n.L("Clear search")).Width(360).Shrink(1).MinWidth(0)
 			kit.SelectOf(c, nav, "sort", i18n.L("Sort"), p.sorts, string(p.vm.Sort()), func(v string) { p.vm.SetSort(Sort(v)) })
 		})
 		if p.vm.ShowFilters() {

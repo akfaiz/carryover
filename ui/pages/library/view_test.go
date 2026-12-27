@@ -190,6 +190,20 @@ func TestGridFillsTheWindowWidth(t *testing.T) {
 	assert.Less(t, columns[1920], columns[2560]+1)
 }
 
+// At the main window's smallest size the search field gives way, so the toolbar
+// and the title's buttons keep the page's margin instead of being cut off.
+func TestToolbarFitsTheSmallestWindow(t *testing.T) {
+	h := newHarness(t)
+	addGame(t, h, "Some Game")
+	h.Tester.SetSize(780, 560)
+	h.Settle()
+	for _, label := range []string{"Sort", "Add game"} {
+		r, ok := h.Tester.Find(label)
+		require.True(t, ok, label)
+		assert.LessOrEqual(t, r.X+r.W, float32(780-kit.S8), label)
+	}
+}
+
 // Every tile is the size of its cell, whatever the size of its cover picture: a
 // small picture is scaled up, a big one down, and the cover keeps its 2:3 shape,
 // instead of the tile following the picture.
