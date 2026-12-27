@@ -45,8 +45,7 @@ func TestShellFollowsTextSizeAndContrast(t *testing.T) {
 	assert.InDelta(t, usual.H*1.25, bigger.H, 0.5)
 	assert.Equal(t, plain.Accent, theme.Accent)
 
-	// More than the window takes: as far as leaves the main window's minimum
-	// size, 900 x 600.
+	// More than the window takes: as far as leaves the pages 900 x 600.
 	h.Tester.SetPreferences(ui.Preferences{TextScale: 2.25})
 	h.Settle()
 	assert.InDelta(t, 1.33, zoom, 0.001)
