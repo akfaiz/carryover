@@ -716,12 +716,14 @@ func installStagedFile(src, dst string, want FileInfo) error {
 		return err
 	}
 	defer in.Close()
-	out, err := os.CreateTemp(filepath.Dir(dst), ".carryover-pull-*")
+	// os.Create, not os.CreateTemp: the save keeps the usual mode (0666 less the
+	// umask), where CreateTemp would leave it readable by its owner only.
+	name := dst + ".carryover-pull"
+	out, err := os.Create(name)
 	if err != nil {
 		return err
 	}
-	name := out.Name()
-	defer os.Remove(name)
+	defer os.Remove(name) // gone after the rename; cleans up otherwise
 	_, err = io.Copy(out, in)
 	if err == nil {
 		err = out.Sync()

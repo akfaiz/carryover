@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -88,5 +89,31 @@ func TestPullRejectsEntireUnverifiedSet(t *testing.T) {
 				})
 			}
 		}
+	}
+}
+
+// A pulled save gets the mode any new file gets here, not a temporary file's
+// owner-only one.
+func TestPulledSaveMode(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("Windows has no Unix file modes")
+	}
+	for _, format := range []int{FormatRaw, FormatZstd} {
+		transport := setupCloud(t)
+		sender, send := newDevice(t, transport, "sender")
+		receiver, receive := newDevice(t, transport, "receiver")
+		sender.WriteFormat = format
+		write(t, send.Slots[0].LocalPath, "a.sav", "progress")
+		mustSync(t, sender, send, ResolveAuto, ActionPush)
+		mustSync(t, receiver, receive, ResolveAuto, ActionPull)
+
+		ref, err := os.Create(filepath.Join(t.TempDir(), "ref"))
+		require.NoError(t, err)
+		require.NoError(t, ref.Close())
+		want, err := os.Stat(ref.Name())
+		require.NoError(t, err)
+		got, err := os.Stat(filepath.Join(receive.Slots[0].LocalPath, "a.sav"))
+		require.NoError(t, err)
+		assert.Equal(t, want.Mode().Perm(), got.Mode().Perm(), "format %d", format)
 	}
 }
