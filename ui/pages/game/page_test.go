@@ -86,7 +86,7 @@ func TestSteamCard(t *testing.T) {
 	h.Settle()
 	assert.Contains(t, h.Texts(), "Steam account")
 	assert.Contains(t, h.Texts(), "Steam is running — restart it after adding so it picks up the change.")
-	assert.Contains(t, h.Texts(), "Paste this into the game's Steam launch options to sync around Steam's own launch:")
+	assert.Contains(t, h.Texts(), "Paste this into the game's Steam launch options so Carryover syncs before and after Steam runs it:")
 
 	h.Click("Add to Steam")
 	assert.Equal(t, []string{g.ID + " 1 direct"}, b.added)

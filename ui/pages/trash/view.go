@@ -150,7 +150,7 @@ func (p *Page) leftovers(c *ui.Context) {
 	title := i18n.L("Leftover cloud saves")
 	intro := func() {
 		components.Help(c, p.u, i18n.L("Cloud saves that no game in your library uses."),
-			i18n.L("Saves and backups in your cloud that no game in the library uses, for example after a game was deleted for good or an emulator was removed from it. Restore one to add it back to the library, or delete it to free the space."))
+			i18n.L("Saves and backups in your cloud that no game in the library uses, for example after a game was permanently deleted or an emulator was removed from it. Restore one to add it back to the library, or delete it to free the space."))
 	}
 	// One card whatever it says, so that it stays the same element and slides
 	// along with the cards above it.
@@ -163,7 +163,7 @@ func (p *Page) leftovers(c *ui.Context) {
 	case LeftoverLoading:
 		card(title, func() { kit.Muted(c, i18n.L("Looking in the cloud…")) })
 	case LeftoverFailed:
-		card(title, func() { kit.Danger(c, i18n.Text(p.vm.LeftoverError(), p.vm.LeftoverErrorMsg())) })
+		card(title, func() { kit.Danger(c, i18n.Sentence(p.vm.LeftoverError(), p.vm.LeftoverErrorMsg())) })
 	case LeftoverNone:
 		card(title, func() { kit.Muted(c, i18n.L("Nothing left over.")) })
 	default:

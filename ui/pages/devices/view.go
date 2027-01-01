@@ -120,7 +120,7 @@ func (p *Page) others(c *ui.Context) {
 	}
 	p.reflow.Watch(c, ids.String())
 	p.reflow.Box(kit.Card(c.Key("devices-others"), i18n.L("Other devices"), func() {
-		kit.Muted(c, i18n.L("Devices with games or emulators set up in your library. Reinstalling Carryover or clearing its data makes a device start over as a new one: choose \"This is me\" on its earlier entry to take its settings back, and forget devices you no longer use."))
+		kit.Muted(c, i18n.L("Devices with games or emulators set up in your library. Reinstalling Carryover or clearing its data makes a device start over as a new one: choose \"Take over settings\" on its earlier entry to get its settings back, and forget devices you no longer use."))
 		for i, d := range others {
 			p.row(c, i == 0, d)
 		}
@@ -154,12 +154,12 @@ func (p *Page) row(c *ui.Context, first bool, d services.DeviceView) {
 		// Only a device on this platform can be this one: save folders differ
 		// from one platform to another.
 		if d.CanReuse {
-			button("reuse", kit.BtnSecondary, i18n.L("This is me…"), func() {
+			button("reuse", kit.BtnSecondary, i18n.L("Take over settings…"), func() {
 				components.ConfirmDanger(p.u, components.ConfirmOpts{
 					Title: i18n.L("Use the settings of {{.Name}} here", map[string]any{"Name": name}),
 					Message: i18n.L("This device takes over the game and emulator settings of {{.Name}} (where both have settings for a game, the newer ones stay), and {{.Name}} is removed from the list on every device. Saves are not touched.",
 						map[string]any{"Name": name}),
-					Action: i18n.L("This is me"),
+					Action: i18n.L("Take over settings"),
 					OnConfirm: func(bool) {
 						p.vm.Reuse(d.ID, func() {
 							p.u.Toast(i18n.L("This device now has the settings of {{.Name}}.", map[string]any{"Name": name}), kit.ToastOK)

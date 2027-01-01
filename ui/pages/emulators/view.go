@@ -165,7 +165,7 @@ func (p *Page) askDelete(ev services.EmulatorView) {
 		Message:   i18n.L("Move this emulator to the trash on all devices? You can restore it from the Trash page. Games keep their saves in the cloud, but can't be launched with it until then."),
 		Check:     i18n.L("Also remove it from games and delete its cloud saves"),
 		Checked:   i18n.L("Delete this emulator permanently on all devices, remove it from every game and delete the cloud saves and backups made with it? It can't be restored."),
-		KeptHint:  i18n.L("The cloud saves stay until you delete them. Once it is gone for good, they are listed under Trash → Leftover cloud saves."),
+		KeptHint:  i18n.L("The cloud saves stay until you delete them. Once it is permanently deleted, they are listed under Trash → Leftover cloud saves."),
 		OnConfirm: func(saves bool) { p.vm.Delete(ev.ID, saves) },
 	})
 }

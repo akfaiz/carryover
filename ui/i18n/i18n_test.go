@@ -88,7 +88,7 @@ func TestCoreMessagesAreTranslated(t *testing.T) {
 
 	assert.Equal(t, "Mengunggah save…", Msg(msg.SessionUploading.Msg()))
 	assert.Equal(t, "Mengunggah 2 file (saves)", Msg(msg.SyncUploading.Msg(msg.CountArg, 2, "Slot", "saves")))
-	assert.Equal(t, "Belum ada path save untuk Saves, file eksekusi game",
+	assert.Equal(t, "Belum ada path save untuk Saves, file program game",
 		Msg(msg.SetupMissing.Msg("Items", msg.List{msg.NeedSavePath.Msg("Slot", "Saves"), msg.NeedGameExe.Msg()})))
 	// A translated explanation in front of another program's own words.
 	err := msg.SessionUploadFailed.Wrap(msg.SyncUploadFailed.Wrap(errors.New("quota exceeded"), "Slot", "saves"))

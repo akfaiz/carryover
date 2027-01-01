@@ -84,7 +84,7 @@ var AutosaveDelay = 600 * time.Millisecond
 // words turns an error of the ViewModel into the user's language.
 func words(err error) error {
 	if errors.Is(err, ErrRetention) {
-		return errors.New(i18n.L("backups to keep must be a number from 1 to 100"))
+		return errors.New(i18n.L("Backups to keep must be a number from 1 to 100"))
 	}
 	return err
 }
@@ -181,7 +181,7 @@ func (p *Page) count(c *ui.Context, key string, v *string, label string) {
 	kit.Labeled(c, label, func() {
 		p.field(c, key, v, "").Width(120)
 		if _, err := ParseRetention(*v); err != nil {
-			kit.Danger(c, i18n.Err(words(err)))
+			kit.Danger(c, i18n.ErrSentence(words(err)))
 		}
 	})
 }

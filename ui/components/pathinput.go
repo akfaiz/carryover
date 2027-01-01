@@ -157,7 +157,7 @@ func (p *PathInput) updatePreview() {
 		p.preview, p.previewErr = "", ""
 		switch {
 		case err != nil:
-			p.previewErr = i18n.Err(err)
+			p.previewErr = i18n.ErrSentence(err)
 		case out != "" && out != v:
 			p.preview = out
 		}

@@ -156,7 +156,7 @@ var (
 	LibraryLeftoverInUse      = define("library.leftover_in_use", "a game in the library uses these saves")
 	LibraryLeftoverGone       = define("library.leftover_gone", "these cloud saves no longer exist")
 	LibraryLeftoverNoEmulator = define("library.leftover_no_emulator", "the emulator of these saves no longer exists: create it again and add it to the game")
-	LibraryLeftoverDeleted    = define("library.leftover_deleted", "the emulator {{.Name}} was deleted for good: create it again and add it to the game")
+	LibraryLeftoverDeleted    = define("library.leftover_deleted", "the emulator {{.Name}} was permanently deleted: create it again and add it to the game")
 )
 
 // Setup of a game on this device, and launching it.

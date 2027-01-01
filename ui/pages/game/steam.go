@@ -65,7 +65,7 @@ func (p *Page) steamCard(c *ui.Context, orig services.GameView, busy bool) {
 		}
 		if p.vm.wrapOpts != "" {
 			kit.Disclosure(c, p.u.Navigator(), "wrap-opts", i18n.L("Already own it on Steam?"), &p.vm.wrapOpen, func() {
-				kit.Muted(c, i18n.L("Paste this into the game's Steam launch options to sync around Steam's own launch:"))
+				kit.Muted(c, i18n.L("Paste this into the game's Steam launch options so Carryover syncs before and after Steam runs it:"))
 				components.CopyField(c, u, p.vm.wrapOpts)
 			})
 		}

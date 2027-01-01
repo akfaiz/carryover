@@ -300,7 +300,7 @@ func (p *Page) StateChanged(store.Topic) {
 		return
 	}
 	up := p.vm.Apply(st, s.Progress[p.w.GameID])
-	p.msg, p.outcome, p.step = i18n.Text(up.Message, up.Msg), up.Outcome, up.Step
+	p.msg, p.outcome, p.step = i18n.Sentence(up.Message, up.Msg), up.Outcome, up.Step
 	p.sync, p.progress = up.Sync, up.Progress
 	if up.HideCancel {
 		p.cancelLabel, p.cancelling = "", false
