@@ -15,7 +15,7 @@ $root = Split-Path $PSScriptRoot -Parent
 $image = 'carryover-test'
 if (-not $GoArgs) { $GoArgs = @('./...') }
 
-docker build -q --platform linux/amd64 --target build -t $image $root | Out-Null
+docker build -q -f (Join-Path $root 'packaging\linux\Dockerfile') --platform linux/amd64 --target build -t $image $root | Out-Null
 if ($LASTEXITCODE) { throw 'docker build failed' }
 
 function Invoke-In([string]$script, [string[]]$more) {

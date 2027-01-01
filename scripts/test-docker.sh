@@ -18,7 +18,7 @@ target="${1:-all}"
 args=("$@")
 [ ${#args[@]} -gt 0 ] || args=(./...)
 
-docker build -q --platform linux/amd64 --target build -t "$image" "$root" >/dev/null
+docker build -q -f "$root/packaging/linux/Dockerfile" --platform linux/amd64 --target build -t "$image" "$root" >/dev/null
 
 run() {
     docker run --rm --platform linux/amd64 -v "$root:/src" -w /src \

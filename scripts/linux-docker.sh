@@ -18,10 +18,11 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 image=carryover-linux
 data="$root/.docker-data"
+dockerfile="$root/packaging/linux/Dockerfile"
 cmd="${1:-run}"
 [ $# -gt 0 ] && shift
 
-build_image() { docker build -t "$image" "$root"; }
+build_image() { docker build -f "$dockerfile" -t "$image" "$root"; }
 ensure_image() { docker image inspect "$image" >/dev/null 2>&1 || build_image; }
 
 # Fills run_args with the docker run flags that connect the container to the host display.
@@ -55,12 +56,12 @@ case "$cmd" in
     export)
         # Always amd64 (Steam Deck), even on Apple Silicon, so not the host-arch run image.
         mkdir -p "$root/dist/linux"
-        docker build --platform linux/amd64 --target binary-out --output "type=local,dest=$root/dist/linux" "$root"
+        docker build -f "$dockerfile" --platform linux/amd64 --target binary-out --output "type=local,dest=$root/dist/linux" "$root"
         echo "wrote $root/dist/linux/carryover"
         ;;
     appimage)
         # Always amd64 (Steam Deck): appimagetool is x86-64 only, so an arm64 build on Apple Silicon fails.
-        docker build --platform linux/amd64 --target appimage-out --output "type=local,dest=$root/dist" "$root"
+        docker build -f "$dockerfile" --platform linux/amd64 --target appimage-out --output "type=local,dest=$root/dist" "$root"
         chmod +x "$root/dist/carryover-linux-amd64.AppImage"
         echo "wrote $root/dist/carryover-linux-amd64.AppImage"
         ;;
