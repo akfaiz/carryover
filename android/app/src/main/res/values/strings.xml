@@ -440,7 +440,7 @@
     <string name="setting_trash">Trash</string>
     <string name="setting_trash_hint">Restore deleted games and emulators, or delete their cloud saves</string>
     <string name="trash_title">Trash</string>
-    <string name="trash_intro">Deleted games and emulators stay here for %1$d days, then their settings are removed for good. Their saves in the cloud stay until you delete them.</string>
+    <string name="trash_intro">Deleted games and emulators stay here for %1$d days, then their settings are permanently removed. Their saves in the cloud stay until you delete them.</string>
     <string name="trash_games">Games</string>
     <string name="trash_emulators">Emulators</string>
     <string name="trash_empty">Trash is empty</string>
@@ -451,25 +451,25 @@
         <item quantity="other">%1$d days left</item>
     </plurals>
     <string name="trash_leftovers">Cloud saves with no game</string>
-    <string name="trash_leftovers_hint">Saves in the cloud that no game uses: of games deleted for good, or of emulators removed from a game.</string>
+    <string name="trash_leftovers_hint">Saves in the cloud that no game uses: of permanently deleted games, or of emulators removed from a game.</string>
     <string name="trash_leftovers_none">No cloud saves without a game</string>
     <string name="action_restore">Restore</string>
     <string name="action_delete">Delete</string>
-    <string name="action_delete_forever">Delete forever…</string>
+    <string name="action_delete_forever">Delete permanently…</string>
     <string name="action_delete_game">Delete game…</string>
     <string name="action_delete_emulator">Delete emulator…</string>
     <string name="action_look_in_cloud">Look in the cloud</string>
-    <string name="action_bring_back">Bring back</string>
+    <string name="action_bring_back">Restore</string>
     <string name="action_delete_keep_saves">Delete, keep cloud saves</string>
     <string name="action_delete_with_saves">Delete with cloud saves</string>
     <string name="dialog_delete_game_title">Delete %1$s?</string>
     <string name="dialog_delete_game_text">It moves to the trash on all your devices and can be restored for %1$d days. Its saves in the cloud stay.</string>
     <string name="dialog_delete_emulator_text">It moves to the trash on all your devices and can be restored for %1$d days. Its games keep their settings for it, but can\'t be played with it until it is restored.</string>
-    <string name="dialog_forever_title">Delete %1$s for good?</string>
+    <string name="dialog_forever_title">Delete %1$s permanently?</string>
     <string name="dialog_forever_text">Its settings can\'t be restored any more. What about its saves in the cloud?</string>
     <string name="dialog_forever_hint">Saves you keep can be found again under \"Cloud saves with no game\".</string>
     <string name="dialog_leftover_delete_title">Delete the cloud saves of %1$s?</string>
-    <string name="dialog_leftover_delete_text">Its saves and backups in the cloud are deleted for good.</string>
+    <string name="dialog_leftover_delete_text">Its saves and backups in the cloud are permanently deleted.</string>
     <string name="msg_game_trashed">%1$s moved to the trash</string>
     <string name="msg_emulator_trashed">%1$s moved to the trash</string>
     <string name="msg_restored">%1$s restored</string>
@@ -480,7 +480,7 @@
     <string name="err_restore">Couldn\'t restore %1$s</string>
     <string name="err_delete_game">Couldn\'t delete %1$s</string>
     <string name="err_leftovers">Couldn\'t look for cloud saves</string>
-    <string name="err_leftover_restore">Couldn\'t bring back %1$s</string>
+    <string name="err_leftover_restore">Couldn\'t restore %1$s</string>
     <string name="err_leftover_delete">Couldn\'t delete the cloud saves of %1$s</string>
     <!-- Artwork from SteamGridDB -->
     <string name="section_artwork">Artwork</string>
@@ -625,13 +625,13 @@
     <string name="setting_devices">Other devices</string>
     <string name="devices_title">Devices</string>
     <string name="setting_devices_earlier">An earlier install of this device is listed: take its settings back</string>
-    <string name="devices_intro">Devices with games or emulators set up in your library. A clean install of Carryover on this phone keeps its device. If an earlier install is listed (one from before this version, or from a debug build), choose \"This is me\" to take its settings over.</string>
+    <string name="devices_intro">Devices with games or emulators set up in your library. A clean install of Carryover on this phone keeps its device. If an earlier install is listed (one from before this version, or from a debug build), choose \"Take over settings\" to get its settings back.</string>
     <string name="devices_none">No other devices.</string>
     <string name="device_unnamed">Unnamed device</string>
     <string name="device_line">Last change %1$s · games: %2$d · emulators: %3$d</string>
     <string name="device_same_name">Same name as this device</string>
     <string name="device_forget_recent">%1$s last changed its settings %2$s, so it may still be in use. If you forget it, its games have to be set up on it again.</string>
-    <string name="action_this_is_me">This is me</string>
+    <string name="action_take_over">Take over settings</string>
     <string name="action_forget">Forget</string>
     <string name="dialog_reuse_device_title">Use the settings of %1$s here?</string>
     <string name="dialog_reuse_device_text">This device takes over the game and emulator settings of %1$s (where both have settings for a game, the newer ones stay), and %1$s is removed from the list on every device. Saves are not touched.</string>
@@ -760,7 +760,7 @@
     <string name="core_library_emulator_twice">emulator \"%1$s\" is added twice</string>
     <string name="core_library_enter_key">enter an API key</string>
     <string name="core_library_game_not_found">game not found</string>
-    <string name="core_library_leftover_deleted">the emulator %1$s was deleted for good: create it again and add it to the game</string>
+    <string name="core_library_leftover_deleted">the emulator %1$s was permanently deleted: create it again and add it to the game</string>
     <string name="core_library_leftover_gone">these cloud saves no longer exist</string>
     <string name="core_library_leftover_in_use">a game in the library uses these saves</string>
     <string name="core_library_leftover_no_emulator">the emulator of these saves no longer exists: create it again and add it to the game</string>

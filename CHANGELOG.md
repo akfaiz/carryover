@@ -9,6 +9,8 @@ All notable changes to Carryover are listed here. The format follows
 
 ### Changed
 
+- Clearer wording, mostly in Bahasa Indonesia, with one term for each thing. **This is me** on the Devices page is
+  now **Take over settings**, and the desktop app starts error messages with a capital letter.
 - The desktop app can play a game that has its program set but no save folder yet, such as before the first run
   creates a Proton prefix: **Play** or **Play in Steam** replaces **Set up**. Saves without a folder aren't synced
   until you set one.

@@ -102,7 +102,7 @@ func (p *Page) savesCard(c *ui.Context, pe profileEntry, busy, hasRemote, severa
 				kit.Callout(c, kit.BadgeWarn, kit.IconAlert, i18n.Text(g.SetupHint, g.SetupHintMsg), nil)
 			}
 			if g.Status.LastError != "" && !g.Status.Running && g.Status.LastError != whole.Status.LastError {
-				kit.Callout(c, kit.BadgeErr, kit.IconAlert, i18n.Text(g.Status.LastError, g.Status.LastErrorMsg), nil)
+				kit.Callout(c, kit.BadgeErr, kit.IconAlert, i18n.Sentence(g.Status.LastError, g.Status.LastErrorMsg), nil)
 			}
 			if g.Status.LocalChanges && !g.Status.Running { // says which of the profiles changed
 				kit.Callout(c, kit.BadgeWarn, kit.IconUpload, i18n.L("These saves changed on this device after the last sync. Use “Sync now” to upload them."), nil)

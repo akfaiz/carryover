@@ -129,7 +129,7 @@ func (p *Page) loadBackups(profs ...string) {
 		kit.Async(func() ([]syncer.Backup, error) { return p.vm.LoadBackups(prof) }, func(list []syncer.Backup, err error) {
 			st.backupsLoading, st.backupsLoaded, st.backupsErr = false, true, ""
 			if err != nil {
-				st.backupsErr = i18n.Err(err)
+				st.backupsErr = i18n.ErrSentence(err)
 			} else {
 				st.backups = list
 			}

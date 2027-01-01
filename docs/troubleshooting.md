@@ -125,7 +125,7 @@ allow **Local network**. This matters for WebDAV, SFTP and SMB servers at home, 
 On the desktop, reinstalling Carryover with a new data folder gives the computer a new ID. On Android a clean
 install keeps the device's ID, except after a factory reset, when switching between a debug and a release build, and
 for installs made before this was added. The library then lists the device once more and its games have to be set
-up again. Under **Devices** (on Android: **Settings → Devices**), choose **This is me** on the earlier entry (marked
+up again. Under **Devices** (on Android: **Settings → Devices**), choose **Take over settings** on the earlier entry (marked
 "Same name as this device") to take its settings over, and **Forget** the entries of devices you no longer use. Forgetting removes them
 on every device; cloud saves and backups are not touched. On Android, folders picked in the system's file picker have
 to be picked again after a reinstall: the permission to them doesn't survive it.

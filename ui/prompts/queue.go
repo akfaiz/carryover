@@ -177,7 +177,7 @@ func (q *Queue) next() {
 // errorText is a sync prompt's error. It is cut off after a few lines (the log
 // has all of it), so a long one can't push the buttons out of the window.
 func errorText(c *ui.Context, p services.Prompt) {
-	kit.Danger(c, i18n.Text(p.Error, p.ErrorMsg)).Font("monospace").MaxLines(maxErrorLines)
+	kit.Danger(c, i18n.Sentence(p.Error, p.ErrorMsg)).Font("monospace").MaxLines(maxErrorLines)
 }
 
 const maxErrorLines = 8

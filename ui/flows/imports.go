@@ -110,7 +110,7 @@ func showImport(u env.Env, t importText, load func() []importRow) {
 func ShowSteamImport(u env.Env) {
 	showImport(u, importText{
 		title:   i18n.L("Add from Steam library"),
-		intro:   i18n.L("Games installed through Steam on this device. The title comes from Steam; you still set the save locations. Steam keeps launching the game — Carryover syncs around it through the launch options shown on the game page."),
+		intro:   i18n.L("Games installed through Steam on this device. The title comes from Steam; you still set the save locations. Steam keeps launching the game — Carryover syncs before and after it through the launch options shown on the game page."),
 		reading: i18n.L("Reading Steam library…"),
 		empty:   i18n.L("No installed Steam games found on this device."),
 	}, func() []importRow {

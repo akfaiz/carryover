@@ -28,7 +28,7 @@ func (p *Page) hero(c *ui.Context, orig, g services.GameView, profs []profileEnt
 		kit.Callout(c, kit.BadgeWarn, kit.IconAlert, i18n.Text(g.SetupHint, g.SetupHintMsg), nil)
 	}
 	if g.Status.LastError != "" && !g.Status.Running {
-		kit.Callout(c, kit.BadgeErr, kit.IconAlert, i18n.Text(g.Status.LastError, g.Status.LastErrorMsg), nil)
+		kit.Callout(c, kit.BadgeErr, kit.IconAlert, i18n.Sentence(g.Status.LastError, g.Status.LastErrorMsg), nil)
 	}
 	hasConflict := g.Status.Conflict && !g.Status.Running && hasRemote
 	// Once the saves shown below are compared, the choice is on screen.
@@ -148,7 +148,7 @@ func (p *Page) askDelete() {
 		Message:  i18n.L("Move {{.Game}} to the trash on all devices? You can restore it from the Trash page. Cloud saves and backups are kept.", map[string]any{"Game": g.Name}),
 		Check:    i18n.L("Also delete its cloud saves and backups"),
 		Checked:  i18n.L("Delete {{.Game}} permanently on all devices, with its cloud saves and backups (for every emulator too)? It can't be restored.", map[string]any{"Game": g.Name}),
-		KeptHint: i18n.L("The cloud saves stay until you delete them. Once it is gone for good, they are listed under Trash → Leftover cloud saves."),
+		KeptHint: i18n.L("The cloud saves stay until you delete them. Once it is permanently deleted, they are listed under Trash → Leftover cloud saves."),
 		OnConfirm: func(saves bool) {
 			p.run("delete", func() error { return p.vm.be.Delete(p.vm.id, saves) }, func(err error) {
 				if err == nil {

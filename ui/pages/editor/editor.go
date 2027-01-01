@@ -328,7 +328,7 @@ func (e *Page) bar(c *ui.Context) {
 			var note ui.Element
 			switch e.vm.BarNote() {
 			case NoteError:
-				note = kit.Danger(c, i18n.Text(e.vm.errText, e.vm.errMsg))
+				note = kit.Danger(c, i18n.Sentence(e.vm.errText, e.vm.errMsg))
 			case NoteName:
 				note = kit.Muted(c, i18n.L("Give the game a name to save it."))
 			case NoteEmulator:

@@ -235,7 +235,7 @@ func (e *Page) suggestEmuSaves(m *emuForm, autofill bool) {
 		m.suggesting = false
 		switch {
 		case err != nil && !autofill:
-			m.sugErr = i18n.Err(err)
+			m.sugErr = i18n.ErrSentence(err)
 		case err == nil:
 			e.vm.ApplyEmuSuggestions(m, res, autofill)
 		}

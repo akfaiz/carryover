@@ -64,13 +64,13 @@
     <string name="setup_usage_restricted">Tombolnya abu-abu (\"Setelan terbatas\")? Buka Info aplikasi, ketuk ⋮ (kanan atas), pilih \"Izinkan setelan terbatas\", lalu kembali ke sini dan ketuk Izinkan.</string>
     <string name="setup_notifications_title">Tampilkan hasil sinkronisasi</string>
     <string name="setup_notifications_text">Izinkan notifikasi agar Carryover dapat memberi tahu Anda saat save Anda telah diunggah setelah bermain.</string>
-    <string name="setup_network_title">Jangkau server Anda</string>
+    <string name="setup_network_title">Akses server Anda</string>
     <string name="setup_network_text">Izinkan akses ke jaringan lokal jika server cloud Anda ada di jaringan rumah.</string>
 
     <!-- Status -->
     <string name="status_playing">Berjalan</string>
     <string name="status_conflict">Konflik</string>
-    <string name="status_error">Galat sinkron</string>
+    <string name="status_error">Gagal sinkron</string>
     <string name="status_changed">Belum diunggah</string>
     <string name="status_not_set_up">Perlu diatur</string>
     <string name="status_synced">Tersinkron</string>
@@ -79,7 +79,7 @@
     <string name="status_checking">Memeriksa save di cloud…</string>
     <string name="status_syncing">Menyinkronkan…</string>
     <string name="status_line_conflict">Konflik: pilih save yang dipertahankan</string>
-    <string name="status_line_error">Galat sinkron: %1$s</string>
+    <string name="status_line_error">Gagal sinkron: %1$s</string>
     <string name="status_line_changed">Belum diunggah: berubah di perangkat ini sejak sinkronisasi terakhir</string>
     <string name="status_line_synced">Disinkronkan %1$s</string>
     <string name="status_line_never">Belum pernah disinkronkan di perangkat ini</string>
@@ -91,7 +91,7 @@
     <string name="game_no_profiles">Game ini belum dimainkan di perangkat ini. Tambahkan emulator yang sudah diatur di sini lewat Ubah game.</string>
     <string name="game_profile_own">Save game</string>
     <string name="game_save_folders">Folder save</string>
-    <string name="play_wait_sync_all">Anda bisa bermain setelah Sinkronkan semua selesai.</string>
+    <string name="play_wait_sync_all">Anda bisa bermain setelah sinkronisasi semua game selesai.</string>
     <string name="sync_needs_cloud">Untuk menyinkronkan save, hubungkan akun cloud dulu.</string>
     <string name="game_launch">Peluncuran</string>
     <string name="game_app_none">Belum ada aplikasi Android yang dipilih</string>
@@ -137,10 +137,10 @@
     <string name="prompt_lock_another">perangkat lain</string>
     <string name="prompt_lock_text">Bermain di sini juga bisa menghasilkan dua set save yang tidak dapat digabungkan. Tetap main?</string>
     <string name="action_play_anyway">Tetap main</string>
-    <string name="action_dont_play">Jangan main</string>
+    <string name="action_dont_play">Batal main</string>
     <string name="prompt_sync_error_title">%1$s: sinkronisasi gagal</string>
     <string name="prompt_sync_error_play">Main tanpa sinkronisasi?</string>
-    <string name="prompt_emulator_title">Main %1$s dengan</string>
+    <string name="prompt_emulator_title">Mainkan %1$s dengan</string>
 
     <!-- Messages -->
     <string name="msg_error">%1$s: %2$s</string>
@@ -158,7 +158,7 @@
     <string name="msg_sync_pulled">%1$s: save di cloud diunduh</string>
     <string name="msg_sync_none">%1$s: save sudah terbaru</string>
     <string name="msg_syncall_offline">Offline: tidak ada yang disinkronkan</string>
-    <string name="msg_syncall_cancelled">Sinkronkan semua dibatalkan</string>
+    <string name="msg_syncall_cancelled">Sinkronisasi semua game dibatalkan</string>
     <plurals name="msg_syncall_failed">
         <item quantity="other">%1$d gagal, misalnya %2$s: %3$s</item>
     </plurals>
@@ -179,7 +179,7 @@
     <string name="err_remove_emulator">Tidak dapat menghapus %1$s</string>
     <string name="err_save_emulator">Tidak dapat menyimpan %1$s</string>
     <string name="err_sync">Sinkronisasi %1$s gagal</string>
-    <string name="err_sync_all">Sinkronkan semua gagal</string>
+    <string name="err_sync_all">Gagal menyinkronkan semua game</string>
     <string name="err_add_game">Tidak dapat menambahkan game</string>
     <string name="err_save_paths">Tidak dapat menyimpan folder</string>
     <string name="err_use_cloud">Tidak dapat memakai %1$s</string>
@@ -263,7 +263,7 @@
     <string name="action_remove_device">Hapus dari perangkat ini…</string>
     <string name="emulator_danger_title">Hapus</string>
     <string name="emulator_remove_hint">Melupakan aplikasi dan folder datanya di perangkat ini saja.</string>
-    <string name="emulator_delete_hint">Memindahkannya ke tempat sampah di semua perangkat Anda.</string>
+    <string name="emulator_delete_hint">Memindahkannya ke Sampah di semua perangkat Anda.</string>
     <string name="emulator_remove_title">Hapus %1$s dari perangkat ini?</string>
     <string name="emulator_remove_text">Carryover melupakan aplikasi %1$s di perangkat ini beserta folder datanya di sini. Emulator, pengaturannya di perangkat Anda yang lain, game Anda, dan save di cloud tetap ada.</string>
     <string name="preset_note_retroarch">Ganti CORE dengan nama core, misalnya snes9x atau mgba.</string>
@@ -294,7 +294,7 @@
     <string name="setting_grace_hint">Berapa lama aplikasi lain boleh di depan sebelum save diunggah. Waktu lebih lama cocok untuk game yang sering Anda tinggalkan sebentar.</string>
     <string name="grace_seconds">%1$d detik</string>
     <string name="setting_background_sync">Sinkronisasi di latar belakang</string>
-    <string name="setting_background_sync_hint">Menyinkronkan semua game tiap beberapa jam saat perangkat mengisi daya, menganggur, dan memakai jaringan tanpa kuota. Save yang berubah di perangkat lain akan diunduh.</string>
+    <string name="setting_background_sync_hint">Menyinkronkan semua game tiap beberapa jam saat perangkat mengisi daya, tidak dipakai, dan memakai jaringan tanpa batas kuota. Save yang berubah di perangkat lain akan diunduh.</string>
     <string name="perm_storage">Akses semua file</string>
     <string name="perm_storage_hint">Opsional: memungkinkan Carryover membaca folder save yang berupa path file</string>
     <string name="perm_usage">Akses penggunaan</string>
@@ -413,13 +413,13 @@
     <string name="channel_results_desc">Apakah save Anda telah diunggah setelah bermain</string>
     <string name="saf_lost">Carryover tidak lagi dapat membuka %1$s; pilih ulang folder tersebut di pengaturan game</string>
     <!-- Tempat sampah -->
-    <string name="setting_trash">Tempat sampah</string>
+    <string name="setting_trash">Sampah</string>
     <string name="setting_trash_hint">Pulihkan game dan emulator yang dihapus, atau hapus save cloud-nya</string>
-    <string name="trash_title">Tempat sampah</string>
+    <string name="trash_title">Sampah</string>
     <string name="trash_intro">Game dan emulator yang dihapus tersimpan di sini selama %1$d hari, lalu pengaturannya dihapus permanen. Save-nya di cloud tetap ada sampai Anda menghapusnya.</string>
     <string name="trash_games">Game</string>
     <string name="trash_emulators">Emulator</string>
-    <string name="trash_empty">Tempat sampah kosong</string>
+    <string name="trash_empty">Sampah kosong</string>
     <string name="trash_item_info">Dihapus %1$s · %2$s</string>
     <string name="trash_expiring">segera dihapus permanen</string>
     <plurals name="trash_days_left">
@@ -438,30 +438,30 @@
     <string name="action_delete_keep_saves">Hapus, simpan save cloud</string>
     <string name="action_delete_with_saves">Hapus beserta save cloud</string>
     <string name="dialog_delete_game_title">Hapus %1$s?</string>
-    <string name="dialog_delete_game_text">Dipindahkan ke tempat sampah di semua perangkat Anda dan dapat dipulihkan selama %1$d hari. Save-nya di cloud tetap ada.</string>
-    <string name="dialog_delete_emulator_text">Dipindahkan ke tempat sampah di semua perangkat Anda dan dapat dipulihkan selama %1$d hari. Game-nya tetap menyimpan pengaturan untuknya, tetapi tidak dapat dimainkan dengannya sampai dipulihkan.</string>
+    <string name="dialog_delete_game_text">Dipindahkan ke Sampah di semua perangkat Anda dan dapat dipulihkan selama %1$d hari. Save-nya di cloud tetap ada.</string>
+    <string name="dialog_delete_emulator_text">Dipindahkan ke Sampah di semua perangkat Anda dan dapat dipulihkan selama %1$d hari. Game-nya tetap menyimpan pengaturan untuknya, tetapi tidak dapat dimainkan dengannya sampai dipulihkan.</string>
     <string name="dialog_forever_title">Hapus %1$s secara permanen?</string>
     <string name="dialog_forever_text">Pengaturannya tidak dapat dipulihkan lagi. Bagaimana dengan save-nya di cloud?</string>
     <string name="dialog_forever_hint">Save yang Anda simpan dapat ditemukan lagi di \"Save cloud tanpa game\".</string>
     <string name="dialog_leftover_delete_title">Hapus save cloud %1$s?</string>
-    <string name="dialog_leftover_delete_text">Save dan backup-nya di cloud dihapus permanen.</string>
-    <string name="msg_game_trashed">%1$s dipindahkan ke tempat sampah</string>
-    <string name="msg_emulator_trashed">%1$s dipindahkan ke tempat sampah</string>
+    <string name="dialog_leftover_delete_text">Save dan cadangannya di cloud dihapus permanen.</string>
+    <string name="msg_game_trashed">%1$s dipindahkan ke Sampah</string>
+    <string name="msg_emulator_trashed">%1$s dipindahkan ke Sampah</string>
     <string name="msg_restored">%1$s dipulihkan</string>
     <string name="msg_deleted_forever">%1$s dihapus</string>
     <string name="msg_leftover_restored">%1$s kembali ke pustaka Anda. Atur folder save-nya di perangkat ini sebelum sinkronisasi</string>
     <string name="msg_leftover_deleted">Save cloud %1$s dihapus</string>
-    <string name="err_read_trash">Tidak dapat membaca tempat sampah</string>
+    <string name="err_read_trash">Tidak dapat membaca Sampah</string>
     <string name="err_restore">Tidak dapat memulihkan %1$s</string>
     <string name="err_delete_game">Tidak dapat menghapus %1$s</string>
     <string name="err_leftovers">Tidak dapat mencari save di cloud</string>
     <string name="err_leftover_restore">Tidak dapat mengembalikan %1$s</string>
     <string name="err_leftover_delete">Tidak dapat menghapus save cloud %1$s</string>
     <!-- Gambar dari SteamGridDB -->
-    <string name="section_artwork">Gambar</string>
+    <string name="section_artwork">Artwork</string>
     <string name="setting_grid_key">Kunci API SteamGridDB</string>
-    <string name="setting_grid_key_set">Tersimpan. Dipakai untuk mencari sampul dan latar</string>
-    <string name="setting_grid_key_unset">Belum diatur. Diperlukan untuk mencari sampul dan latar</string>
+    <string name="setting_grid_key_set">Tersimpan. Dipakai untuk mencari sampul dan latar belakang</string>
+    <string name="setting_grid_key_unset">Belum diatur. Diperlukan untuk mencari sampul dan latar belakang</string>
     <string name="dialog_grid_key_text">Kunci gratis dari steamgriddb.com (Preferensi → API). Carryover memeriksanya sebelum menyimpan.</string>
     <string name="field_grid_key">Kunci API</string>
     <string name="action_get_key">Dapatkan kunci</string>
@@ -470,17 +470,17 @@
     <string name="msg_grid_key_removed">Kunci SteamGridDB dihapus</string>
     <string name="err_grid_key">Tidak dapat menyimpan kunci</string>
     <string name="find_cover_title">Cari sampul</string>
-    <string name="find_background_title">Cari latar</string>
+    <string name="find_background_title">Cari latar belakang</string>
     <string name="action_find_cover">Cari sampul…</string>
-    <string name="action_find_background">Cari latar…</string>
-    <string name="action_remove_background">Hapus latar</string>
+    <string name="action_find_background">Cari latar belakang…</string>
+    <string name="action_remove_background">Hapus latar belakang</string>
     <string name="action_find_covers">Cari sampul untuk game tanpa sampul</string>
     <string name="action_open_settings">Buka pengaturan</string>
     <string name="find_search_label">Cari di SteamGridDB</string>
     <string name="find_no_games">Game tidak ditemukan. Coba nama lain</string>
     <string name="find_no_art">SteamGridDB tidak punya untuk game ini</string>
     <string name="find_need_key">Tambahkan kunci API SteamGridDB Anda terlebih dahulu. Gratis</string>
-    <string name="find_credit">Gambar dari SteamGridDB</string>
+    <string name="find_credit">Artwork dari SteamGridDB</string>
     <string name="find_art_by">oleh %1$s</string>
     <string name="find_verified">Terverifikasi</string>
     <string name="find_applying">Mengunduh…</string>
@@ -492,7 +492,7 @@
     <string name="err_find_art">Tidak dapat mencari di SteamGridDB</string>
     <string name="err_apply_art">Tidak dapat memakai gambar ini</string>
     <string name="err_find_covers">Tidak dapat mencari sampul</string>
-    <string name="err_remove_background">Tidak dapat menghapus latar</string>
+    <string name="err_remove_background">Tidak dapat menghapus latar belakang</string>
 
     <!-- Backups of a game's saves -->
     <string name="game_backups">Cadangan</string>
@@ -500,7 +500,7 @@
     <plurals name="backups_intro_on">
         <item quantity="other">Sebelum unduhan atau unggahan menimpa save, cadangan disimpan di cloud (%1$d terakhir per game). Cadangan yang Anda buat sendiri disematkan, dan cadangan yang disematkan tidak pernah dihapus otomatis.</item>
     </plurals>
-    <string name="backups_intro_off">Cadangan cloud mati. Sebelum unduhan menimpa save di perangkat ini, salinannya disimpan di perangkat ini. Jika Anda mempertahankan save perangkat ini saat konflik, save cloud tetap dicadangkan di cloud. Aktifkan cadangan cloud di Pengaturan untuk membuat cadangan di setiap unggahan. Cadangan yang Anda buat sendiri disematkan, dan cadangan yang disematkan tidak pernah dihapus otomatis.</string>
+    <string name="backups_intro_off">Cadangan cloud nonaktif. Sebelum unduhan menimpa save di perangkat ini, salinannya disimpan di perangkat ini. Jika Anda mempertahankan save perangkat ini saat konflik, save cloud tetap dicadangkan di cloud. Aktifkan cadangan cloud di Pengaturan untuk membuat cadangan di setiap unggahan. Cadangan yang Anda buat sendiri disematkan, dan cadangan yang disematkan tidak pernah dihapus otomatis.</string>
     <string name="action_backup_now">Cadangkan sekarang</string>
     <string name="backups_making">Mencadangkan…</string>
     <string name="backups_none">Belum ada cadangan.</string>
@@ -532,8 +532,8 @@
     <string name="err_backup_delete">Tidak dapat menghapus cadangan</string>
     <string name="err_backup_restore">Tidak dapat memulihkan cadangan</string>
     <string name="setting_backups">Cadangan cloud</string>
-    <string name="setting_backups_off">Mati. Sebelum unduhan menimpa save, hanya salinan di perangkat ini yang disimpan</string>
-    <string name="backups_choice_off">Mati</string>
+    <string name="setting_backups_off">Nonaktif. Sebelum unduhan menimpa save, hanya salinan di perangkat ini yang disimpan</string>
+    <string name="backups_choice_off">Nonaktif</string>
     <plurals name="setting_backups_on">
         <item quantity="other">Menyimpan %1$d cadangan terakhir per game di cloud</item>
     </plurals>
@@ -541,7 +541,7 @@
         <item quantity="other">Simpan %1$d cadangan terakhir</item>
     </plurals>
     <string name="dialog_backups_text">Sebelum unduhan atau unggahan menimpa save, Carryover dapat menyimpan cadangannya di cloud. Sinkronisasi jadi lebih lambat karena cadangan ikut diunggah.</string>
-    <string name="msg_backups_off">Cadangan cloud mati</string>
+    <string name="msg_backups_off">Cadangan cloud nonaktif</string>
     <plurals name="msg_backups_on">
         <item quantity="other">Cadangan cloud aktif: menyimpan %1$d terakhir per game</item>
     </plurals>
@@ -553,14 +553,14 @@
     <plurals name="copies_keep">
         <item quantity="other">Simpan %1$d salinan terakhir</item>
     </plurals>
-    <string name="dialog_copies_text">Selama cadangan cloud mati, salinan save di perangkat ini disimpan di perangkat ini sebelum unduhan menimpanya. Salinan tertua dihapus jika jumlahnya melebihi angka yang dipilih.</string>
+    <string name="dialog_copies_text">Selama cadangan cloud nonaktif, salinan save di perangkat ini disimpan di perangkat ini sebelum unduhan menimpanya. Salinan tertua dihapus jika jumlahnya melebihi angka yang dipilih.</string>
     <plurals name="msg_copies_kept">
         <item quantity="other">Menyimpan %1$d salinan terakhir per game di perangkat ini</item>
     </plurals>
     <string name="setting_share_library">Bagikan pustaka antar perangkat</string>
     <string name="setting_share_library_hint">Game, emulator, dan pengaturannya disinkronkan lewat cloud. Matikan agar pustaka ini hanya ada di perangkat ini.</string>
-    <string name="setting_sync_covers">Sinkronkan sampul dan karya seni</string>
-    <string name="setting_sync_covers_hint">Unggah sampul dan latar ke cloud, dan unduh yang dari perangkat Anda yang lain.</string>
+    <string name="setting_sync_covers">Sinkronkan sampul dan artwork</string>
+    <string name="setting_sync_covers_hint">Unggah sampul dan latar belakang ke cloud, dan unduh yang dari perangkat Anda yang lain.</string>
     <string name="setting_sync_covers_needs_share">Perlu pustaka yang dibagikan.</string>
     <string name="err_library_setting">Tidak dapat menyimpan pengaturan</string>
     <string name="err_library_refresh">Tidak dapat memperbarui pustaka dari cloud</string>
@@ -592,13 +592,13 @@
     <string name="setting_devices">Perangkat lain</string>
     <string name="devices_title">Perangkat</string>
     <string name="setting_devices_earlier">Pemasangan lama perangkat ini terdaftar: ambil kembali pengaturannya</string>
-    <string name="devices_intro">Perangkat yang punya game atau emulator yang diatur di pustaka Anda. Memasang ulang Carryover di ponsel ini tetap memakai perangkat yang sama. Jika pemasangan lama terdaftar (dari sebelum versi ini, atau dari build debug), pilih \"Ini saya\" untuk mengambil alih pengaturannya.</string>
+    <string name="devices_intro">Perangkat yang punya game atau emulator yang diatur di pustaka Anda. Memasang ulang Carryover di ponsel ini tetap memakai perangkat yang sama. Jika pemasangan lama terdaftar (dari sebelum versi ini, atau dari build debug), pilih \"Ambil alih pengaturan\" untuk mengambil pengaturannya kembali.</string>
     <string name="devices_none">Tidak ada perangkat lain.</string>
     <string name="device_unnamed">Perangkat tanpa nama</string>
     <string name="device_line">Perubahan terakhir %1$s · game: %2$d · emulator: %3$d</string>
     <string name="device_same_name">Nama sama dengan perangkat ini</string>
     <string name="device_forget_recent">%1$s terakhir mengubah pengaturannya %2$s, jadi mungkin masih dipakai. Jika Anda melupakannya, game-gamenya harus diatur ulang di perangkat itu.</string>
-    <string name="action_this_is_me">Ini saya</string>
+    <string name="action_take_over">Ambil alih pengaturan</string>
     <string name="action_forget">Lupakan</string>
     <string name="dialog_reuse_device_title">Pakai pengaturan %1$s di sini?</string>
     <string name="dialog_reuse_device_text">Perangkat ini mengambil alih pengaturan game dan emulator milik %1$s (jika keduanya punya pengaturan untuk sebuah game, yang lebih baru dipertahankan), dan %1$s dihapus dari daftar di semua perangkat. Save tidak diubah.</string>
@@ -627,7 +627,7 @@
     <string name="channel_prerelease">Pra-rilis</string>
     <string name="setting_update_auto">Periksa pembaruan secara otomatis</string>
     <string name="setting_update_auto_hint">Carryover memberi tahu saat ada versi baru. Versi itu tidak pernah dipasang tanpa persetujuan Anda.</string>
-    <string name="update_dev_build">Build pengembangan tidak memperbarui dirinya sendiri.</string>
+    <string name="update_dev_build">Build pengembangan tidak diperbarui otomatis.</string>
     <string name="update_check">Periksa pembaruan</string>
     <string name="update_checking">Memeriksa…</string>
     <string name="update_current">Carryover sudah versi terbaru.</string>
@@ -654,7 +654,7 @@
     <string name="core_args_vita3k">{rom} adalah ID judul game (misalnya PCSA00001), bukan file.</string>
     <string name="core_art_bad_download">file yang diunduh bukan gambar PNG, JPEG, WebP, atau ICO</string>
     <string name="core_art_not_found">tidak ditemukan di SteamGridDB</string>
-    <string name="core_art_unauthorized">SteamGridDB menolak API key</string>
+    <string name="core_art_unauthorized">SteamGridDB menolak kunci API</string>
     <string name="core_backup_cloud_failed">tidak dapat mencadangkan save di cloud</string>
     <string name="core_backup_copy_failed">tidak dapat menyimpan salinan save lokal</string>
     <string name="core_backup_invalid_name">nama cadangan tidak valid</string>
@@ -674,7 +674,7 @@
     <string name="core_cloud_delete_failed">tidak dapat menghapus save di cloud</string>
     <string name="core_cloud_empty_file">file kosong</string>
     <string name="core_cloud_encrypted">konfigurasi rclone terenkripsi tidak didukung; dekripsi dulu (rclone config encryption remove)</string>
-    <string name="core_cloud_error_page">layanan cloud mengirim halaman galat (%1$s); coba lagi beberapa menit lagi</string>
+    <string name="core_cloud_error_page">layanan cloud mengirim halaman error (%1$s); coba lagi beberapa menit lagi</string>
     <string name="core_cloud_images_download">tidak dapat mengunduh gambar</string>
     <string name="core_cloud_images_list">tidak dapat membaca daftar gambar di cloud</string>
     <string name="core_cloud_images_upload">tidak dapat mengunggah gambar</string>
@@ -723,7 +723,7 @@
     <string name="core_library_emulator_exists">emulator dengan nama ini sudah ada</string>
     <string name="core_library_emulator_name">nama emulator wajib diisi</string>
     <string name="core_library_emulator_twice">emulator \"%1$s\" ditambahkan dua kali</string>
-    <string name="core_library_enter_key">masukkan API key</string>
+    <string name="core_library_enter_key">masukkan kunci API</string>
     <string name="core_library_game_not_found">game tidak ditemukan</string>
     <string name="core_library_leftover_deleted">emulator %1$s sudah dihapus permanen: buat lagi lalu tambahkan ke game</string>
     <string name="core_library_leftover_gone">save cloud ini sudah tidak ada</string>
@@ -731,7 +731,7 @@
     <string name="core_library_leftover_no_emulator">emulator pemilik save ini sudah tidak ada: buat lagi lalu tambahkan ke game</string>
     <string name="core_library_load_failed">tidak dapat memuat pustaka</string>
     <string name="core_library_name_required">nama game wajib diisi</string>
-    <string name="core_library_need_grid_key">tambahkan API key SteamGridDB di Pengaturan dulu</string>
+    <string name="core_library_need_grid_key">tambahkan kunci API SteamGridDB di Pengaturan dulu</string>
     <string name="core_library_newer">pustaka ditulis oleh Carryover versi lebih baru; perbarui perangkat ini</string>
     <string name="core_library_no_folder">folder tidak ada: %1$s</string>
     <string name="core_library_not_restorable">pengaturannya sudah dihapus, jadi tidak dapat dipulihkan</string>
@@ -746,8 +746,8 @@
     <string name="core_library_unknown_emulator">emulator \"%1$s\" tidak dikenal</string>
     <string name="core_library_unknown_type">jenis emulator tidak dikenal</string>
     <string name="core_need_emulator">emulator (sudah dihapus)</string>
-    <string name="core_need_emulator_exe">file eksekusi emulator di perangkat ini</string>
-    <string name="core_need_game_exe">file eksekusi game</string>
+    <string name="core_need_emulator_exe">file program emulator di perangkat ini</string>
+    <string name="core_need_game_exe">file program game</string>
     <string name="core_need_save_path">path save untuk %1$s</string>
     <string name="core_need_setup">pengaturan di perangkat ini</string>
     <string name="core_path_no_app_id">{proton}: ID aplikasi belum ada, gunakan {proton:&lt;appid>}</string>
@@ -784,8 +784,8 @@
     <string name="core_setup_emulator_gone">emulator milik %1$s sudah tidak ada</string>
     <string name="core_setup_lutris_os">menjalankan game lewat Lutris hanya bisa di Linux</string>
     <string name="core_setup_missing">Belum ada %1$s</string>
-    <string name="core_setup_no_executable">%1$s belum memiliki file eksekusi yang diatur di perangkat ini</string>
-    <string name="core_setup_no_program">belum ada file eksekusi yang diatur untuk perangkat ini</string>
+    <string name="core_setup_no_executable">%1$s belum memiliki file program yang diatur di perangkat ini</string>
+    <string name="core_setup_no_program">belum ada file program yang diatur untuk perangkat ini</string>
     <string name="core_setup_no_slots">game tidak memiliki lokasi save</string>
     <string name="core_setup_not_bottles">%1$s tidak ada di bottle mana pun di perangkat ini</string>
     <string name="core_setup_not_here">%1$s belum diatur di perangkat ini</string>
@@ -800,7 +800,7 @@
     <string name="core_steam_not_found">instalasi Steam tidak ditemukan di perangkat ini</string>
     <string name="core_steam_not_with_emulator">game tidak diatur dengan emulator ini</string>
     <string name="core_steam_pick_account">pilih akun Steam</string>
-    <string name="core_steam_set_executable">atur dulu file eksekusi game untuk perangkat ini</string>
+    <string name="core_steam_set_executable">atur dulu file program game untuk perangkat ini</string>
     <string name="core_steam_set_up_emulator">atur dulu emulator untuk game ini di perangkat ini</string>
     <string name="core_store_not_found">tidak ditemukan di Steam</string>
     <string name="core_suggest_account_save">%1$s (save akun)</string>
@@ -905,7 +905,7 @@
     <string name="core_update_none">tidak ada pembaruan untuk dipasang</string>
     <string name="core_update_refused">GitHub menolak pemeriksaan pembaruan (%1$s); coba lagi nanti</string>
     <string name="core_update_running">pembaruan sedang diunduh</string>
-    <string name="core_update_unsupported">pemasangan ini tidak dapat memperbarui sendiri; unduh versi baru dari halaman rilis</string>
+    <string name="core_update_unsupported">instalasi ini tidak bisa memperbarui otomatis; unduh versi baru dari halaman rilis</string>
     <string name="core_update_unverified">rilis %1$s tidak dapat diverifikasi, jadi tidak dipasang</string>
     <string name="core_token_appdata">AppData Roaming (Windows) / folder konfigurasi</string>
     <string name="core_token_documents">Folder Dokumen</string>

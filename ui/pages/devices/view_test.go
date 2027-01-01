@@ -88,10 +88,10 @@ func TestAnEarlierInstallCanBeTakenOver(t *testing.T) {
 	h.Open("/devices")
 	settle(h)
 
-	require.NoError(t, h.Tester.Click("This is me…"))
+	require.NoError(t, h.Tester.Click("Take over settings…"))
 	settle(h)
 	assert.Contains(t, h.Texts(), "Use the settings of Phone here")
-	h.Click("This is me")
+	h.Click("Take over settings")
 	settle(h)
 	assert.Contains(t, h.Texts(), "This device now has the settings of Phone.")
 }
@@ -127,5 +127,5 @@ func TestADeviceOnAnotherPlatformCanOnlyBeForgotten(t *testing.T) {
 	settle(h)
 	assert.Contains(t, h.Texts(), "Gaming PC")
 	assert.Contains(t, h.Texts(), "Forget…")
-	assert.NotContains(t, h.Texts(), "This is me…")
+	assert.NotContains(t, h.Texts(), "Take over settings…")
 }

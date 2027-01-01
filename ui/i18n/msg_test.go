@@ -22,6 +22,21 @@ func TestTextAndErrorsOfTheCore(t *testing.T) {
 	require.EqualError(t, Translated(errors.New("disk full")), "disk full")
 }
 
+func TestSentence(t *testing.T) {
+	Init("en")
+	assert.Equal(t, "plain english", Sentence("plain english", nil))
+	m := msg.LibraryEnterKey.Msg()
+	assert.Equal(t, "Enter an API key", Sentence("ignored", &m))
+	assert.Equal(t, "enter an API key", Err(msg.LibraryEnterKey.Err()))
+	assert.Equal(t, "Enter an API key", ErrSentence(msg.LibraryEnterKey.Err()))
+	require.EqualError(t, Translated(msg.LibraryEnterKey.Err()), "Enter an API key")
+
+	named := msg.EditSharedSlots.Msg("Emulator", "yuzu", "Other", "Eden")
+	assert.Equal(t, Msg(named), Sentence("ignored", &named), "a name keeps its case")
+	assert.Equal(t, "disk full", ErrSentence(errors.New("disk full")))
+	assert.Empty(t, ErrSentence(nil))
+}
+
 func TestFSHoldsTheCatalogs(t *testing.T) {
 	files := FS()
 	for _, o := range Options() {

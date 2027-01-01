@@ -160,7 +160,7 @@ func TestDeleteConfirmationExplainsKeptSaves(t *testing.T) {
 	g := h.AddGame("Game A", t.TempDir())
 	h.Open("/game/" + g.ID)
 	askDelete(t, h)
-	kept := "The cloud saves stay until you delete them. Once it is gone for good, they are listed under Trash → Leftover cloud saves."
+	kept := "The cloud saves stay until you delete them. Once it is permanently deleted, they are listed under Trash → Leftover cloud saves."
 	assert.Contains(t, h.Texts(), kept)
 	h.Click("Also delete its cloud saves and backups")
 	assert.NotContains(t, h.Texts(), kept)

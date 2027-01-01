@@ -134,7 +134,7 @@ func (f *Form) View(c *ui.Context) ui.Element {
 		})
 
 		if vm.ErrText() != "" {
-			kit.Danger(c, i18n.Text(vm.ErrText(), vm.ErrMsg()))
+			kit.Danger(c, i18n.Sentence(vm.ErrText(), vm.ErrMsg()))
 		}
 		kit.Footer(c, func() {
 			kit.Btn(c, nav, "emu-cancel", kit.BtnSecondary, nil, i18n.L("Cancel"), f.onCancel, kit.BtnItem(kit.FocusSafe))

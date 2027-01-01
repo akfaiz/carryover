@@ -50,7 +50,7 @@ import com.akfaiz.carryover.ui.nav.Nav
 
 /**
  * The devices page (the desktop's Devices): this device's name, and the other devices the library holds settings of,
- * to take back an earlier install's settings ("This is me", for a phone that was reinstalled) or forget a device that
+ * to take back an earlier install's settings ("Take over settings", for a phone that was reinstalled) or forget a device that
  * is gone. Each asks first.
  */
 @Composable
@@ -104,7 +104,7 @@ fun DevicesScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
         ConfirmDeviceDialog(
             stringResource(R.string.dialog_reuse_device_title, name),
             stringResource(R.string.dialog_reuse_device_text, name),
-            stringResource(R.string.action_this_is_me),
+            stringResource(R.string.action_take_over),
             danger = false,
             onConfirm = {
                 reuse = null
@@ -142,7 +142,7 @@ private fun DeviceItem(d: DeviceView, onReuse: () -> Unit, onForget: () -> Unit)
         Hint(stringResource(R.string.device_line, relativeTime(d.lastSeen), d.games, d.emulators))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             // Only a device on this platform can be this one: save folders differ elsewhere.
-            if (d.canReuse) AppButton(onClick = onReuse, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_this_is_me)) }
+            if (d.canReuse) AppButton(onClick = onReuse, kind = BtnKind.Ghost) { Text(stringResource(R.string.action_take_over)) }
             AppButton(onClick = onForget, kind = BtnKind.Danger) { Text(stringResource(R.string.action_forget)) }
         }
     }
