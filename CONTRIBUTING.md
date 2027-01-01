@@ -65,7 +65,7 @@ The easiest way to build or try the Linux version from any OS is `scripts/linux-
 setup; `.\scripts\linux-docker.ps1` on Windows, `scripts/linux-docker.sh` elsewhere):
 
 ```
-linux-docker build      # build the image (Dockerfile)
+linux-docker build      # build the image (packaging/linux/Dockerfile)
 linux-docker run        # open the GUI; `run list` runs a CLI subcommand instead
 linux-docker shell      # bash inside the image
 linux-docker export     # copy the binary to dist/linux/carryover
@@ -74,8 +74,9 @@ linux-docker appimage   # build dist/carryover-linux-amd64.AppImage
 
 The GUI opens through WSLg (Windows), your X11/XWayland session (Linux) or XQuartz (macOS). Data is kept in
 `.docker-data/` (git-ignored). On Linux itself the `go build` command above works too, and
-`packaging/appimage/build.sh` builds the AppImage with [appimagetool](https://github.com/AppImage/appimagetool/releases)
-on `PATH` (set `UPDATE_INFO` to embed update information; it then also needs `zsyncmake`).
+`packaging/linux/make-appimage.sh` builds the AppImage with [appimagetool](https://github.com/AppImage/appimagetool/releases)
+on `PATH` (set `UPDATE_INFO` to embed update information; it then also needs `zsyncmake`). The Dockerfile pins
+appimagetool and the AppImage runtime by SHA-256; outside it, `RUNTIME_FILE` picks the runtime.
 
 ## Android
 
@@ -149,7 +150,7 @@ Each file is named `carryover-<version>-<os>-<arch>.<ext>`, `<version>` being th
 - `…-windows-amd64.zip` (portable, `carryover.exe` inside) and `…-windows-amd64-setup.exe` (per-user NSIS installer into
   `%LOCALAPPDATA%\Programs\Carryover`): from `.\scripts\windows-package.ps1 [-Version x.y.z]`, which needs NSIS
   (`winget install NSIS.NSIS`). Not code-signed, so SmartScreen warns on first run.
-- `…-linux-amd64.AppImage` and its `.zsync`: built with the Dockerfile, like `linux-docker appimage`.
+- `…-linux-amd64.AppImage` and its `.zsync`: built with `packaging/linux/Dockerfile`, like `linux-docker appimage`.
 - `…-linux-amd64.tar.gz` (`packaging/linux/tarball.sh`): an install prefix plus `install.sh` (into `~/.local`).
 - `…-macos-universal.zip`: a universal `Carryover.app` from `scripts/macos-package.sh [x.y.z]` on a Mac, zipped with
   `ditto` (keeps the bundle's symlinks and signature), signed ad hoc and not notarized. The program inside is named `Carryover`; Steam shortcuts to Carryover itself are recognised by a name that starts

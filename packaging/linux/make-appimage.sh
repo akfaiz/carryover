@@ -2,7 +2,7 @@
 # Builds carryover-linux-amd64.AppImage from a Linux build of Carryover.
 # Linux only (appimagetool); on Windows run it in WSL or on the Steam Deck.
 #
-#   packaging/appimage/build.sh [path/to/carryover]
+#   packaging/linux/make-appimage.sh [path/to/carryover]
 #
 # The binary defaults to a plain Linux build
 # (dist/linux/carryover). The AppImage is written to
@@ -11,6 +11,10 @@
 # Needs appimagetool on PATH:
 #   https://github.com/AppImage/appimagetool/releases
 # Without FUSE (e.g. in a container) run with APPIMAGE_EXTRACT_AND_RUN=1.
+#
+# RUNTIME_FILE=... is the AppImage runtime to start the file with
+# (https://github.com/AppImage/type2-runtime/releases). Without it appimagetool
+# downloads the newest one. The Dockerfile sets a pinned one.
 #
 # UPDATE_INFO=... embeds update information so AppImageUpdate / Gear Lever can
 # update the AppImage in place, and writes <out>.zsync next to it (needs
@@ -45,7 +49,13 @@ if [ -n "${UPDATE_INFO:-}" ]; then
   update=(-u "$UPDATE_INFO")
 fi
 
+runtime=()
+if [ -n "${RUNTIME_FILE:-}" ]; then
+  [ -f "$RUNTIME_FILE" ] || { echo "runtime not found: $RUNTIME_FILE" >&2; exit 1; }
+  runtime=(--runtime-file "$(realpath "$RUNTIME_FILE")") # appimagetool runs in another directory
+fi
+
 mkdir -p "$(dirname "$out")"
 # appimagetool writes the .zsync file into the current directory.
-(cd "$(dirname "$out")" && ARCH=x86_64 appimagetool "${update[@]}" "$appdir" "$(basename "$out")")
+(cd "$(dirname "$out")" && ARCH=x86_64 appimagetool "${runtime[@]}" "${update[@]}" "$appdir" "$(basename "$out")")
 echo "wrote $out"

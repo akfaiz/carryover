@@ -5,8 +5,9 @@
 ;   makensis /DVERSION=0.3.0 /DFILEVERSION=0.3.0.1 /DEXE=path\carryover.exe
 ;            /DOUTFILE=path\setup.exe carryover.nsi
 ;
-; carryover.ico (next to this file) is the app icon from ui/assets/appicon.png;
-; regenerate it when that icon changes.
+; carryover.ico (next to this file) is the app icon from ui/assets/appicon.png,
+; and side.bmp is the picture beside the Welcome and Finish pages, drawn from
+; ui/assets/appicon.svg; regenerate both when the icon changes.
 ;
 ; It installs for the current user only (no admin prompt) into
 ; %LOCALAPPDATA%\Programs\Carryover. Upgrades install over the same folder, so
@@ -52,6 +53,8 @@ VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Ahmad Faiz"
 
 !define MUI_ICON "${__FILEDIR__}\carryover.ico"
 !define MUI_UNICON "${__FILEDIR__}\carryover.ico"
+; 164 x 314, 24-bit BMP.
+!define MUI_WELCOMEFINISHPAGE_BITMAP "${__FILEDIR__}\side.bmp"
 !define MUI_ABORTWARNING
 !define MUI_COMPONENTSPAGE_NODESC
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${APPEXE}"

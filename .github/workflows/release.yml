@@ -42,7 +42,7 @@ jobs:
           if-no-files-found: error
 
   linux:
-    # Same Dockerfile as scripts/linux-docker (Debian trixie, appimagetool pinned
+    # Same Dockerfile (packaging/linux) as scripts/linux-docker (Debian trixie, appimagetool and its runtime pinned
     # there), so the release is the build already tested on the Steam Deck.
     runs-on: ubuntu-latest
     env:
@@ -65,6 +65,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: . # not the git context: it would miss the git-ignored version stamp
+          file: packaging/linux/Dockerfile
           target: appimage-out
           build-args: |
             UPDATE_INFO=${{ env.UPDATE_INFO }}
@@ -74,6 +75,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
+          file: packaging/linux/Dockerfile
           target: binary-out
           outputs: type=local,dest=dist/linux
       - name: Package

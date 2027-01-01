@@ -10,6 +10,7 @@ All notable changes to Carryover are listed here. The format follows
 ### Changed
 
 - The window can be made smaller, down to 780×560, so it fits an 800×600 screen.
+- The Windows installer shows the Carryover mark beside its welcome and finish pages.
 
 ### Fixed
 

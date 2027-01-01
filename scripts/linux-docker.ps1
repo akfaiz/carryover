@@ -21,9 +21,10 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $image = 'carryover-linux'
 $data = Join-Path $root '.docker-data'
+$dockerfile = Join-Path $root 'packaging\linux\Dockerfile'
 
 function Build-Image {
-    docker build -t $image $root
+    docker build -f $dockerfile -t $image $root
     if ($LASTEXITCODE) { throw 'docker build failed' }
 }
 
@@ -61,7 +62,7 @@ switch ($Command) {
     }
     'appimage' {
         # Needs no FUSE or Linux host: the Dockerfile packages it and Docker writes it to dist\.
-        docker build --target appimage-out --output "type=local,dest=$(Join-Path $root 'dist')" $root
+        docker build -f $dockerfile --target appimage-out --output "type=local,dest=$(Join-Path $root 'dist')" $root
         if ($LASTEXITCODE) { throw 'docker build failed' }
         Write-Host "Wrote $(Join-Path $root 'dist\carryover-linux-amd64.AppImage')"
     }
