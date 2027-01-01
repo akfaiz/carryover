@@ -202,7 +202,7 @@ func (u *Shell) BuildMain() {
 		StateKey: mainWindowKey,
 		Width:    1180,
 		Height:   760,
-		// Small enough for any laptop; below it the sidebar squeezes the
+		// Small enough for any screen; below it the sidebar squeezes the
 		// pages to nothing.
 		MinWidth:  mainMinW,
 		MinHeight: mainMinH,
@@ -289,16 +289,15 @@ func (u *Shell) frame(c *ui.Context, shortcuts bool, content func()) {
 }
 
 // followTextSize zooms the window to the desktop's text size, as far as the
-// window can take it: no further than leaves the main window's minimum size,
-// the smallest the pages are laid out for (below it a library tile no longer
-// fits, which hides its Play button). The wrapper window keeps its size on the desktop (it is
+// window can take it: no further than leaves the pages zoomMinW x zoomMinH
+// (below it a library tile no longer fits, which hides its Play button). The wrapper window keeps its size on the desktop (it is
 // made to fit its content), so it only follows in full screen, as in Game Mode.
 func (u *Shell) followTextSize(c *ui.Context, textScale float32) {
 	zoom := float32(1)
 	if !u.wrapper || u.wrapFull {
 		w, h := c.Size() // the content's, which the current zoom divides
 		z := c.Zoom()
-		zoom = kit.TextZoom(textScale, w*z, h*z, mainMinW, mainMinH)
+		zoom = kit.TextZoom(textScale, w*z, h*z, zoomMinW, zoomMinH)
 	}
 	c.SetZoom(zoom)
 }
@@ -311,7 +310,8 @@ func (u *Shell) view(c *ui.Context) {
 				u.sidebar(c)
 				ui.Box(c).Width(1).Background(c.Theme().Border)
 				// No padding: a page's artwork reaches the divider; kit.Page pads the content.
-				ui.Column(c).Grow(1).Children(func() {
+				// It never grows past the window: what is too wide in a page shrinks.
+				ui.Column(c).Grow(1).MinWidth(0).Children(func() {
 					if u.page != nil {
 						// Keyed by the route, so that each page opens as a new
 						// element and fades in.
@@ -378,11 +378,20 @@ func (u *Shell) showToasts(c *ui.Context) {
 	kit.Toaster(c, bottom, i18n.L("Close"))
 }
 
-// The main window's smallest size: the sidebar and three library covers in a
-// row; pages with two columns stack them.
+// The main window's smallest size: the sidebar and two library covers in a
+// row; pages with two columns stack them. It fits an 800 x 600 screen with room
+// for a title bar, which is what AppImageHub's test takes its screenshot on: it
+// shrinks the window to 796 x 570, and a larger minimum gets cropped.
 const (
-	mainMinW = 900
-	mainMinH = 600
+	mainMinW = 780
+	mainMinH = 560
+)
+
+// The size the text zoom leaves the pages at least: the sidebar and three
+// library covers in a row, with their Play buttons in view.
+const (
+	zoomMinW = 900
+	zoomMinH = 600
 )
 
 // padHintsHeight is about the height of the gamepad hint bar.

@@ -7,6 +7,10 @@ All notable changes to Carryover are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The window can be made smaller, down to 780×560, so it fits an 800×600 screen.
+
 ### Fixed
 
 - Downloads verify every changed save file, including separate account and
