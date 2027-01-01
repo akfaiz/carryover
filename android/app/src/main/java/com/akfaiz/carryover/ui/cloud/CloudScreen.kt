@@ -50,6 +50,7 @@ import com.akfaiz.carryover.data.error
 import com.akfaiz.carryover.ui.components.rememberTexts
 import com.akfaiz.carryover.ui.components.SettingRow
 import com.akfaiz.carryover.ui.components.readLimited
+import com.akfaiz.carryover.ui.components.rememberLocalNetworkGate
 import com.akfaiz.carryover.ui.kit.AppButton
 import com.akfaiz.carryover.ui.kit.BtnKind
 import com.akfaiz.carryover.ui.kit.Callout
@@ -91,6 +92,7 @@ fun CloudScreen(nav: Nav, vm: CloudViewModel = viewModel()) {
     var deleting by remember { mutableStateOf<String?>(null) }
     val active = if (state.cloudReady) state.settings.remote else ""
     LaunchedEffect(Unit) { vm.refresh() }
+    val withLocalNetwork = rememberLocalNetworkGate()
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
     // The user picks the rclone.conf; the app only gets its contents (nothing is copied to a file of ours).
@@ -159,10 +161,12 @@ fun CloudScreen(nav: Nav, vm: CloudViewModel = viewModel()) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     AppButton(
                         onClick = {
-                            connecting = true
-                            vm.useCloud(remote, root.trim()) { ok ->
-                                connecting = false
-                                if (ok) nav.back()
+                            withLocalNetwork(state.isLanRemote(remote)) {
+                                connecting = true
+                                vm.useCloud(remote, root.trim()) { ok ->
+                                    connecting = false
+                                    if (ok) nav.back()
+                                }
                             }
                         },
                         enabled = !connecting && remote.isNotEmpty() && root.isNotBlank(),

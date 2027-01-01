@@ -60,6 +60,8 @@ or save it. It never contains your cloud storage configuration.
   app is on screen, to know when you left the game and upload its saves. This is read on the device only and is
   neither stored nor sent anywhere.
 - **Notifications**: the play session and its result.
+- **Local network** (Android 17 and newer, if you allow it): to reach your cloud server when it is on your home
+  network.
 - **Install unknown apps** (if you allow it): to pass an update you chose to install to Android's installer, which
   asks you to confirm. Carryover uses it for nothing else.
 - **All-files access** (optional) or the folders you pick in Android's folder picker: to read and write the save

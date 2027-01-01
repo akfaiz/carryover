@@ -72,6 +72,8 @@
     <string name="setup_usage_restricted">Switch greyed out (\"Restricted setting\")? Open App info, tap ⋮ (top right), choose \"Allow restricted settings\", then come back here and tap Allow.</string>
     <string name="setup_notifications_title">Show sync results</string>
     <string name="setup_notifications_text">Allow notifications so Carryover can tell you when your saves were uploaded after playing.</string>
+    <string name="setup_network_title">Reach your server</string>
+    <string name="setup_network_text">Allow access to the local network if your cloud server is on your home network.</string>
 
     <!-- Status -->
     <string name="status_playing">Running</string>
@@ -317,6 +319,8 @@
     <string name="perm_usage_hint">Upload saves automatically when you leave a game</string>
     <string name="perm_notifications">Notifications</string>
     <string name="perm_notifications_hint">Sync results after playing</string>
+    <string name="perm_network">Local network</string>
+    <string name="perm_network_hint">Sync with a server on your home network (WebDAV, SFTP, SMB)</string>
     <string name="perm_granted">Allowed</string>
     <string name="section_device">This device</string>
     <string name="setting_device_name">Device name</string>

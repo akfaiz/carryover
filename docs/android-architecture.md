@@ -319,6 +319,7 @@ fetches thumbnails itself only from `*.steamgriddb.com` over https (`rememberRem
 |---|---|
 | Usage access | seeing that a game was left (otherwise Done playing) |
 | Notifications | session and result notifications |
+| Local network (Android 17+) | a cloud on a server on the home network (WebDAV, SFTP, SMB) |
 | All-files access (optional) | save folders given as file paths |
 | Foreground service (`specialUse`) | watching a session until it is uploaded |
 | Boot completed | ending sessions left open by a reboot |

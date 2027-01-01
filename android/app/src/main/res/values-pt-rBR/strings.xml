@@ -68,6 +68,8 @@
     <string name="setup_usage_restricted">A chave está desativada (\"Configuração restrita\")? Abra Informações do app, toque em ⋮ (no canto superior direito), escolha \"Permitir configurações restritas\", volte aqui e toque em Permitir.</string>
     <string name="setup_notifications_title">Mostrar o resultado da sincronização</string>
     <string name="setup_notifications_text">Permita as notificações para o Carryover avisar quando seus saves forem enviados depois de jogar.</string>
+    <string name="setup_network_title">Acessar seu servidor</string>
+    <string name="setup_network_text">Permita o acesso à rede local se o seu servidor na nuvem estiver na sua rede doméstica.</string>
 
     <!-- Status -->
     <string name="status_playing">Em execução</string>
@@ -315,6 +317,8 @@
     <string name="perm_usage_hint">Enviar os saves automaticamente ao sair de um jogo</string>
     <string name="perm_notifications">Notificações</string>
     <string name="perm_notifications_hint">Resultados da sincronização depois de jogar</string>
+    <string name="perm_network">Rede local</string>
+    <string name="perm_network_hint">Sincronize com um servidor na sua rede doméstica (WebDAV, SFTP, SMB)</string>
     <string name="perm_granted">Permitido</string>
     <string name="section_device">Este dispositivo</string>
     <string name="setting_device_name">Nome do dispositivo</string>

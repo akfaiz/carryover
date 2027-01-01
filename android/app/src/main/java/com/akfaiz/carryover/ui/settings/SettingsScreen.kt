@@ -34,6 +34,7 @@ import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Lan
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Palette
@@ -223,6 +224,15 @@ fun SettingsScreen(nav: Nav, vm: SettingsViewModel = viewModel()) {
                             R.string.perm_notifications_hint,
                             perms.notifications,
                             perms.askNotifications,
+                        )
+                    }
+                    if (Permissions.localNetworkAsked) {
+                        PermissionRow(
+                            Icons.Outlined.Lan,
+                            R.string.perm_network,
+                            R.string.perm_network_hint,
+                            perms.localNetwork,
+                            perms.askLocalNetwork,
                         )
                     }
                     PermissionRow(

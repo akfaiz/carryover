@@ -68,6 +68,8 @@
     <string name="setup_usage_restricted">¿El interruptor está en gris (\"Ajuste restringido\")? Abre Información de la app, toca ⋮ (arriba a la derecha), elige \"Permitir ajustes restringidos\", vuelve aquí y toca Permitir.</string>
     <string name="setup_notifications_title">Mostrar los resultados de la sincronización</string>
     <string name="setup_notifications_text">Permite las notificaciones para que Carryover te avise cuando tus partidas se hayan subido después de jugar.</string>
+    <string name="setup_network_title">Acceder a tu servidor</string>
+    <string name="setup_network_text">Permite el acceso a la red local si tu servidor en la nube está en tu red doméstica.</string>
 
     <!-- Status -->
     <string name="status_playing">En ejecución</string>
@@ -315,6 +317,8 @@
     <string name="perm_usage_hint">Subir las partidas automáticamente al salir de un juego</string>
     <string name="perm_notifications">Notificaciones</string>
     <string name="perm_notifications_hint">Resultados de la sincronización después de jugar</string>
+    <string name="perm_network">Red local</string>
+    <string name="perm_network_hint">Sincroniza con un servidor de tu red doméstica (WebDAV, SFTP, SMB)</string>
     <string name="perm_granted">Permitido</string>
     <string name="section_device">Este dispositivo</string>
     <string name="setting_device_name">Nombre del dispositivo</string>

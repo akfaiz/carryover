@@ -48,6 +48,8 @@ data class UiState(
     val loaded: Boolean = false,
     /** A cloud is set up (the settings page tells which). */
     val cloudReady: Boolean = false,
+    /** That cloud may be on the local network (Android 17+ asks for it). */
+    val cloudOnLan: Boolean = false,
     val games: List<GameView> = emptyList(),
     /** Profile keys being synced, with their latest progress. */
     val syncing: Map<String, SyncEvent?> = emptyMap(),
@@ -88,6 +90,7 @@ class AppViewModel(private val services: AppServices = AppServices.shared) : Vie
         UiState(
             initError = core.initError,
             cloudReady = services.settings.state.value.cloudReady,
+            cloudOnLan = services.settings.state.value.cloudOnLan,
             hasGridKey = services.settings.state.value.hasGridKey,
         ),
     )
@@ -111,6 +114,10 @@ class AppViewModel(private val services: AppServices = AppServices.shared) : Vie
             viewModelScope.launch {
                 services.settings.state.map { it.cloudReady }.distinctUntilChanged()
                     .collect { ready -> _state.update { it.copy(cloudReady = ready) } }
+            }
+            viewModelScope.launch {
+                services.settings.state.map { it.cloudOnLan }.distinctUntilChanged()
+                    .collect { lan -> _state.update { it.copy(cloudOnLan = lan) } }
             }
             viewModelScope.launch {
                 services.settings.state.map { it.hasGridKey }.distinctUntilChanged()

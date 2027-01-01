@@ -25,13 +25,15 @@ android {
     }
     namespace = "com.akfaiz.carryover"
     compileSdk {
-        version = release(36)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
         applicationId = "com.akfaiz.carryover"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = carryoverVersionCode.get()
         versionName = carryoverVersionName.get()
     }

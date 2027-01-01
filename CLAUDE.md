@@ -23,7 +23,7 @@ Some areas have their own notes. Read the one that matches what you are changing
 
 ## Build and tooling
 
-- **GUI toolkit.** The GUI is [MyGo](https://github.com/egoist/mygo) (Go 1.27.3).
+- **GUI toolkit.** The GUI is [MyGo](https://github.com/egoist/mygo) (Go 1.27.5).
   - No cgo, no C compiler and no GUI dev packages. Every build cross-compiles from any host.
   - `CGO_ENABLED=0 go test ./...` runs the whole suite.
   - At run time Linux needs GTK 3 (loaded with dlopen).
