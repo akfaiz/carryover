@@ -45,10 +45,10 @@ func (p *Page) hero(c *ui.Context, orig, g services.GameView, profs []profileEnt
 		switch {
 		case g.Status.Running:
 			kit.Btn(c, u.Navigator(), [2]any{"game", "play"}, kit.BtnSecondary, kit.IconDot, i18n.L("Running"), func() {}, kit.BtnDisabled(true), large)
-		case g.Ready && steamLaunched:
+		case g.CanPlay() && steamLaunched:
 			kit.Btn(c, u.Navigator(), [2]any{"game", "play"}, kit.BtnPrimary, kit.IconPlay, i18n.L("Play in Steam"), func() { flows.OpenSteam(u, orig) },
 				kit.BtnDisabled(services.SteamRunURL(orig) == ""), large)
-		case g.Ready:
+		case g.CanPlay():
 			// A game that can be played in several ways asks which one first.
 			kit.Btn(c, u.Navigator(), [2]any{"game", "play"}, kit.BtnPrimary, kit.IconPlay, i18n.L("Play"),
 				func() { p.run("play", func() error { return p.vm.be.Play(p.vm.id) }, nil) }, kit.BtnDisabled(busy), large)
@@ -64,10 +64,13 @@ func (p *Page) hero(c *ui.Context, orig, g services.GameView, profs []profileEnt
 		p.btn(c, "edit", kit.BtnSecondary, kit.IconPencil, i18n.L("Edit"), false, func() { u.Navigate("/edit/" + p.vm.id) })
 		kit.MenuButton(c, u.Navigator(), [2]any{"game", "more"}, kit.BtnSecondary, kit.IconMore, i18n.L("More"), p.moreMenu(orig, busy))
 	})
-	if !hasRemote && g.Ready {
+	if hasRemote && g.SavesUnset {
+		kit.Small(c, i18n.L("You can already play. Saves without a folder set here aren't synced.")).Wrap()
+	}
+	if !hasRemote && g.CanPlay() {
 		kit.Small(c, i18n.L("To sync saves, set up cloud storage on the Cloud page.")).Wrap()
 	}
-	if steamLaunched && g.Ready && services.SteamRunURL(orig) == "" {
+	if steamLaunched && g.CanPlay() && services.SteamRunURL(orig) == "" {
 		text := i18n.L("This game is launched from Steam on this device. Use “Add to Steam” below, then start it from Steam.")
 		if runtime.GOOS == "linux" { // Proton exists only there
 			text = i18n.L("This game is launched from Steam on this device (Proton). Use “Add to Steam” below, then start it from Steam.")

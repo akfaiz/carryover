@@ -9,6 +9,9 @@ All notable changes to Carryover are listed here. The format follows
 
 ### Changed
 
+- The desktop app can play a game that has its program set but no save folder yet, such as before the first run
+  creates a Proton prefix: **Play** or **Play in Steam** replaces **Set up**. Saves without a folder aren't synced
+  until you set one.
 - The window can be made smaller, down to 780×560, so it fits an 800×600 screen.
 - The Windows installer shows the Carryover mark beside its welcome and finish pages.
 - Android: Carryover now targets Android 17. On Android 17 and newer, a cloud on your home network (WebDAV, SFTP

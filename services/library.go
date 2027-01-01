@@ -93,20 +93,24 @@ type GameStatus struct {
 
 // GameView is a game as presented to the UI, from this device's perspective.
 type GameView struct {
-	ID            string               `json:"id"`
-	Name          string               `json:"name"`
-	CoverPath     string               `json:"coverPath"`    // absolute file, "" if none
-	CoverVersion  int64                `json:"coverVersion"` // cover file mtime (image cache key)
-	StoreAppID    string               `json:"storeAppId"`
-	Art           map[string]ArtFile   `json:"art"` // extra Steam artwork by kind (wide, hero, logo, icon)
-	Slots         []library.SaveSlot   `json:"slots"`
-	Device        library.DeviceConfig `json:"device"`
-	HasDevice     bool                 `json:"hasDevice"`
-	Ready         bool                 `json:"ready"`     // all save paths + exe set on this device
-	SetupHint     string               `json:"setupHint"` // what's missing
-	SetupHintMsg  *msg.Message         `json:"setupHintMsg,omitempty"`
-	ResolvedPaths map[string]string    `json:"resolvedPaths"`
-	PathErrors    map[string]string    `json:"pathErrors"`
+	ID           string               `json:"id"`
+	Name         string               `json:"name"`
+	CoverPath    string               `json:"coverPath"`    // absolute file, "" if none
+	CoverVersion int64                `json:"coverVersion"` // cover file mtime (image cache key)
+	StoreAppID   string               `json:"storeAppId"`
+	Art          map[string]ArtFile   `json:"art"` // extra Steam artwork by kind (wide, hero, logo, icon)
+	Slots        []library.SaveSlot   `json:"slots"`
+	Device       library.DeviceConfig `json:"device"`
+	HasDevice    bool                 `json:"hasDevice"`
+	Ready        bool                 `json:"ready"` // all save paths + exe set on this device
+	// SavesUnset: not Ready, but the game can be started here all the same; the
+	// saves without a folder aren't synced (often the folder appears only once
+	// the game has run, as in a new Proton prefix).
+	SavesUnset    bool              `json:"savesUnset"`
+	SetupHint     string            `json:"setupHint"` // what's missing
+	SetupHintMsg  *msg.Message      `json:"setupHintMsg,omitempty"`
+	ResolvedPaths map[string]string `json:"resolvedPaths"`
+	PathErrors    map[string]string `json:"pathErrors"`
 	// PathErrorMsgs has the PathErrors the apps can translate.
 	PathErrorMsgs map[string]msg.Message `json:"pathErrorMsgs,omitempty"`
 	OtherDevices  []DevicePaths          `json:"otherDevices"`
@@ -124,6 +128,9 @@ type GameView struct {
 	// list shows Overall.
 	Overall GameStatus `json:"overall"`
 }
+
+// CanPlay reports whether the game can be started on this device.
+func (g GameView) CanPlay() bool { return g.Ready || g.SavesUnset }
 
 // NeedsAttention reports whether the game's state asks the user to do
 // something: set it up here, settle a conflict, look at an error or upload
@@ -151,6 +158,7 @@ type ProfileView struct {
 	PathErrors    map[string]string      `json:"pathErrors"`
 	PathErrorMsgs map[string]msg.Message `json:"pathErrorMsgs,omitempty"`
 	Ready         bool                   `json:"ready"`
+	SavesUnset    bool                   `json:"savesUnset"` // as GameView.SavesUnset
 	SetupHint     string                 `json:"setupHint"`
 	SetupHintMsg  *msg.Message           `json:"setupHintMsg,omitempty"`
 	SteamAppID    string                 `json:"steamAppId"`
@@ -272,6 +280,14 @@ func (s *LibraryService) view(g library.Game) GameView {
 		if v.Ready {
 			v.SetupHint, v.SetupHintMsg = "", nil
 		}
+	}
+	if !v.Ready {
+		// With a program and no path errors, only save folders can be missing.
+		own := (len(g.Slots) > 0 || len(g.Emulators) == 0) && len(v.PathErrors) == 0 &&
+			(d.Exe != "" || d.LaunchMode == library.LaunchSteamWrap)
+		v.SavesUnset = own || slices.ContainsFunc(v.Emulators, func(pv ProfileView) bool {
+			return !pv.NoVersionHere && (pv.Ready || pv.SavesUnset)
+		})
 	}
 	return v
 }
@@ -417,6 +433,7 @@ func (s *LibraryService) profiles(g library.Game, d library.DeviceConfig) []Prof
 			pv.Installed = true
 		}
 		pv.Ready = len(missing) == 0 && len(pv.PathErrors) == 0
+		pv.SavesUnset = !pv.Ready && set && pv.Installed && !pv.NoVersionHere && len(pv.PathErrors) == 0
 		if len(missing) > 0 {
 			hint := msg.SetupMissing.Msg("Items", missing)
 			pv.SetupHint, pv.SetupHintMsg = hint.Text, hint.Ptr()

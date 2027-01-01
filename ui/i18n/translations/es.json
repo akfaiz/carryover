@@ -239,6 +239,7 @@
   "When enabled, games added on one device appear on the others; each device only needs to set its own paths.": "Si está activado, los juegos añadidos en un dispositivo aparecen en los demás; cada dispositivo solo tiene que definir sus propias rutas.",
   "Working directory (default: executable's folder)": "Directorio de trabajo (predeterminado: la carpeta del ejecutable)",
   "Yes": "Sí",
+  "You can already play. Saves without a folder set here aren't synced.": "Ya puedes jugar. Las partidas sin carpeta configurada aquí no se sincronizan.",
   "You can play offline; your saves will be uploaded next time sync succeeds.": "Puedes jugar sin conexión; tus partidas se subirán la próxima vez que la sincronización funcione.",
   "Your saves are safe on this device and will upload on the next sync.": "Tus partidas están a salvo en este dispositivo y se subirán en la próxima sincronización.",
   "Active": "Activo",
