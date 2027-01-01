@@ -132,8 +132,9 @@ On each device:
 2. **Add a game** — select **＋ Add game** and choose "From Steam", "PC game" or "Emulated game". Then set how it
    starts and where its saves are on this device. Carryover suggests the save folder for games it knows.
 3. **Play** — press **▶ Play**, or use **Add to Steam** and start the game from Steam. On another device, the game
-   shows up as "needs setup": set its save folder there, and your saves follow you. For Proton, Heroic, Lutris and
-   Bottles games, see [Steam and Steam Deck](docs/steam-deck.md).
+   shows up as "needs setup": set its save folder there, and your saves follow you. If the folder doesn't exist yet
+   (a new Proton prefix), set the program and play first; saves sync once the folder is set. For Proton, Heroic,
+   Lutris and Bottles games, see [Steam and Steam Deck](docs/steam-deck.md).
 
 **On Android**, add the same cloud account and folder under Settings → Cloud. Games your PC plays with an emulator
 that has an Android app show up. On the Emulators tab, choose which app each emulator is. Then open a game, pick its

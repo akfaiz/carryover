@@ -309,7 +309,7 @@ func (p *Page) play(c *ui.Context, g services.GameView) {
 	switch {
 	case g.Status.Running:
 		label, enabled, kind, icon = i18n.L("Running"), false, kit.BtnSecondary, kit.IconDot
-	case !g.Ready:
+	case !g.CanPlay():
 		label, kind, icon = i18n.L("Set up"), kit.BtnSecondary, kit.IconPencil
 	case g.Device.LaunchMode == "steamwrap":
 		// Steam starts it (and Carryover through its launch options).
@@ -322,7 +322,7 @@ func (p *Page) play(c *ui.Context, g services.GameView) {
 func (p *Page) playTapped(g services.GameView) {
 	u := p.u
 	switch {
-	case !g.Ready:
+	case !g.CanPlay():
 		u.Navigate("/edit/" + g.ID)
 	case g.Device.LaunchMode == "steamwrap":
 		flows.OpenSteam(u, g)

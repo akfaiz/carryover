@@ -112,7 +112,7 @@ func (p *Page) savesCard(c *ui.Context, pe profileEntry, busy, hasRemote, severa
 			p.saveLocationRow(c, sl, g.ResolvedPaths[sl.Key], pathError(g, sl.Key))
 		}
 		// With one way to play, the header's button already offers the setup.
-		if !g.Ready && (several || whole.Ready) {
+		if !g.Ready && (several || whole.CanPlay()) {
 			p.btn(c, "setup:"+pe.id, kit.BtnPrimary, kit.IconPencil, i18n.L("Set up saves for this device"), false,
 				func() { p.u.Navigate("/edit/" + p.vm.id) }).AlignSelf(ui.Start)
 		}

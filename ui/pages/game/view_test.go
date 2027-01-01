@@ -213,6 +213,27 @@ func TestGamePageNotSetUp(t *testing.T) {
 	assert.Equal(t, "/edit/"+g.ID, h.Shell.Route())
 }
 
+// With a program but no save folder yet (a new Proton prefix), the game can be
+// played; the setup moves to the Saves card.
+func TestGamePagePlayableWithoutSaveFolder(t *testing.T) {
+	h := newHarness(t)
+	h.UseLocalCloud()
+	g, err := h.Shell.Lib().Save(services.GameInput{
+		Name:   "Game N",
+		Slots:  []services.SaveSlot{{Key: "saves", Label: "Saves"}},
+		Device: services.DeviceInput{Paths: map[string]string{}, Exe: "/x/game.exe", LaunchMode: services.LaunchDirect},
+	})
+	require.NoError(t, err)
+	h.Shell.Store().Refresh()
+	h.Settle()
+	h.Open("/game/" + g.ID)
+
+	assert.Contains(t, h.Texts(), "Play")
+	assert.NotContains(t, h.Texts(), "Set up for this device")
+	assert.Contains(t, h.Texts(), "Set up saves for this device")
+	assert.Contains(t, h.Texts(), "You can already play. Saves without a folder set here aren't synced.")
+}
+
 // Without a cloud, the page says why "Sync now" is off.
 func TestGamePageSaysHowToSync(t *testing.T) {
 	const hint = "To sync saves, set up cloud storage on the Cloud page."

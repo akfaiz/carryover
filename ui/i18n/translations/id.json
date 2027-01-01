@@ -238,6 +238,7 @@
   "When enabled, games added on one device appear on the others; each device only needs to set its own paths.": "Jika diaktifkan, game yang ditambahkan di satu perangkat muncul di perangkat lain; setiap perangkat hanya perlu menentukan path-nya sendiri.",
   "Working directory (default: executable's folder)": "Direktori kerja (bawaan: folder file eksekusi)",
   "Yes": "Ya",
+  "You can already play. Saves without a folder set here aren't synced.": "Game sudah bisa dimainkan. Save yang foldernya belum diatur di sini tidak disinkronkan.",
   "You can play offline; your saves will be uploaded next time sync succeeds.": "Anda bisa bermain offline; save Anda akan diunggah saat sinkronisasi berikutnya berhasil.",
   "Your saves are safe on this device and will upload on the next sync.": "Save Anda aman di perangkat ini dan akan diunggah pada sinkronisasi berikutnya.",
   "Active": "Aktif",

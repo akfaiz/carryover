@@ -171,7 +171,7 @@ func (vm *ViewModel) Visible() []services.GameView {
 		g := &all[i]
 		key := strings.ToLower(g.Name)
 		if !strings.Contains(key, q) ||
-			(filter == FilterAttention && !g.NeedsAttention()) || (filter == FilterReady && !g.Ready) {
+			(filter == FilterAttention && !g.NeedsAttention()) || (filter == FilterReady && !g.CanPlay()) {
 			continue
 		}
 		entries = append(entries, entry{at: i, key: key, sync: g.Overall.LastSyncAt})
@@ -201,7 +201,7 @@ func (vm *ViewModel) Counts() Counts {
 		if g.NeedsAttention() {
 			c.Attention++
 		}
-		if g.Ready {
+		if g.CanPlay() {
 			c.Ready++
 		}
 	}

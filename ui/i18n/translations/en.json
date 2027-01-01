@@ -238,6 +238,7 @@
   "When enabled, games added on one device appear on the others; each device only needs to set its own paths.": "When enabled, games added on one device appear on the others; each device only needs to set its own paths.",
   "Working directory (default: executable's folder)": "Working directory (default: executable's folder)",
   "Yes": "Yes",
+  "You can already play. Saves without a folder set here aren't synced.": "You can already play. Saves without a folder set here aren't synced.",
   "You can play offline; your saves will be uploaded next time sync succeeds.": "You can play offline; your saves will be uploaded next time sync succeeds.",
   "Your saves are safe on this device and will upload on the next sync.": "Your saves are safe on this device and will upload on the next sync.",
   "Active": "Active",
