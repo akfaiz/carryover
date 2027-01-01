@@ -7,6 +7,8 @@ All notable changes to Carryover are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.8.3] - 2027-01-01
+
 ### Changed
 
 - Clearer wording, mostly in Bahasa Indonesia, with one term for each thing. **This is me** on the Devices page is
@@ -597,7 +599,8 @@ First stable release.
   `carryover-0.1.0-windows-amd64.exe`). Rename the AppImage to `carryover.AppImage` so Steam shortcuts survive
   updates. The README explains how to download, install, verify and update each release file.
 
-[Unreleased]: https://github.com/akfaiz/carryover/compare/v0.8.2...HEAD
+[Unreleased]: https://github.com/akfaiz/carryover/compare/v0.8.3...HEAD
+[0.8.3]: https://github.com/akfaiz/carryover/compare/v0.8.2...v0.8.3
 [0.8.2]: https://github.com/akfaiz/carryover/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/akfaiz/carryover/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/akfaiz/carryover/compare/v0.7.0...v0.8.0

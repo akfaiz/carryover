@@ -70,8 +70,8 @@ Cloud storage: Google Drive, Dropbox, OneDrive, WebDAV (Nextcloud, ownCloud, NAS
 
 Get the latest version from the [Releases page](https://github.com/akfaiz/carryover/releases/latest).
 
-File names include the version, for example `carryover-0.8.2-windows-amd64.zip`. On Windows, pick the installer or
-the portable zip; both hold the same program.
+In the file names below, `<version>` is the release you download. On Windows, pick the installer or the portable zip;
+both hold the same program.
 
 | Platform | File | How to run |
 |---|---|---|
@@ -117,8 +117,6 @@ You can also turn off automatic checks.
 - **macOS:** move Carryover to Applications first.
 - **Android:** Android asks you to confirm the install. The first time, it also asks you to let Carryover install
   apps. Your setup is kept.
-- **Version 0.5.1 and older** can't update themselves. Install a newer version yourself once: run the new installer,
-  or replace the old file with the new one under the same name.
 
 If Carryover can't update itself, see [Troubleshooting](docs/troubleshooting.md#carryover-cant-update-itself).
 
