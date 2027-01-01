@@ -106,6 +106,11 @@ Android 13+ blocks it for an app installed from a downloaded file. Open App info
 Carryover), tap ⋮ at the top right, choose **Allow restricted settings**, then come back and tap **Allow** again.
 The ⋮ item appears only after a first try.
 
+## Android: a server on your home network can't be reached
+
+Android 17 and newer block the local network until you allow it. In Carryover, open Settings → Permissions and
+allow **Local network**. This matters for WebDAV, SFTP and SMB servers at home, such as a NAS.
+
 ## Android: saves weren't uploaded after playing
 
 - Without Usage access, Carryover can't see that you left the game: tap **Done playing** in its notification, or

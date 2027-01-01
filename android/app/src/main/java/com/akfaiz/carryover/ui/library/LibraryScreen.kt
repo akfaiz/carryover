@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Lan
 import androidx.compose.material.icons.outlined.ImageSearch
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.QueryStats
@@ -336,7 +337,8 @@ private fun tileLine(g: GameView, badge: Badge): String {
 
 /**
  * What is left to set up, in one card: a cloud, access to save folders given
- * as paths, Usage access (to see a game was left) and notifications (results).
+ * as paths, Usage access (to see a game was left), notifications (results) and
+ * the local network (a cloud on a server at home).
  * Each item only shows when it matters to this library.
  */
 @Composable
@@ -349,13 +351,14 @@ private fun SetupCard(state: UiState, vm: AppViewModel, nav: Nav) {
     val needStorage = pathFolders && !perms.storage
     val needUsage = playable && !perms.usage
     val needNotify = playable && Permissions.notificationsAsked && !perms.notifications
-    if (!needCloud && !needStorage && !needUsage && !needNotify) return
+    val needNetwork = state.cloudOnLan && Permissions.localNetworkAsked && !perms.localNetwork
+    if (!needCloud && !needStorage && !needUsage && !needNotify && !needNetwork) return
 
     // With games to show, the card folds to one line (it is taller than a screen with every step open).
     val foldable = state.games.isNotEmpty()
     var open by rememberSaveable { mutableStateOf(false) }
     val showing = !foldable || open
-    val steps = listOf(needCloud, needStorage, needUsage, needNotify).count { it }
+    val steps = listOf(needCloud, needStorage, needUsage, needNotify, needNetwork).count { it }
     SectionCard(null, grows = true) {
         val shape = MaterialTheme.shapes.small
         Row(
@@ -371,6 +374,11 @@ private fun SetupCard(state: UiState, vm: AppViewModel, nav: Nav) {
         if (showing && needCloud) {
             SetupItem(Icons.Outlined.Cloud, R.string.setup_cloud_title, stringResource(R.string.setup_cloud_text)) {
                 AppButton(onClick = { nav.go(Screen.Cloud) }) { Text(stringResource(R.string.setup_cloud_action)) }
+            }
+        }
+        if (showing && needNetwork) {
+            SetupItem(Icons.Outlined.Lan, R.string.setup_network_title, stringResource(R.string.setup_network_text)) {
+                AppButton(onClick = perms.askLocalNetwork) { Text(stringResource(R.string.action_allow)) }
             }
         }
         if (showing && needStorage) {

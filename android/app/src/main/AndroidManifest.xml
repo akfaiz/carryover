@@ -4,6 +4,9 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 17+: reaching a server on the home network (WebDAV, SFTP, SMB) needs the
+         user's permission. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <!-- Optional: save folders given as file paths need All-files access on Android 11+,
          the storage permissions on Android 8-10; folders granted through the system
          picker (SAF) need neither. See docs/android-architecture.md, "Save folders". -->

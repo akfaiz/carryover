@@ -64,6 +64,8 @@
     <string name="setup_usage_restricted">Tombolnya abu-abu (\"Setelan terbatas\")? Buka Info aplikasi, ketuk ⋮ (kanan atas), pilih \"Izinkan setelan terbatas\", lalu kembali ke sini dan ketuk Izinkan.</string>
     <string name="setup_notifications_title">Tampilkan hasil sinkronisasi</string>
     <string name="setup_notifications_text">Izinkan notifikasi agar Carryover dapat memberi tahu Anda saat save Anda telah diunggah setelah bermain.</string>
+    <string name="setup_network_title">Jangkau server Anda</string>
+    <string name="setup_network_text">Izinkan akses ke jaringan lokal jika server cloud Anda ada di jaringan rumah.</string>
 
     <!-- Status -->
     <string name="status_playing">Berjalan</string>
@@ -299,6 +301,8 @@
     <string name="perm_usage_hint">Unggah save otomatis saat Anda meninggalkan game</string>
     <string name="perm_notifications">Notifikasi</string>
     <string name="perm_notifications_hint">Hasil sinkronisasi setelah bermain</string>
+    <string name="perm_network">Jaringan lokal</string>
+    <string name="perm_network_hint">Sinkronkan dengan server di jaringan rumah (WebDAV, SFTP, SMB)</string>
     <string name="perm_granted">Diizinkan</string>
     <string name="section_device">Perangkat ini</string>
     <string name="setting_device_name">Nama perangkat</string>

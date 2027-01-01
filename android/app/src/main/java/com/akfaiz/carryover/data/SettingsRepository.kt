@@ -35,6 +35,9 @@ const val MAX_BACKUPS = 100
 /** How many copies of a game's saves are kept on this device unless another number is chosen (the core's default). */
 const val DEFAULT_COPIES = 5
 
+/** The kinds of account whose server may be on the local network. */
+private val LAN_TYPES = setOf("webdav", "sftp", "smb")
+
 /** Settings and cloud accounts as the pages show them. */
 data class SettingsState(
     /** The core's settings (shared with the desktop app's); empty until [SettingsRepository.refresh] ran. */
@@ -47,6 +50,11 @@ data class SettingsState(
     val backgroundSync: Boolean = false,
 ) {
     val cloudReady: Boolean get() = settings.remote.isNotEmpty()
+
+    /** The cloud in use is a server that may be on the local network. */
+    val cloudOnLan: Boolean get() = isLanRemote(settings.remote)
+
+    fun isLanRemote(name: String): Boolean = remotes.any { it.name == name && it.type in LAN_TYPES }
 
     /** A SteamGridDB API key is set: covers and backgrounds can be looked up. */
     val hasGridKey: Boolean get() = settings.steamGridDbKey.isNotEmpty()
